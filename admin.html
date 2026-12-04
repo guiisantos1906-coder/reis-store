@@ -41,7 +41,19 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans
    <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Unidades em estoque</span><i data-lucide="layers" class="w-5 h-5 text-gold-400"></i></div><strong id="kpi-stock" class="block text-3xl font-semibold mt-3">0</strong><p id="kpi-stock-sub" class="text-[11px] text-zinc-500 mt-1">0 frascos · 0 decants</p></div>
   </div>
  </section>
- <section class="rounded-2xl border border-obsidian-700/80 bg-obsidian-900 shadow-xl overflow-hidden">
+
+ <section class="rounded-2xl border border-gold-500/25 bg-obsidian-900 p-5 sm:p-6 space-y-4">
+  <div><span class="text-[10px] uppercase tracking-[.18em] text-gold-400">Estoque por volume</span><h2 class="text-xl font-semibold mt-1">Controle de decants</h2><p class="text-xs text-zinc-500 mt-1">Registre a venda concluída para descontar o volume do frasco.</p></div>
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+   <div class="sm:col-span-2"><label class="label">Perfume</label><select id="decant-sale-product" class="field"><option value="">Selecione um perfume</option></select></div>
+   <div><label class="label">Decant vendido</label><select id="decant-sale-size" class="field"><option value="10">10 ml</option><option value="30">30 ml</option></select></div>
+   <div><label class="label">Quantidade</label><input id="decant-sale-qty" class="field" type="number" min="1" max="100" step="1" value="1"></div>
+  </div>
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><p id="decant-stock-info" class="text-xs text-zinc-400">Selecione um perfume para consultar o volume disponível.</p><button id="register-decant-sale" type="button" class="rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-5 py-3 text-sm font-bold text-obsidian-950 hover:brightness-110">Registrar venda realizada</button></div>
+  <p id="decant-sale-error" class="hidden text-xs text-red-300"></p>
+  <div class="border-t border-obsidian-700 pt-4"><div class="flex items-center justify-between mb-3"><h3 class="text-sm font-semibold">Histórico de vendas de decant</h3><span class="text-[10px] text-zinc-500">Registros mais recentes</span></div><div id="decant-movements" class="space-y-2"><p class="text-xs text-zinc-500">Carregando histórico...</p></div></div>
+ </section>
+\n <section class="rounded-2xl border border-obsidian-700/80 bg-obsidian-900 shadow-xl overflow-hidden">
   <div class="p-5 sm:p-6 border-b border-obsidian-700/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><div><span class="text-[10px] uppercase tracking-[.18em] text-gold-400">Gerenciamento</span><h2 class="text-xl font-semibold mt-1">Produtos cadastrados</h2><p class="text-[11px] text-zinc-500 mt-1">Dados sincronizados diretamente com o Supabase.</p></div><button id="new-product" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-5 py-3 text-sm font-bold text-obsidian-950 hover:brightness-110"><i data-lucide="plus" class="w-4 h-4"></i> Adicionar produto</button></div>
   <div class="p-4 sm:px-6 bg-obsidian-850/60 border-b border-obsidian-700/70 grid grid-cols-1 sm:grid-cols-12 gap-3">
    <div class="sm:col-span-6 lg:col-span-7 relative"><i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i><input id="search" class="field pl-10" placeholder="Buscar por nome, marca ou etiqueta..."></div>
@@ -81,13 +93,45 @@ const SUPABASE_KEY='sb_publishable_Tmn0ILumHozAbDl7kZDlYA_5Et4UjdH';
 const ADMIN_UID='3ca0c896-cef7-4ff6-964a-ffcf61b11cef';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let products=[],deleteId=null;
+let products=[],deleteId=null;\nconst movementTable='decant_movements';
 const textFields=['name','brand','category','tag','description','notes','img_full','img_d10','img_d30'];
-const numberFields=['price_full','price_d10','price_d30','stock_full','stock_d10','stock_d30'];
+const numberFields=['price_full','price_d10','price_d30','stock_full','stock_d10','stock_d30','decant_initial_ml','decant_remaining_ml','decant_loss_margin_ml'];
 const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function openImageLightbox(src,title,subtitle){
+
+function renderDecantProductOptions(){
+ const select=$('decant-sale-product'),previous=select.value;
+ const options=products.filter(p=>p.active&&hasDecant(p)).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ select.innerHTML='<option value="">Selecione um perfume</option>'+options;
+ if(products.some(p=>String(p.id)===previous))select.value=previous;
+ updateDecantStockInfo();
+}
+function updateDecantStockInfo(){
+ const p=products.find(x=>String(x.id)===$('decant-sale-product').value);
+ if(!p){$('decant-stock-info').textContent='Selecione um perfume para consultar o volume disponível.';return}
+ const remaining=Number(p.decant_remaining_ml||0),margin=Number(p.decant_loss_margin_ml??10),available=Math.max(0,remaining-margin);
+ $('decant-stock-info').textContent='Restante: '+remaining+' ml · Margem reservada: '+margin+' ml · Disponível para venda: '+available+' ml';
+}
+async function loadDecantMovements(){
+ const {data,error}=await db.from(movementTable).select('*').order('created_at',{ascending:false}).limit(20);
+ if(error){$('decant-movements').innerHTML='<p class="text-xs text-amber-300">Aplique o SQL de configuração para ativar o histórico de vendas.</p>';return}
+ $('decant-movements').innerHTML=(data||[]).length?(data||[]).map(m=>'<div class="flex items-center justify-between gap-3 rounded-xl border border-obsidian-700 bg-obsidian-950 px-3 py-3"><div class="min-w-0"><b class="block text-xs text-zinc-200">'+esc(m.product_name)+'</b><span class="text-[10px] text-zinc-500">'+Number(m.quantity||1)+' × '+Number(m.volume_ml)+' ml · '+new Date(m.created_at).toLocaleString('pt-BR')+'</span></div><b class="shrink-0 text-sm text-gold-300">−'+Number(m.quantity||1)*Number(m.volume_ml)+' ml</b></div>').join(''):'<p class="text-xs text-zinc-500">Nenhuma venda de decant registrada ainda.</p>';
+}
+$('decant-sale-product').addEventListener('change',updateDecantStockInfo);
+$('register-decant-sale').addEventListener('click',async()=>{
+ $('decant-sale-error').classList.add('hidden');
+ const productId=$('decant-sale-product').value,volume=Number($('decant-sale-size').value),quantity=Number($('decant-sale-qty').value);
+ if(!productId||![10,30].includes(volume)||!Number.isInteger(quantity)||quantity<1||quantity>100){showError('decant-sale-error','Selecione o perfume, o tamanho e uma quantidade válida.');return}
+ const p=products.find(x=>String(x.id)===productId);if(!p)return;
+ const button=$('register-decant-sale');button.disabled=true;button.textContent='Registrando...';
+ const {data,error}=await db.rpc('registrar_venda_decant',{p_product_id:productId,p_volume_ml:volume,p_quantity:quantity});
+ button.disabled=false;button.textContent='Registrar venda realizada';
+ if(error){showError('decant-sale-error',error.message.includes('VOLUME_INSUFICIENTE')?'Volume disponível insuficiente para essa venda.':('Não foi possível registrar: '+error.message));return}
+ toast('Venda registrada. '+(quantity*volume)+' ml descontados de '+p.name+'.');
+ await load();
+});
+\nfunction openImageLightbox(src,title,subtitle){
  if(!src)return;
  $('lightbox-img').src=src;
  $('lightbox-title').textContent=title||'Imagem do produto';
@@ -130,19 +174,19 @@ function render(){
  $('empty-state').classList.toggle('hidden',filtered.length!==0);
  if(window.lucide)window.lucide.createIcons();
 }
-async function load(){const {data,error}=await db.from('produtos').select('*').order('created_at',{ascending:false});if(error){toast('Erro ao carregar produtos: '+error.message,'error');return}products=data||[];render()}
+async function load(){const {data,error}=await db.from('produtos').select('*').order('created_at',{ascending:false});if(error){toast('Erro ao carregar produtos: '+error.message,'error');return}products=data||[];render();renderDecantProductOptions();await loadDecantMovements();}
 function switchTab(tab){['general','prices','images'].forEach(t=>{$('panel-'+t).classList.toggle('hidden',t!==tab);document.querySelector('[data-tab="'+t+'"]').classList.toggle('active',t===tab)})}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 function syncImagePreviews(){[['img_full','preview-img-bottle','https://placehold.co/120x140/151519/D4AF37?text=Frasco'],['img_d10','preview-img-decant10','https://placehold.co/120x140/151519/D4AF37?text=10ml'],['img_d30','preview-img-decant30','https://placehold.co/120x140/151519/D4AF37?text=30ml']].forEach(([inputId,previewId,fallback])=>{const url=$(inputId).value.trim();$(previewId).src=url||fallback})}
 ['img_full','img_d10','img_d30'].forEach(id=>$(id).addEventListener('input',syncImagePreviews));
-function syncAvailabilityFields(){const full=$('has_full').checked,decant=$('has_decant').checked;$('full-fields').classList.toggle('opacity-40',!full);$('decant-fields').classList.toggle('opacity-40',!decant);$('full-fields').querySelectorAll('input').forEach(el=>el.disabled=!full);$('decant-fields').querySelectorAll('input').forEach(el=>el.disabled=!decant)}
+function syncAvailabilityFields(){const full=$('has_full').checked,decant=$('has_decant').checked;$('decant-volume-config').classList.toggle('opacity-40',!decant);$('decant-volume-config').querySelectorAll('input').forEach(el=>el.disabled=!decant);$('full-fields').classList.toggle('opacity-40',!full);$('decant-fields').classList.toggle('opacity-40',!decant);$('full-fields').querySelectorAll('input').forEach(el=>el.disabled=!full);$('decant-fields').querySelectorAll('input').forEach(el=>el.disabled=!decant)}
 $('has_full').addEventListener('change',syncAvailabilityFields);$('has_decant').addEventListener('change',syncAvailabilityFields);
-function resetForm(){ $('product-form').reset();$('prod-id').value='';$('active').checked=true;$('has_full').checked=true;$('has_decant').checked=true;numberFields.forEach(k=>$(k).value=0);$('drawer-title').textContent='Adicionar produto';$('save-product').textContent='Salvar produto';hideError('form-error');syncImagePreviews();syncAvailabilityFields();switchTab('general')}
-function openDrawer(p=null){resetForm();if(p){$('drawer-title').textContent='Editar: '+p.name;$('save-product').textContent='Salvar alterações';$('prod-id').value=p.id;textFields.forEach(k=>$(k).value=p[k]??'');numberFields.forEach(k=>$(k).value=p[k]??0);$('active').checked=!!p.active;$('has_full').checked=hasFull(p);$('has_decant').checked=hasDecant(p)} syncImagePreviews();syncAvailabilityFields();$('drawer-backdrop').classList.remove('hidden');requestAnimationFrame(()=>{$('drawer-backdrop').classList.remove('opacity-0');$('drawer').classList.remove('translate-x-full')})}
+function resetForm(){ $('product-form').reset();$('prod-id').value='';$('active').checked=true;$('has_full').checked=true;$('has_decant').checked=true;numberFields.forEach(k=>$(k).value=k==='decant_loss_margin_ml'?10:0);$('drawer-title').textContent='Adicionar produto';$('save-product').textContent='Salvar produto';hideError('form-error');syncImagePreviews();syncAvailabilityFields();switchTab('general')}
+function openDrawer(p=null){resetForm();if(p){$('drawer-title').textContent='Editar: '+p.name;$('save-product').textContent='Salvar alterações';$('prod-id').value=p.id;textFields.forEach(k=>$(k).value=p[k]??'');numberFields.forEach(k=>$(k).value=p[k]??(k==='decant_loss_margin_ml'?10:0));$('active').checked=!!p.active;$('has_full').checked=hasFull(p);$('has_decant').checked=hasDecant(p)} syncImagePreviews();syncAvailabilityFields();$('drawer-backdrop').classList.remove('hidden');requestAnimationFrame(()=>{$('drawer-backdrop').classList.remove('opacity-0');$('drawer').classList.remove('translate-x-full')})}
 function closeDrawer(){$('drawer').classList.add('translate-x-full');$('drawer-backdrop').classList.add('opacity-0');setTimeout(()=>$('drawer-backdrop').classList.add('hidden'),300)}
 $('new-product').addEventListener('click',()=>openDrawer());$('close-drawer').addEventListener('click',closeDrawer);$('cancel-drawer').addEventListener('click',closeDrawer);$('drawer-backdrop').addEventListener('click',closeDrawer);$('clear-form').addEventListener('click',resetForm);
 $('search').addEventListener('input',render);$('category-filter').addEventListener('change',render);$('status-filter').addEventListener('change',render);$('clear-filters').addEventListener('click',()=>{$('search').value='';$('category-filter').value='all';$('status-filter').value='all';render()});
-$('product-form').addEventListener('submit',async e=>{e.preventDefault();hideError('form-error');const name=$('name').value.trim();if(!name){switchTab('general');showError('form-error','Informe o nome do perfume.');return}const payload={};textFields.forEach(k=>payload[k]=$(k).value.trim()||null);numberFields.forEach(k=>payload[k]=Math.max(0,Number($(k).value)||0));payload.has_full=$('has_full').checked;payload.has_decant=$('has_decant').checked;payload.active=$('active').checked;const id=$('prod-id').value;$('save-product').disabled=true;const result=id?await db.from('produtos').update(payload).eq('id',id):await db.from('produtos').insert(payload);$('save-product').disabled=false;if(result.error){showError('form-error','Não foi possível salvar: '+result.error.message);return}closeDrawer();await load();toast(id?'Produto atualizado com sucesso!':'Produto cadastrado com sucesso!')});
+$('product-form').addEventListener('submit',async e=>{e.preventDefault();hideError('form-error');const name=$('name').value.trim();if(!name){switchTab('general');showError('form-error','Informe o nome do perfume.');return}const payload={};textFields.forEach(k=>payload[k]=$(k).value.trim()||null);numberFields.forEach(k=>payload[k]=Math.max(0,Number($(k).value)||0));payload.has_full=$('has_full').checked;payload.has_decant=$('has_decant').checked;payload.decant_initial_ml=Number($('decant_initial_ml').value)||0;payload.decant_remaining_ml=Number($('decant_remaining_ml').value)||0;payload.decant_loss_margin_ml=Number($('decant_loss_margin_ml').value)||0;if(payload.decant_remaining_ml>payload.decant_initial_ml){showError('form-error','O volume restante não pode ser maior que o volume inicial.');switchTab('prices');return}payload.active=$('active').checked;const id=$('prod-id').value;$('save-product').disabled=true;const result=id?await db.from('produtos').update(payload).eq('id',id):await db.from('produtos').insert(payload);$('save-product').disabled=false;if(result.error){showError('form-error','Não foi possível salvar: '+result.error.message);return}closeDrawer();await load();toast(id?'Produto atualizado com sucesso!':'Produto cadastrado com sucesso!')});
 document.body.addEventListener('click',async e=>{const zoom=e.target.closest('[data-lightbox]');if(zoom){e.preventDefault();openImageLightbox(zoom.currentSrc||zoom.src,zoom.dataset.title,zoom.dataset.subtitle);return}const edit=e.target.closest('[data-edit]'),toggle=e.target.closest('[data-toggle]'),del=e.target.closest('[data-delete]');if(edit){const p=products.find(x=>String(x.id)===edit.dataset.edit);if(p)openDrawer(p)}if(toggle){const p=products.find(x=>String(x.id)===toggle.dataset.toggle);if(!p)return;const {error}=await db.from('produtos').update({active:!p.active}).eq('id',p.id);if(error){toast(error.message,'error');return}await load();toast(p.active?'Produto ocultado da loja.':'Produto ativado na loja.')}if(del){const p=products.find(x=>String(x.id)===del.dataset.delete);if(!p)return;deleteId=p.id;$('delete-name').textContent=p.name;$('delete-modal').classList.remove('hidden');$('delete-modal').classList.add('flex')}});
 function closeDelete(){$('delete-modal').classList.add('hidden');$('delete-modal').classList.remove('flex');deleteId=null}
 $('delete-cancel').addEventListener('click',closeDelete);$('delete-confirm').addEventListener('click',async()=>{if(deleteId===null)return;const {error}=await db.from('produtos').delete().eq('id',deleteId);closeDelete();if(error){toast('Erro ao excluir: '+error.message,'error');return}await load();toast('Produto excluído do catálogo.')});
