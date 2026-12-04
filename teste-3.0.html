@@ -112,6 +112,7 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header><div class="wrap header">
@@ -302,7 +303,68 @@ function recommendReis(){
 }
 function resetReisConsultor(){ $('#perfilOlfativo').value='any';$('#perfilOcasion').value='any';$('#perfilBudget').value='any';$('#consultorResults').innerHTML='';}
 function showToast(t){let el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1900)}
-$('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEventListener('change',renderProducts);$('#categoryFilter').addEventListener('change',()=>{if($('#categoryFilter').value==='Decantes'){openDecantsView();$('#categoryFilter').value='Todos';activeCategory='Todos';renderProducts();return}activeCategory='Todos';renderProducts()});document.querySelectorAll('.category').forEach(el=>el.addEventListener('click',()=>{if(el.dataset.category==='Decantes'){openDecantsView();return}activeCategory=el.dataset.category;$('#categoryFilter').value=activeCategory;renderProducts();document.querySelector('#catalogo').scrollIntoView({behavior:'smooth'})}));$('#searchJump').addEventListener('click',()=>{$('#searchInput').focus();document.querySelector('#catalogo').scrollIntoView({behavior:'smooth'})});$('#cartOpen').addEventListener('click',()=>{$('#cartOverlay').classList.add('open');renderCart()});$('#cartClose').addEventListener('click',()=>$('#cartOverlay').classList.remove('open'));$('#detailClose').addEventListener('click',closeDetail);$('#continueShopping').addEventListener('click',()=>$('#cartOverlay').classList.remove('open'));$('#checkout').addEventListener('click',checkout);document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));renderProducts();renderCartCount();renderCart();
+
+/* REIS STORE — sincronização do catálogo com Supabase */
+const REIS_SUPABASE_URL='https://cuyppgxhmssgmrzycnrc.supabase.co';
+const REIS_SUPABASE_KEY='sb_publishable_Tmn0ILumHozAbDl7kZDlYA_5Et4UjdH';
+const reisSupabase=window.supabase.createClient(REIS_SUPABASE_URL,REIS_SUPABASE_KEY);
+function reisNormalizeName(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+async function carregarCatalogoSupabase(){
+ try{
+  const {data,error}=await reisSupabase.from('produtos').select('*').eq('active',true).order('created_at',{ascending:true});
+  if(error) throw error;
+  window.reisProdutosSupabase=data||[];
+  for(const row of window.reisProdutosSupabase){
+   const key=reisNormalizeName(row.name);
+   let product=productsData.find(p=>reisNormalizeName(p.name)===key && !String(p.id).includes('decant'));
+   if(!product){
+    product={id:'reis-db-'+row.id,name:row.name,brand:row.brand||'',category:row.category||'Unissex',price:row.price_full==null||Number(row.price_full)<=0?null:Number(row.price_full),tag:row.tag||'',description:row.description||'',notes:row.notes||'',image:row.img_full||'',type:'Perfume original',catalog:true};
+    productsData.push(product);
+   }else{
+    product.name=row.name||product.name;
+    product.brand=row.brand??product.brand;
+    product.category=row.category||product.category;
+    product.price=row.price_full==null||Number(row.price_full)<=0?null:Number(row.price_full);
+    product.tag=row.tag??product.tag;
+    product.description=row.description??product.description;
+    product.notes=row.notes??product.notes;
+    if(row.img_full) product.image=row.img_full;
+   }
+   let decant=reisDecantsData.find(d=>reisNormalizeName(d.name)===key);
+   if(!decant && (Number(row.price_d10)>0 || Number(row.price_d30)>0)){
+    decant={id:product.id,name:row.name,brand:row.brand||'',originalId:product.id,originalImage:row.img_full||product.image,price10:row.price_d10==null||Number(row.price_d10)<=0?null:Number(row.price_d10),price30:row.price_d30==null||Number(row.price_d30)<=0?null:Number(row.price_d30),image10:row.img_d10||'',image30:row.img_d30||''};
+    reisDecantsData.push(decant);
+   }else if(decant){
+    decant.name=row.name||decant.name;
+    decant.brand=row.brand||decant.brand;
+    decant.originalId=product.id;
+    decant.originalImage=row.img_full||decant.originalImage||product.image;
+    decant.price10=row.price_d10==null||Number(row.price_d10)<=0?null:Number(row.price_d10);
+    decant.price30=row.price_d30==null||Number(row.price_d30)<=0?null:Number(row.price_d30);
+    decant.image10=row.img_d10||decant.image10;
+    decant.image30=row.img_d30||decant.image30;
+   }
+   const id=product.id;
+   if(decant){
+    const variant10Id=id+'-decant10';
+    const variant30Id=id+'-decant30';
+    let variant10=productsData.find(p=>p.id===variant10Id);
+    let variant30=productsData.find(p=>p.id===variant30Id);
+    if(!variant10){variant10={id:variant10Id,name:row.name+' — Decant 10 ml',brand:row.brand||'',category:row.category||'Unissex',price:decant.price10,image:decant.image10||'',description:row.description||'',notes:row.notes||'',type:'Decant 10 ml',catalog:false};productsData.push(variant10)}
+    else{variant10.price=decant.price10;variant10.image=decant.image10||variant10.image}
+    if(!variant30){variant30={id:variant30Id,name:row.name+' — Decant 30 ml',brand:row.brand||'',category:row.category||'Unissex',price:decant.price30,image:decant.image30||'',description:row.description||'',notes:row.notes||'',type:'Decant 30 ml',catalog:false};productsData.push(variant30)}
+    else{variant30.price=decant.price30;variant30.image=decant.image30||variant30.image}
+   }
+  }
+  renderProducts();
+  renderCartCount();
+  renderCart();
+  if(typeof renderDecantsCatalog==='function') renderDecantsCatalog();
+  console.info('REIS STORE: catálogo sincronizado com Supabase.');
+ }catch(error){console.error('REIS STORE: não foi possível carregar o catálogo do Supabase.',error)}
+}
+
+$('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEventListener('change',renderProducts);$('#categoryFilter').addEventListener('change',()=>{if($('#categoryFilter').value==='Decantes'){openDecantsView();$('#categoryFilter').value='Todos';activeCategory='Todos';renderProducts();return}activeCategory='Todos';renderProducts()});document.querySelectorAll('.category').forEach(el=>el.addEventListener('click',()=>{if(el.dataset.category==='Decantes'){openDecantsView();return}activeCategory=el.dataset.category;$('#categoryFilter').value=activeCategory;renderProducts();document.querySelector('#catalogo').scrollIntoView({behavior:'smooth'})}));$('#searchJump').addEventListener('click',()=>{$('#searchInput').focus();document.querySelector('#catalogo').scrollIntoView({behavior:'smooth'})});$('#cartOpen').addEventListener('click',()=>{$('#cartOverlay').classList.add('open');renderCart()});$('#cartClose').addEventListener('click',()=>$('#cartOverlay').classList.remove('open'));$('#detailClose').addEventListener('click',closeDetail);$('#continueShopping').addEventListener('click',()=>$('#cartOverlay').classList.remove('open'));$('#checkout').addEventListener('click',checkout);document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));renderProducts();renderCartCount();renderCart();carregarCatalogoSupabase();
 </script>
 </body>
 </html>
