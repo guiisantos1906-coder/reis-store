@@ -388,7 +388,7 @@ function renderReisKitBuilder(){
  $('#reisKitTitle').textContent='Selecione '+reisKitSize+' fragrâncias ('+reisSelectedKitIds.length+'/'+reisKitSize+')';
  grid.innerHTML=available.length?available.map(d=>{
   const selected=reisSelectedKitIds.includes(d.id);
-  return '<button class="kit-item '+(selected?'selected':'')+'" type="button" onclick="toggleReisKitItem('+JSON.stringify(d.id)+')"><span class="kit-item-head"><span>'+safe(d.brand||'REIS STORE')+'</span><span>'+(selected?'✓ No Kit':'+ Escolher')+'</span></span><strong>'+safe(d.name)+'</strong><small>Decant 10 ml · '+money(d.price10)+'</small></button>';
+  return '<button class="kit-item '+(selected?'selected':'')+'" type="button" onclick="toggleReisKitItem(\''+d.id+'\')"><span class="kit-item-head"><span>'+safe(d.brand||'REIS STORE')+'</span><span>'+(selected?'✓ No Kit':'+ Escolher')+'</span></span><strong>'+safe(d.name)+'</strong><small>Decant 10 ml · '+money(d.price10)+'</small></button>';
  }).join(''):'<div class="empty">Nenhum decant com preço disponível no momento.</div>';
  let raw=0,slots='';
  for(let i=0;i<reisKitSize;i++){
@@ -501,13 +501,13 @@ function recommendReis(){
  const box=$('#consultorResults');
  if(!candidates.length){box.innerHTML='<div class="consultor-empty">Não encontramos opções nessa faixa no catálogo atual. Tente ampliar o orçamento ou fale com a gente.</div>';return}
  box.innerHTML=candidates.map(x=>{
-  const action=x.d?"openDecantChoicesFor("+JSON.stringify(x.d.id)+")":"showDetails("+JSON.stringify(x.p.id)+")";
+  const action=x.d?"openDecantChoicesFor('"+x.d.id+"')":"showDetails('"+x.p.id+"')";
   const cartId=x.d?x.d.id+'-decant10':x.p.id;
   const label=format==='decant'?'Decant 10 ml · ':'Frasco original · ';
-  return '<article class="consultor-result"><span class="match-badge">'+Math.min(99,70+x.s*4)+'% de compatibilidade</span><strong>'+safe(x.p.name)+'</strong><small>'+safe(x.p.description)+'</small><span class="price">'+label+money(x.price)+'</span><button type="button" onclick="'+action+'">Ver opções ↗</button><button type="button" onclick="addToCart('+JSON.stringify(cartId)+')">Adicionar ao carrinho +</button></article>';
+  return '<article class="consultor-result"><span class="match-badge">'+Math.min(99,70+x.s*4)+'% de compatibilidade</span><strong>'+safe(x.p.name)+'</strong><small>'+safe(x.p.description)+'</small><span class="price">'+label+money(x.price)+'</span><button type="button" onclick="'+action+'">Ver opções ↗</button><button type="button" onclick="addToCart(\''+cartId+'\')">Adicionar ao carrinho +</button></article>';
  }).join('');
 }
-function resetReisConsultor(){ $('#perfilOlfativo').value='any';$('#perfilOcasion').value='any';$('#perfilBudget').value='any';$('#consultorResults').innerHTML='';}
+function resetReisConsultor(){ $('#perfilOlfativo').value='any';$('#perfilOcasion').value='any';if($('#perfilFormato'))$('#perfilFormato').value='frasco';$('#perfilBudget').value='any';$('#consultorResults').innerHTML='';}
 function showToast(t){let el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1900)}
 
 /* REIS STORE — sincronização do catálogo com Supabase */
