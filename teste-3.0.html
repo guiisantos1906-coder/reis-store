@@ -350,7 +350,7 @@ reisDecantsData.push({id:'hawas-black',name:'Hawas Black',brand:'Rasasi',origina
 /* Discovery Kit REIS — item composto com valor calculado e preservado no carrinho */
 let reisKitSize=3;
 let reisSelectedKitIds=[];
-function reisKitData(id){return reisDecantsData.find(d=>d.id===id&&Number(d.price10)>0)}
+function reisKitData(id){return reisDecantsData.find(d=>d.id===id&&d.available!==false&&Number(d.price10)>0)}
 function reisKitBundle(ids,size){
  const chosen=ids.map(reisKitData);
  if(chosen.length!==size||chosen.some(x=>!x))return null;
@@ -384,7 +384,7 @@ function toggleReisKitItem(id){
 }
 function renderReisKitBuilder(){
  const grid=$('#reisKitGrid');if(!grid)return;
- const available=reisDecantsData.filter(d=>Number(d.price10)>0);
+ const available=reisDecantsData.filter(d=>d.available!==false&&Number(d.price10)>0);
  $('#reisKitTitle').textContent='Selecione '+reisKitSize+' fragrâncias ('+reisSelectedKitIds.length+'/'+reisKitSize+')';
  grid.innerHTML=available.length?available.map(d=>{
   const selected=reisSelectedKitIds.includes(d.id);
@@ -412,8 +412,8 @@ let activeDecantProduct=null;
 function openDecantsView(){const v=$('#decantsView');v.classList.add('open');v.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#dvHeroImage').src=decantHeroImage;renderDecantsCatalog();}
 function closeDecantsView(){const v=$('#decantsView');v.classList.remove('open');v.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function openCartFromDecants(){closeDecantsView();$('#cartOverlay').classList.add('open');renderCart();}
-function renderDecantsCatalog(){const items=[{name:'Club de Nuit Intense Man',brand:'ARMAF · REIS STORE',image:decantOriginalImage,price10:55,price30:145,decant10:decant10Image,decant30:decant30Image,id:'cdn-intense'},...reisDecantsData.map(d=>({...d,brand:'REIS STORE'}))];$('#decantsProducts').innerHTML=`<div class="dv-grid">${items.map(d=>`<article class="dv-card"><div class="dv-card-image"><img src="${d.image||d.originalImage}" alt="${d.name}" loading="lazy"></div><div class="dv-card-body"><div class="product-brand">${d.brand}</div><h3>${d.name}</h3><p>Decantes originais em 10 ml e 30 ml. Escolha o tamanho ideal para conhecer a fragrância.</p><div class="dv-price-row"><span class="dv-price">10 ml · ${money(d.price10)}</span><span class="dv-price">30 ml · ${money(d.price30)}</span></div><button class="btn dv-card-open" type="button" onclick="openDecantChoicesFor('${d.id}')">Ver opções ↗</button></div></article>`).join('')}</div>`;$('#dvCartCount').textContent=cart.reduce((n,i)=>n+i.qty,0);}
-function openDecantChoicesFor(id){activeDecantProduct=id;const d=reisDecantsData.find(x=>x.id===id);if(!d){openDecantChoices();return}$('#dvChoiceTitle').textContent=d.name;const options=[{id:id+'-decant10',size:'10 ml',price:d.price10,image:d.image10},{id:id+'-decant30',size:'30 ml',price:d.price30,image:d.image30}];$('#dvChoiceOptions').innerHTML=options.map(o=>`<article class="dv-choice-option"><img src="${o.image}" alt="${d.name} decant ${o.size}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.endsWith('.png.png')?this.src.replace('.png.png','.png'):this.src.replace('.png','.png.png')}"><div class="dv-choice-option-body"><h4>Decant ${o.size}</h4><div class="price">${money(o.price)}</div><small>${d.name} · Fragrância original</small><button class="btn" type="button" onclick="addDecantFromChoice('${o.id}')">Adicionar · ${money(o.price)}</button></div></article>`).join('');$('#dvChoiceOverlay').classList.add('open');}
+function renderDecantsCatalog(){const items=reisDecantsData.filter(d=>d.available!==false).map(d=>({...d,brand:'REIS STORE'}));$('#decantsProducts').innerHTML=`<div class="dv-grid">${items.map(d=>`<article class="dv-card"><div class="dv-card-image"><img src="${d.image||d.originalImage}" alt="${d.name}" loading="lazy"></div><div class="dv-card-body"><div class="product-brand">${d.brand}</div><h3>${d.name}</h3><p>Decantes originais em 10 ml e 30 ml. Escolha o tamanho ideal para conhecer a fragrância.</p><div class="dv-price-row"><span class="dv-price">10 ml · ${money(d.price10)}</span><span class="dv-price">30 ml · ${money(d.price30)}</span></div><button class="btn dv-card-open" type="button" onclick="openDecantChoicesFor('${d.id}')">Ver opções ↗</button></div></article>`).join('')}</div>`;$('#dvCartCount').textContent=cart.reduce((n,i)=>n+i.qty,0);}
+function openDecantChoicesFor(id){activeDecantProduct=id;const d=reisDecantsData.find(x=>x.id===id&&x.available!==false);if(!d){return}$('#dvChoiceTitle').textContent=d.name;const options=[{id:id+'-decant10',size:'10 ml',price:d.price10,image:d.image10},{id:id+'-decant30',size:'30 ml',price:d.price30,image:d.image30}];$('#dvChoiceOptions').innerHTML=options.map(o=>`<article class="dv-choice-option"><img src="${o.image}" alt="${d.name} decant ${o.size}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.endsWith('.png.png')?this.src.replace('.png.png','.png'):this.src.replace('.png','.png.png')}"><div class="dv-choice-option-body"><h4>Decant ${o.size}</h4><div class="price">${money(o.price)}</div><small>${d.name} · Fragrância original</small><button class="btn" type="button" onclick="addDecantFromChoice('${o.id}')">Adicionar · ${money(o.price)}</button></div></article>`).join('');$('#dvChoiceOverlay').classList.add('open');}
 function openDecantChoices(){const options=[{id:'cdn-intense-decant10',size:'10 ml',price:55,image:decant10Image},{id:'cdn-intense-decant30',size:'30 ml',price:145,image:decant30Image}];$('#dvChoiceOptions').innerHTML=options.map(o=>`<article class="dv-choice-option"><img src="${o.image}" alt="Club de Nuit decant ${o.size}"><div class="dv-choice-option-body"><h4>Decant ${o.size}</h4><div class="price">${money(o.price)}</div><small>Fragrância original · Club de Nuit Intense Man</small><button class="btn" type="button" onclick="addDecantFromChoice('${o.id}')">Adicionar · ${money(o.price)}</button></div></article>`).join('');$('#dvChoiceOverlay').classList.add('open');}
 function closeDecantChoices(){$('#dvChoiceOverlay').classList.remove('open');}
 function addDecantFromChoice(id){addToCart(id);closeDecantChoices();$('#dvCartCount').textContent=cart.reduce((n,i)=>n+i.qty,0);}
@@ -481,7 +481,7 @@ function recommendReis(){
  const olf=$('#perfilOlfativo').value,occasion=$('#perfilOcasion').value,budget=$('#perfilBudget').value;
  const format=$('#perfilFormato')?$('#perfilFormato').value:'frasco';
  let candidates=format==='decant'
-  ?reisDecantsData.filter(d=>Number(d.price10)>0).map(d=>({p:productsData.find(x=>x.id===d.id),d:d,price:Number(d.price10)})).filter(x=>x.p)
+  ?reisDecantsData.filter(d=>d.available!==false&&Number(d.price10)>0).map(d=>({p:productsData.find(x=>x.id===d.id),d:d,price:Number(d.price10)})).filter(x=>x.p)
   :productsData.filter(p=>p.price!=null&&p.catalog!==false).map(p=>({p:p,d:null,price:p.price}));
  if(budget==='under200')candidates=candidates.filter(x=>x.price<=200);
  if(budget==='200-300')candidates=candidates.filter(x=>x.price>200&&x.price<=300);
@@ -522,25 +522,29 @@ async function carregarCatalogoSupabase(){
   window.reisProdutosSupabase=data||[];
   for(const row of window.reisProdutosSupabase){
    const key=reisNormalizeName(row.name);
+   const hasFull=row.has_full==null?Number(row.price_full)>0:row.has_full===true;
+   const hasDecant=row.has_decant==null?(Number(row.price_d10)>0||Number(row.price_d30)>0):row.has_decant===true;
    let product=productsData.find(p=>reisNormalizeName(p.name)===key && !String(p.id).includes('decant'));
    if(!product){
-    product={id:'reis-db-'+row.id,name:row.name,brand:row.brand||'',category:row.category||'Unissex',price:row.price_full==null||Number(row.price_full)<=0?null:Number(row.price_full),tag:row.tag||'',description:row.description||'',notes:row.notes||'',image:row.img_full||'',type:'Perfume original',catalog:true};
+    product={id:'reis-db-'+row.id,name:row.name,brand:row.brand||'',category:row.category||'Unissex',price:row.price_full==null||Number(row.price_full)<=0?null:Number(row.price_full),tag:row.tag||'',description:row.description||'',notes:row.notes||'',image:row.img_full||'',type:'Perfume original',catalog:hasFull};
     productsData.push(product);
    }else{
     product.name=row.name||product.name;
     product.brand=row.brand??product.brand;
     product.category=row.category||product.category;
     product.price=row.price_full==null||Number(row.price_full)<=0?null:Number(row.price_full);
+    product.catalog=hasFull;
     product.tag=row.tag??product.tag;
     product.description=row.description??product.description;
     product.notes=row.notes??product.notes;
     if(row.img_full) product.image=row.img_full;
    }
    let decant=reisDecantsData.find(d=>reisNormalizeName(d.name)===key);
-   if(!decant && (Number(row.price_d10)>0 || Number(row.price_d30)>0)){
-    decant={id:product.id,name:row.name,brand:row.brand||'',originalId:product.id,originalImage:row.img_full||product.image,price10:row.price_d10==null||Number(row.price_d10)<=0?null:Number(row.price_d10),price30:row.price_d30==null||Number(row.price_d30)<=0?null:Number(row.price_d30),image10:row.img_d10||'',image30:row.img_d30||''};
+   if(!decant && hasDecant){
+    decant={id:product.id,name:row.name,brand:row.brand||'',originalId:product.id,originalImage:row.img_full||product.image,available:true,price10:row.price_d10==null||Number(row.price_d10)<=0?null:Number(row.price_d10),price30:row.price_d30==null||Number(row.price_d30)<=0?null:Number(row.price_d30),image10:row.img_d10||'',image30:row.img_d30||''};
     reisDecantsData.push(decant);
    }else if(decant){
+    decant.available=hasDecant;
     decant.name=row.name||decant.name;
     decant.brand=row.brand||decant.brand;
     decant.originalId=product.id;
@@ -551,7 +555,7 @@ async function carregarCatalogoSupabase(){
     decant.image30=row.img_d30||decant.image30;
    }
    const id=product.id;
-   if(decant){
+   if(decant&&hasDecant){
     const variant10Id=id+'-decant10';
     const variant30Id=id+'-decant30';
     let variant10=productsData.find(p=>p.id===variant10Id);
