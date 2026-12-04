@@ -308,7 +308,7 @@ function showToast(t){let el=$('#toast');el.textContent=t;el.classList.add('show
 const REIS_SUPABASE_URL='https://cuyppgxhmssgmrzycnrc.supabase.co';
 const REIS_SUPABASE_KEY='sb_publishable_Tmn0ILumHozAbDl7kZDlYA_5Et4UjdH';
 const reisSupabase=window.supabase.createClient(REIS_SUPABASE_URL,REIS_SUPABASE_KEY);
-function reisNormalizeName(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function reisNormalizeName(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 async function carregarCatalogoSupabase(){
  try{
   const {data,error}=await reisSupabase.from('produtos').select('*').eq('active',true).order('created_at',{ascending:true});
