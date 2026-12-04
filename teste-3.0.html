@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <!-- Google Analytics 4 — REIS STORE -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WTR0MCVPPK"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WTR0MCVPPK">(function(){const c=document.getElementById('atmosphereCanvas'),x=c.getContext('2d'),b=document.getElementById('fxToggle');let w=0,h=0,m='snow',a=[];function resize(){w=c.width=innerWidth;h=c.height=innerHeight;a=Array.from({length:w<650?28:55},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.5,v:Math.random()*.65+.25,p:Math.random()*6.28,o:Math.random()*.4+.2}))}addEventListener('resize',resize);resize();b.addEventListener('click',()=>{m=m==='snow'?'gold':m==='gold'?'off':'snow';b.textContent=m==='snow'?'❄ Neve':m==='gold'?'✦ Ouro':'○ Efeito';if(m==='off')x.clearRect(0,0,w,h)});function draw(){if(m!=='off'){x.clearRect(0,0,w,h);a.forEach(q=>{q.p+=.012;q.y+=m==='snow'?q.v:-q.v*.55;q.x+=Math.sin(q.p)*.25;if(q.y>h+8)q.y=-8;if(q.y< -8)q.y=h+8;x.beginPath();x.arc(q.x,q.y,q.r,0,Math.PI*2);x.fillStyle=m==='snow'?'rgba(255,255,255,'+q.o+')':'rgba(226,201,143,'+q.o+')';x.fill()})}requestAnimationFrame(draw)}draw()})();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-WTR0MCVPPK');
 </script>
-<title>REIS STORE — Fragrâncias & Decants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>REIS STORE — Alta Perfumaria & Decants</title>
 <style>
 :root{--bg:#080909;--surface:#111313;--surface2:#171a19;--line:#2a2e2c;--text:#f1f1ed;--muted:#a4aaa5;--gold:#b7a36b;--gold2:#d0bd86;--max:1180px;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(8,9,9,.86),rgba(8,9,9,.86)),url("fundo-reis-store-v2.jpg");background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.01em}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
@@ -93,6 +95,31 @@ footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted)}.
   .dv-head button{padding:7px 8px;font-size:11px}
   .dv-head .pp-brand{font-size:8px;letter-spacing:.1em}
 }
+
+:root{--bg:#070808;--surface:#0e1010;--surface2:#141717;--surface3:#1b1f1e;--line:rgba(255,255,255,.08);--line-gold:rgba(197,168,106,.35);--text:#f4f2ed;--muted:#9b9f9b;--gold:#c5a86a;--gold2:#e2c98f;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;--max:1220px}
+body{font-family:var(--sans);background-image:radial-gradient(circle at 12% 0%,rgba(197,168,106,.08),transparent 38%),radial-gradient(circle at 88% 25%,rgba(197,168,106,.05),transparent 42%);background-attachment:scroll;letter-spacing:0}
+.top-bar{background:linear-gradient(90deg,#11100d,#1e1911,#11100d);border-bottom:1px solid var(--line-gold);color:var(--gold2);font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:9px 14px}
+header{background:rgba(7,8,8,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.header{height:76px}.brand-name{font-family:var(--serif);font-size:23px;letter-spacing:.16em}.brand-sub{font-size:9px;letter-spacing:.3em}.crown{font-size:27px;color:var(--gold2)}
+.nav{font-size:11px;letter-spacing:.13em}.nav a:hover{color:var(--gold2)}.icon-btn{background:var(--surface);border-color:var(--line);transition:all .2s}.icon-btn:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-1px)}
+.fx-toggle{border:1px solid var(--line);background:var(--surface);color:var(--gold2);height:42px;padding:0 12px;border-radius:99px;font-size:10px;white-space:nowrap}
+.hero{padding:26px 0 42px}.hero-frame{min-height:490px;border:1px solid var(--line-gold);border-radius:26px;background:radial-gradient(circle at 76% 45%,rgba(197,168,106,.22),rgba(26,24,20,.65) 38%,#090a0a 75%);display:grid;grid-template-columns:1.15fr .85fr;align-items:center}
+.hero-frame:after{background:linear-gradient(90deg,rgba(5,6,6,.9),rgba(5,6,6,.55) 58%,rgba(5,6,6,.15))}.hero-art{opacity:.2}.hero-content{padding:54px;max-width:none}
+.eyebrow{color:var(--gold2);font-weight:600;font-size:10px;letter-spacing:.28em}.hero h1{font-family:var(--serif);font-size:clamp(42px,5.6vw,74px);line-height:.95;letter-spacing:-.02em;font-weight:600;margin:16px 0 20px}.hero h1 span{font-style:italic;color:var(--gold2)}.hero p{color:#bebcb5;max-width:440px;line-height:1.75;font-size:14px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}.btn{border-radius:6px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0c0c0c;border-color:var(--gold);padding:14px 22px;transition:all .22s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 10px 26px rgba(197,168,106,.22)}.btn-ghost{background:rgba(255,255,255,.02);color:var(--text);border-color:rgba(255,255,255,.18)}.btn-ghost:hover{border-color:var(--gold);color:var(--gold2);box-shadow:none}
+.hero-metrics{display:flex;gap:24px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}.hero-metrics strong{display:block;font-family:var(--serif);font-size:22px;color:var(--gold2)}.hero-metrics span{font-size:10px;color:var(--muted)}
+.hero-showcase{position:relative;height:100%;min-height:380px;display:flex;align-items:center;justify-content:center;padding:26px}.hero-orb{position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(197,168,106,.25);box-shadow:0 0 80px rgba(197,168,106,.16),inset 0 0 40px rgba(197,168,106,.1)}
+.hero-bottle-card{position:relative;z-index:2;background:rgba(14,16,16,.86);backdrop-filter:blur(12px);border:1px solid var(--line-gold);border-radius:20px;padding:20px;width:min(285px,100%);text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.6)}
+.hero-bottle-card img{width:155px;height:175px;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.65))}.hero-bottle-card .badge{display:inline-block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--line-gold);padding:4px 9px;border-radius:99px;margin-bottom:8px}.hero-bottle-card h3{font-family:var(--serif);font-size:22px;margin:4px 0}.hero-bottle-card p{font-size:11px;color:var(--muted);margin:0 auto 8px}
+.section{padding:34px 0 50px}.section-head h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);font-weight:600}.category{border-radius:16px;background:linear-gradient(160deg,#141717,#0b0c0c);min-height:152px;padding:20px}.category strong{font-family:var(--serif);font-size:23px;font-weight:600}.category small{color:var(--gold2)}.category:hover,.category.active{border-color:var(--gold)}
+.search input,.select{background:var(--surface);border-color:var(--line);border-radius:12px}.search input:focus{border-color:var(--gold)}
+.product{background:var(--surface);border-radius:18px;transition:all .25s}.product:hover{transform:translateY(-4px);border-color:var(--line-gold);box-shadow:0 18px 40px rgba(0,0,0,.45)}.product-image{height:245px;background:radial-gradient(ellipse at 50% 45%,#242624,#0d0f0f 74%)}.product-image img{max-width:88%;max-height:88%;object-fit:contain;transform:none;transition:transform .35s}.product:hover .product-image img{transform:scale(1.05)}
+.product-info{padding:18px}.product-brand{color:var(--gold);font-size:10px}.product-name{font-family:var(--serif);font-size:21px;font-weight:600}.product-desc{font-size:12px;color:var(--muted)}.price{font-size:16px;color:var(--text)}.price.consult{color:var(--gold2)}.add{border-color:var(--line-gold);background:rgba(197,168,106,.08);color:var(--gold2);width:38px;height:38px}.add:hover{background:var(--gold);color:#0b0b0b}
+.consultor,.discover-card,.trust-item,.decant-card{border-radius:18px;background:linear-gradient(140deg,#131514,#0a0b0b);border-color:var(--line)}.consultor-field select{background:var(--surface);border-color:var(--line)}.consultor-result{background:var(--surface);border-color:var(--line);border-radius:16px}.consultor-result strong{font-family:var(--serif);font-size:20px}.consultor-result .price{color:var(--gold2)}.trust-item{padding:22px}.trust-item b{font-family:var(--serif);font-size:20px;color:var(--gold2)}.trust-item p{font-size:12px}
+footer{border-color:var(--line)}.footer-brand{font-family:var(--serif);font-size:20px;color:var(--text)}.product-page{background:var(--bg)}.pp-head{background:rgba(7,8,8,.94)}.pp-brand,.pp-eyebrow{color:var(--gold2)}.pp-info h1{font-family:var(--serif)}.pp-price{color:var(--gold2)}.pp-option.active{border-color:var(--gold);background:rgba(197,168,106,.1)}
+#atmosphereCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+@media(max-width:960px){.hero-frame{grid-template-columns:1fr}.hero-showcase{display:none}}
+@media(max-width:650px){.nav{display:none}.fx-toggle{height:38px;padding:0 8px;font-size:9px}.hero-content{padding:32px 24px}.hero-frame{min-height:420px}.hero-metrics{gap:12px;flex-wrap:wrap}.hero-metrics strong{font-size:18px}.products{grid-template-columns:repeat(2,1fr);gap:10px}.product-image{height:175px}.product-name{font-size:17px}.categories{grid-template-columns:repeat(2,1fr)}}
+
 </style>
 <!-- Meta Pixel — REIS STORE -->
 <script>
@@ -115,15 +142,20 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+<canvas id="atmosphereCanvas" aria-hidden="true"></canvas>
+<div class="top-bar">FRAGRÂNCIAS ORIGINAIS · DECANTS SELECIONADOS · ATENDIMENTO PELO WHATSAPP</div>
 <header><div class="wrap header">
 <a class="brand" href="#top" aria-label="Reis Store início"><span class="crown">♛</span><div><div class="brand-name">REIS STORE</div><div class="brand-sub">FRAGRÂNCIAS & DECANTS</div></div></a>
 <nav class="nav"><a href="#catalogo">Catálogo</a><a href="#descubra">Descubra</a><a href="#decants" onclick="openDecantsView();return false">Decants</a></nav>
-<div class="header-actions"><button class="icon-btn" id="searchJump" aria-label="Buscar">⌕</button><button class="icon-btn" id="cartOpen" aria-label="Carrinho">▱<span class="cart-count" id="cartCount">0</span></button></div>
+<div class="header-actions"><button class="fx-toggle" id="fxToggle" type="button">❄ Neve</button><button class="icon-btn" id="searchJump" aria-label="Buscar">⌕</button><button class="icon-btn" id="cartOpen" aria-label="Carrinho">▱<span class="cart-count" id="cartCount">0</span></button></div>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap"><div class="hero-frame">
-<div class="hero-art"><img src="reis-store-banner-identidade-principal.png.png" alt="Identidade principal REIS STORE" onerror="this.style.display='none'"/></div>
-<div class="hero-content"><div class="eyebrow">Perfume é presença</div><h1>SUA PRESENÇA.<br><span>SUA ASSINATURA.</span></h1><p>Fragrâncias originais e decants para encontrar o aroma que combina com a sua identidade.</p><a class="btn" href="#catalogo">Explorar fragrâncias <span>↗</span></a></div>
+<div class="hero-art"><img src="reis-store-banner-identidade-principal.png.png" alt="REIS STORE" onerror="this.style.display='none'"></div>
+<div class="hero-content"><div class="eyebrow">Curadoria REIS · Fragrâncias selecionadas</div><h1>A ASSINATURA QUE <span>MARCA</span> SUA PRESENÇA.</h1><p>Perfumes originais e decants para encontrar o aroma que combina com a sua identidade. Descubra sua próxima fragrância com a experiência REIS STORE.</p>
+<div class="hero-ctas"><a class="btn" href="#catalogo">Explorar catálogo ↗</a><a class="btn btn-ghost" href="#decants" onclick="openDecantsView();return false">Conhecer decants</a></div>
+<div class="hero-metrics"><div><strong>REIS</strong><span>Atendimento próximo</span></div><div><strong>10 ml / 30 ml</strong><span>Decants disponíveis</span></div><div><strong>VIP</strong><span>Suporte no WhatsApp</span></div></div></div>
+<div class="hero-showcase"><div class="hero-orb"></div><div class="hero-bottle-card"><span class="badge">Destaque REIS</span><img src="club-de-nuit-reis-store.jpg" alt="Club de Nuit Intense Man" onerror="this.style.display='none'"><h3>Club de Nuit Intense Man</h3><p>Armaf · Frasco original e decants disponíveis</p><button class="btn" type="button" onclick="openProductPage('cdn-intense')">Explorar fragrância ↗</button></div></div>
 </div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Escolha seu caminho</div><h2>Explore por categoria</h2></div><p>Encontre seu próximo aroma.</p></div>
 <div class="categories"><button class="category" data-category="Masculinos"><img class="category-art" src="categoria-masculinos-reis-store.png" alt="" loading="lazy"><small>01 / coleção</small><strong>Masculinos</strong><span class="arrow">↗</span></button><button class="category" data-category="Femininos"><img class="category-art" src="categoria-femininos-reis-store.png" alt="" loading="lazy"><small>02 / coleção</small><strong>Femininos</strong><span class="arrow">↗</span></button><button class="category" data-category="Unissex"><img class="category-art" src="reis-store-categoria-unissex.jpg" alt="" loading="lazy"><small>03 / coleção</small><strong>Unissex</strong><span class="arrow">↗</span></button><button class="category" data-category="Decantes"><img class="category-art" src="reis-store-categoria-decants.jpg" alt="" loading="lazy"><small>04 / experiência</small><strong>Decants</strong><span class="arrow">↗</span></button></div></div></section>
