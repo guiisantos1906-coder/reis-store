@@ -93,7 +93,8 @@ const SUPABASE_KEY='sb_publishable_Tmn0ILumHozAbDl7kZDlYA_5Et4UjdH';
 const ADMIN_UID='3ca0c896-cef7-4ff6-964a-ffcf61b11cef';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let products=[],deleteId=null;\nconst movementTable='decant_movements';
+let products=[],deleteId=null;
+const movementTable='decant_movements';
 const textFields=['name','brand','category','tag','description','notes','img_full','img_d10','img_d30'];
 const numberFields=['price_full','price_d10','price_d30','stock_full','stock_d10','stock_d30','decant_initial_ml','decant_remaining_ml','decant_loss_margin_ml'];
 const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -131,7 +132,8 @@ $('register-decant-sale').addEventListener('click',async()=>{
  toast('Venda registrada. '+(quantity*volume)+' ml descontados de '+p.name+'.');
  await load();
 });
-\nfunction openImageLightbox(src,title,subtitle){
+
+function openImageLightbox(src,title,subtitle){
  if(!src)return;
  $('lightbox-img').src=src;
  $('lightbox-title').textContent=title||'Imagem do produto';
