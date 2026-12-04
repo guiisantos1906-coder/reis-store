@@ -1,163 +1,98 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>REIS STORE | Painel administrativo</title>
-<meta name="theme-color" content="#090909">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REIS STORE | Administração</title><meta name="theme-color" content="#101010">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--gold:#c7a568;--gold2:#e2c58e;--text:#f5f1e9;--muted:#aaa398;--line:#302b23;--red:#d66b65;--green:#80bd8b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#302515 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,94%);margin:auto;padding:28px 0 60px}
-header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.crown{font-size:30px;color:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(22px,4vw,30px);margin:0;letter-spacing:1px}.sub{color:var(--muted);font-size:13px;margin:3px 0 0}.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 16px 45px #0006}.login{max-width:430px;margin:8vh auto}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:bold}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field label{font-size:12px;color:#d7cdbd}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;background:#090909;border:1px solid #39342b;border-radius:9px;padding:11px 12px;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{border-color:var(--gold)}.btn{border:1px solid var(--gold);background:var(--gold);color:#17120b;font-weight:700;border-radius:9px;padding:10px 15px}.btn:hover{background:var(--gold2)}.btn.secondary{background:transparent;color:var(--gold)}.btn.danger{background:transparent;border-color:#70413d;color:#f08d85}.btn.small{padding:6px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}.message{padding:10px 12px;border-radius:9px;background:#252018;color:var(--gold2);font-size:13px;margin:12px 0}.message.error{background:#321c1b;color:#ffaaa2}.hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:#151515;border:1px solid var(--line);padding:16px;border-radius:13px}.stat strong{display:block;color:var(--gold);font-size:25px}.stat span{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns: minmax(280px,360px) 1fr;gap:18px;align-items:start}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .wide{grid-column:1/-1}.toolbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin-bottom:14px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:660px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:1px;background:#191611}td{color:#e8e1d6}tr:last-child td{border-bottom:0}.product{display:flex;align-items:center;gap:10px;min-width:180px}.thumb{width:42px;height:48px;border-radius:7px;background:#252525;object-fit:cover;border:1px solid var(--line)}.muted{color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;background:#203024;color:#9bd5a5}.pill.off{background:#342321;color:#e99b91}.actions{display:flex;gap:6px}.form-actions{display:flex;gap:8px;flex-wrap:wrap}.section-title{font-size:16px;margin-bottom:16px}.help{font-size:11px;color:var(--muted);margin-top:-7px;margin-bottom:12px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.toolbar{grid-template-columns:1fr}.wrap{width:min(100% - 24px,700px);padding-top:18px}header{align-items:flex-start}.card{padding:16px}}
-@media(max-width:460px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.top-actions .btn{padding:8px 10px;font-size:12px}}
-
-/* REIS STORE — dashboard refinement */
-:root{--bg:#080807;--panel:#11110f;--panel2:#191814;--gold:#c9a96e;--gold2:#f0d7a5;--line:#332d22;--muted:#a69d8d}
-body{background:radial-gradient(ellipse at 12% 0%,rgba(177,133,62,.16),transparent 34%),radial-gradient(ellipse at 90% 10%,rgba(120,88,38,.10),transparent 30%),#080807;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{width:min(1440px,94%);padding:30px 0 70px}
-header{padding:0 2px 22px;border-bottom:1px solid rgba(201,169,110,.16);margin-bottom:24px}
-.brand{gap:15px}.crown{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(201,169,110,.35);border-radius:15px;background:linear-gradient(145deg,#302515,#15120d);font-size:28px;box-shadow:0 8px 25px #0008}
-h1{letter-spacing:2px;font-weight:800}.sub{font-size:12px;letter-spacing:.15px}
-.card{background:linear-gradient(145deg,rgba(25,24,21,.97),rgba(14,14,13,.98));border:1px solid rgba(201,169,110,.19);border-radius:18px;padding:24px;box-shadow:0 18px 55px #0006}
-#app:before{content:"CENTRAL DE CONTROLE";display:block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2.6px;margin:0 0 8px 2px}
-#app:after{content:"Gerencie seu catálogo, acompanhe o estoque e mantenha sua vitrine sempre atualizada.";display:block;color:#aaa18f;font-size:13px;margin:-9px 0 22px 2px}
-.stats{gap:16px;margin-bottom:20px}
-.stat{position:relative;overflow:hidden;min-height:112px;padding:20px 22px;border-radius:16px;background:linear-gradient(130deg,#1d1a14,#11110f 72%);border:1px solid rgba(201,169,110,.2);box-shadow:0 10px 30px #0004}
-.stat:after{content:"";position:absolute;width:110px;height:110px;border:1px solid rgba(201,169,110,.13);border-radius:50%;right:-28px;top:-48px;box-shadow:0 0 0 14px rgba(201,169,110,.025),0 0 0 28px rgba(201,169,110,.02)}
-.stat strong{font-size:31px;line-height:1.1;margin-bottom:8px;color:#e4c58c}
-.stat span{font-size:11px;letter-spacing:.35px;text-transform:uppercase;color:#b8ad9b}
-.layout{grid-template-columns:minmax(330px,390px) minmax(0,1fr);gap:20px}
-.layout>.card{min-width:0}
-.eyebrow{font-size:10px;letter-spacing:2.3px;margin-bottom:7px}
-.section-title{font-size:19px;font-weight:750;letter-spacing:-.3px;margin-bottom:20px}
-.field{gap:7px;margin-bottom:15px}.field label{font-size:11px;font-weight:650;color:#d8cdbb}
-.field input,.field select,.field textarea,.toolbar input,.toolbar select{background:#090909;border:1px solid #39352d;border-radius:10px;padding:12px 13px;font-size:13px;transition:border-color .2s,box-shadow .2s}
-.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus,.toolbar select:focus{border-color:#c9a96e;box-shadow:0 0 0 3px rgba(201,169,110,.1)}
-.field input[type=checkbox]{accent-color:#c9a96e}
-.btn{border-radius:10px;padding:11px 16px;transition:transform .18s,background .18s,box-shadow .18s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px #0005}
-.btn.secondary{border-color:#6e5a39;color:#e1c48f;background:rgba(201,169,110,.045)}
-.btn.danger{border-color:#70413d;color:#ef9a91}
-.form-actions{padding-top:5px}
-.help{line-height:1.6;font-size:11px}
-.toolbar{grid-template-columns:minmax(0,1fr) 210px;gap:12px;margin-bottom:18px}
-.table-wrap{border:1px solid rgba(201,169,110,.17);border-radius:13px;background:#0d0d0c}
-table{min-width:700px}th{padding:14px 13px;background:#1b1812;color:#d8b879;font-size:10px;letter-spacing:1.2px}
-td{padding:14px 13px;font-size:12px}tr:hover td{background:rgba(201,169,110,.035)}
-.product{gap:12px}.thumb{width:48px;height:54px;border-radius:9px;background:linear-gradient(145deg,#28241c,#111);border:1px solid #403725}
-.product strong{font-size:12px}.muted{font-size:11px}
-.pill{font-weight:700;letter-spacing:.2px;padding:5px 10px}.actions{flex-wrap:wrap}
-.btn.small{padding:7px 10px;font-size:11px}
-.message{border:1px solid rgba(201,169,110,.2);border-radius:10px}
-.login{margin:8vh auto}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr 190px}}
-@media(max-width:600px){.wrap{width:calc(100% - 22px);padding-top:16px}.card{padding:17px}.stats{grid-template-columns:1fr 1fr;gap:9px}.stats .stat:last-child{grid-column:1/-1}.stat{min-height:92px;padding:15px}.stat strong{font-size:26px}.toolbar{grid-template-columns:1fr}.top-actions{gap:6px}}
-
+:root{color-scheme:dark;--bg:#101010;--side:#171717;--panel:#1b1b1b;--panel2:#202020;--gold:#c9a96e;--gold2:#e4c58e;--text:#f4f1eb;--muted:#96918a;--line:#35312a;--green:#8bc49a;--red:#dc8179}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top,#332718,transparent 55%),var(--bg)}.login{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 20px 70px #0008}.login-brand{text-align:center;color:var(--gold);font-size:30px}.login h1{text-align:center;letter-spacing:3px;font-size:22px;margin:4px 0}.login p{text-align:center;color:var(--muted);font-size:12px;margin-bottom:24px}
+.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:157px;background:var(--side);border-right:1px solid #393126;padding:18px 11px;z-index:5}.side-brand{text-align:center;padding:2px 0 18px;border-bottom:1px solid #40372b}.side-crown{font-size:24px;color:var(--gold)}.side-brand strong{display:block;font-size:16px;letter-spacing:3px}.side-brand small{color:var(--gold);font-size:9px;letter-spacing:1.6px}.nav{display:grid;gap:5px;margin-top:18px}.nav button{background:transparent;border:0;color:#d0cbc2;text-align:left;padding:9px 8px;border-radius:7px;font-size:11px}.nav button:hover,.nav button.active{background:#332b1d;color:#e5c17e}.side-foot{position:absolute;bottom:16px;left:11px;color:#6e6960;font-size:8px;line-height:1.7}
+main{margin-left:157px;padding:18px 20px 50px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.topbar h1{font-size:17px;margin:0 0 2px}.topbar p{font-size:10px;color:#aaa;margin:0}.top-actions{display:flex;align-items:center;gap:8px}.admin-tag{border:1px solid #51432b;color:var(--gold);border-radius:20px;padding:5px 10px;font-size:9px}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#17130d;font-weight:700;border-radius:8px;padding:9px 13px;font-size:11px}.btn:hover{background:var(--gold2)}.btn.ghost{background:transparent;color:var(--gold)}.btn.danger{background:transparent;color:#e89a92;border-color:#70413d}.btn.mini{padding:6px 8px;font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}.stat{min-height:94px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px 14px}.stat .ico{color:var(--gold);font-size:17px;line-height:1}.stat strong{display:block;font-size:21px;margin:4px 0 1px}.stat span{font-size:9px;color:#aaa}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:15px;margin-bottom:14px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.panel-head h2{font-size:13px;margin:0}.panel-head p{font-size:9px;color:var(--muted);margin:1px 0 0}
+.toolbar{display:grid;grid-template-columns:minmax(150px,1fr) 130px auto;gap:7px;margin-bottom:12px}
+input,select,textarea{width:100%;background:#111;border:1px solid #403b34;color:var(--text);border-radius:6px;padding:9px 10px;font-size:10px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c9a96e1c}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:690px}th{text-align:left;color:var(--gold);font-size:8px;letter-spacing:.7px;text-transform:uppercase;padding:9px 6px;border-bottom:1px solid #4a4030}td{padding:10px 6px;border-bottom:1px solid #302c26;font-size:9px;color:#d4d0c9}tr:last-child td{border-bottom:0}.prod{display:flex;align-items:center;gap:8px;min-width:150px}.thumb{width:34px;height:39px;border-radius:5px;object-fit:cover;background:#28251f;border:1px solid #40392e}.prod b{font-size:10px}.muted{color:var(--muted)}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#203326;color:var(--green);font-size:8px}.pill.off{background:#382522;color:#e9a19a}.actions{display:flex;gap:4px;flex-wrap:wrap}
+.form-panel{max-width:950px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.field{margin-bottom:12px}.field label{display:block;color:#c9c2b7;font-size:9px;margin-bottom:5px}.field.wide{grid-column:1/-1}.field textarea{min-height:64px;resize:vertical}.checkline{display:flex;align-items:center;gap:8px;color:#c9c2b7;font-size:10px}.checkline input{width:auto;accent-color:var(--gold)}.form-actions{display:flex;gap:7px;margin-top:6px}.help{font-size:9px;color:var(--muted);margin:10px 0}.message{padding:9px 11px;border:1px solid #5a4a2e;background:#2a241a;border-radius:7px;color:#e5c78f;font-size:10px;margin-top:10px}.message.error{background:#321f1e;color:#f0aaa2;border-color:#70413d}
+.empty{text-align:center;padding:28px;color:#999;font-size:10px}.low{color:#e8a18e;font-weight:700}
+@media(max-width:800px){.sidebar{width:64px;padding:12px 7px}.side-brand strong,.side-brand small,.nav .nav-label,.side-foot{display:none}.side-brand{padding-bottom:12px}.nav button{text-align:center;font-size:16px;padding:10px 4px}main{margin-left:64px;padding:15px 12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.topbar{align-items:flex-start}.topbar h1{font-size:15px}.admin-tag{display:none}.stats{gap:7px}.stat{padding:10px;min-height:84px}.stat strong{font-size:19px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.form-grid{grid-template-columns:1fr}.field.wide{grid-column:auto}.panel{padding:11px}.panel-head{align-items:flex-start}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><div class="brand"><div class="crown">♛</div><div><h1>REIS STORE</h1><p class="sub">Painel de gerenciamento de produtos</p></div></div><div class="top-actions"><a class="btn secondary" href="./teste-3.0.html" style="text-decoration:none">Ver loja ↗</a><button id="logoutBtn" class="btn secondary hidden">Sair</button></div></header>
-<section id="loginCard" class="card login"><p class="eyebrow">ÁREA RESTRITA</p><h2>Administração</h2><p class="sub" style="margin-bottom:20px">Entre com sua conta autorizada para gerenciar o catálogo.</p><form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" style="width:100%" type="submit">Entrar no painel</button></form><div id="loginMessage" class="message hidden" role="status"></div></section>
-<section id="app" class="hidden">
-<div class="stats"><div class="stat"><strong id="totalCount">0</strong><span>Produtos cadastrados</span></div><div class="stat"><strong id="activeCount">0</strong><span>Produtos ativos na loja</span></div><div class="stat"><strong id="stockCount">0</strong><span>Unidades em estoque</span></div></div>
-<div class="layout">
-<section class="card"><p class="eyebrow">CATÁLOGO</p><h2 class="section-title" id="formTitle">Adicionar produto</h2>
-<form id="productForm">
-<input id="productId" type="hidden">
-<div class="form-grid">
-<div class="field wide"><label for="name">Nome do perfume *</label><input id="name" required maxlength="120"></div>
-<div class="field"><label for="brand">Marca</label><input id="brand" maxlength="80"></div>
-<div class="field"><label for="category">Categoria</label><select id="category"><option>Masculinos</option><option>Femininos</option><option>Unissex</option></select></div>
-<div class="field wide"><label for="tag">Etiqueta (ex.: Lançamento)</label><input id="tag" maxlength="50"></div>
-<div class="field wide"><label for="description">Descrição</label><textarea id="description" rows="2"></textarea></div>
-<div class="field wide"><label for="notes">Notas olfativas</label><textarea id="notes" rows="2"></textarea></div>
-<div class="field"><label for="price_full">Preço frasco (R$)</label><input id="price_full" type="number" min="0" step=".01" value="0"></div>
-<div class="field"><label for="stock_full">Estoque frasco</label><input id="stock_full" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label for="price_d10">Preço decant 10 ml (R$)</label><input id="price_d10" type="number" min="0" step=".01" value="0"></div>
-<div class="field"><label for="stock_d10">Estoque decant 10 ml</label><input id="stock_d10" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label for="price_d30">Preço decant 30 ml (R$)</label><input id="price_d30" type="number" min="0" step=".01" value="0"></div>
-<div class="field"><label for="stock_d30">Estoque decant 30 ml</label><input id="stock_d30" type="number" min="0" step="1" value="0"></div>
-<div class="field wide"><label for="img_full">URL da imagem do frasco</label><input id="img_full" type="url" placeholder="https://..."></div>
-<div class="field"><label for="img_d10">URL imagem decant 10 ml</label><input id="img_d10" type="url" placeholder="https://..."></div>
-<div class="field"><label for="img_d30">URL imagem decant 30 ml</label><input id="img_d30" type="url" placeholder="https://..."></div>
-<div class="field wide"><label><input id="active" type="checkbox" checked style="width:auto;accent-color:#c7a568"> Produto ativo (visível na loja)</label></div>
+<section id="loginScreen" class="login-wrap"><div class="login"><div class="login-brand">♛</div><h1>REIS STORE</h1><p>ÁREA ADMINISTRATIVA · ACESSO RESTRITO</p><form id="loginForm"><div class="field"><label>E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Senha</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" style="width:100%;margin-top:6px">Entrar no painel</button></form><div id="loginMessage" class="message hidden"></div></div></section>
+<div id="appShell" class="app-shell hidden">
+<aside class="sidebar"><div class="side-brand"><div class="side-crown">♛</div><strong>REIS STORE</strong><small>ADMINISTRAÇÃO</small></div>
+<nav class="nav">
+<button class="active" data-view="overview" title="Visão geral">▦ <span class="nav-label">Visão geral</span></button>
+<button data-view="products" title="Produtos">◇ <span class="nav-label">Produtos</span></button>
+<button data-view="create" title="Cadastrar produto">＋ <span class="nav-label">Cadastrar produto</span></button>
+<button data-view="stock" title="Estoque e preços">▤ <span class="nav-label">Estoque e preços</span></button>
+</nav><div class="side-foot">REIS STORE © 2026<br>PAINEL ADMINISTRATIVO</div></aside>
+<main>
+<div class="topbar"><div><h1 id="pageTitle">Painel administrativo</h1><p id="pageSubtitle">Gerencie os produtos da sua loja.</p></div><div class="top-actions"><span class="admin-tag">♛ Administrador</span><button id="logoutBtn" class="btn ghost mini">Sair</button></div></div>
+<div class="stats">
+<div class="stat"><div class="ico">◇</div><strong id="totalCount">0</strong><span>Produtos cadastrados</span></div>
+<div class="stat"><div class="ico">✓</div><strong id="activeCount">0</strong><span>Produtos ativos</span></div>
+<div class="stat"><div class="ico">!</div><strong id="lowCount">0</strong><span>Estoque baixo</span></div>
+<div class="stat"><div class="ico">▤</div><strong id="stockCount">0</strong><span>Unidades em estoque</span></div>
 </div>
-<p class="help">Para imagens, use um endereço público iniciado por https://. Deixe vazio para manter a imagem já usada no catálogo, quando houver.</p>
-<div class="form-actions"><button class="btn" type="submit" id="saveBtn">Salvar produto</button><button class="btn secondary" type="button" id="cancelBtn">Limpar</button></div>
-</form><div id="formMessage" class="message hidden" role="status"></div></section>
-<section class="card"><p class="eyebrow">GERENCIAMENTO</p><h2 class="section-title">Produtos cadastrados</h2><div class="toolbar"><input id="search" placeholder="Buscar por nome ou marca..."><select id="filter"><option value="">Todas as categorias</option><option>Masculinos</option><option>Femininos</option><option>Unissex</option></select></div><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Preço frasco</th><th>Estoque</th><th>Status</th><th>Ações</th></tr></thead><tbody id="productRows"><tr><td colspan="5" class="muted">Carregando...</td></tr></tbody></table></div><div id="listMessage" class="message hidden" role="status"></div></section>
-</div></section>
-</div>
+<section id="view-overview" class="view">
+<div class="panel"><div class="panel-head"><div><h2>Produtos da loja</h2><p>Dados carregados diretamente do Supabase.</p></div><button class="btn" data-go="create">＋ Novo produto</button></div>
+<div class="toolbar"><input id="searchOverview" placeholder="Pesquisar perfume..."><select id="filterOverview"><option value="">Todas as categorias</option><option>Masculinos</option><option>Femininos</option><option>Unissex</option></select><button class="btn ghost mini" id="refreshOverview">↻ Atualizar</button></div>
+<div class="table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Frasco</th><th>Estoque</th><th>Status</th><th>Ações</th></tr></thead><tbody id="overviewRows"></tbody></table></div><p class="help">As alterações são salvas diretamente no banco de dados.</p><div id="overviewMessage" class="message hidden"></div></div>
+</section>
+<section id="view-products" class="view hidden"><div class="panel"><div class="panel-head"><div><h2>Todos os produtos</h2><p>Consulte, pesquise e edite os itens do catálogo.</p></div><button class="btn" data-go="create">＋ Novo produto</button></div>
+<div class="toolbar"><input id="searchProducts" placeholder="Pesquisar perfume..."><select id="filterProducts"><option value="">Todas as categorias</option><option>Masculinos</option><option>Femininos</option><option>Unissex</option></select><button class="btn ghost mini" id="refreshProducts">↻ Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Frasco</th><th>Estoque</th><th>Status</th><th>Ações</th></tr></thead><tbody id="productsRows"></tbody></table></div><div id="productsMessage" class="message hidden"></div></div></section>
+<section id="view-create" class="view hidden"><div class="panel form-panel"><div class="panel-head"><div><h2 id="formTitle">Cadastrar produto</h2><p>Preencha as informações para adicionar ao catálogo.</p></div></div>
+<form id="productForm"><input id="productId" type="hidden"><div class="form-grid">
+<div class="field wide"><label for="name">Nome do perfume *</label><input id="name" maxlength="120" required></div>
+<div class="field"><label for="brand">Marca</label><input id="brand" maxlength="80"></div><div class="field"><label for="category">Categoria</label><select id="category"><option>Masculinos</option><option>Femininos</option><option>Unissex</option></select></div>
+<div class="field"><label for="tag">Etiqueta (ex.: Lançamento)</label><input id="tag" maxlength="50"></div><div class="field"><label for="description">Descrição</label><textarea id="description"></textarea></div>
+<div class="field wide"><label for="notes">Notas olfativas</label><textarea id="notes"></textarea></div>
+<div class="field"><label for="price_full">Preço do frasco (R$)</label><input id="price_full" type="number" min="0" step=".01" value="0"></div><div class="field"><label for="stock_full">Estoque do frasco</label><input id="stock_full" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="price_d10">Preço decant 10 ml (R$)</label><input id="price_d10" type="number" min="0" step=".01" value="0"></div><div class="field"><label for="stock_d10">Estoque decant 10 ml</label><input id="stock_d10" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="price_d30">Preço decant 30 ml (R$)</label><input id="price_d30" type="number" min="0" step=".01" value="0"></div><div class="field"><label for="stock_d30">Estoque decant 30 ml</label><input id="stock_d30" type="number" min="0" step="1" value="0"></div>
+<div class="field wide"><label for="img_full">URL da imagem do frasco</label><input id="img_full" type="url" placeholder="https://..."></div><div class="field"><label for="img_d10">URL imagem decant 10 ml</label><input id="img_d10" type="url" placeholder="https://..."></div><div class="field"><label for="img_d30">URL imagem decant 30 ml</label><input id="img_d30" type="url" placeholder="https://..."></div>
+<div class="field wide"><label class="checkline"><input id="active" type="checkbox" checked> Produto ativo (visível na loja)</label></div></div>
+<p class="help">Use links públicos de imagens iniciados por https://. Se deixar em branco, o catálogo poderá manter a imagem local já cadastrada.</p><div class="form-actions"><button class="btn" id="saveBtn">Salvar produto</button><button type="button" class="btn ghost" id="cancelBtn">Limpar</button><button type="button" class="btn ghost hidden" id="backBtn">Voltar aos produtos</button></div></form><div id="formMessage" class="message hidden"></div></div></section>
+<section id="view-stock" class="view hidden"><div class="panel"><div class="panel-head"><div><h2>Estoque e preços</h2><p>Visão consolidada de frascos e decants cadastrados.</p></div><button class="btn ghost mini" id="refreshStock">↻ Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Frasco</th><th>Decant 10 ml</th><th>Decant 30 ml</th><th>Disponibilidade</th></tr></thead><tbody id="stockRows"></tbody></table></div><div id="stockMessage" class="message hidden"></div></div></section>
+</main></div>
 <script>
-(() => {
- const SUPABASE_URL='https://cuyppgxhmssgmrzycnrc.supabase.co';
- const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Tmn0ILumHozAbDl7kZDlYA_5Et4UjdH';
- const ADMIN_UID='3ca0c896-cef7-4ff6-964a-ffcf61b11cef';
- const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
- const $=id=>document.getElementById(id);
- let products=[];
- const fields=['name','brand','category','tag','description','notes','price_full','price_d10','price_d30','stock_full','stock_d10','stock_d30','img_full','img_d10','img_d30'];
- const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
- const msg=(id,text,error=false)=>{const el=$(id);el.textContent=text;el.classList.remove('hidden','error');if(error)el.classList.add('error')};
- const hide=id=>$(id).classList.add('hidden');
- const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function setLoggedIn(user){$('loginCard').classList.toggle('hidden',!!user);$('app').classList.toggle('hidden',!user);$('logoutBtn').classList.toggle('hidden',!user)}
- async function checkSession(){
-  const {data:{session}}=await db.auth.getSession();
-  if(!session){setLoggedIn(null);return}
-  if(session.user.id!==ADMIN_UID){await db.auth.signOut();setLoggedIn(null);msg('loginMessage','Esta conta não tem permissão administrativa.',true);return}
-  setLoggedIn(session.user);await loadProducts();
- }
- $('loginForm').addEventListener('submit',async e=>{
-  e.preventDefault();hide('loginMessage');
-  const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
-  if(error){msg('loginMessage',error.message,true);return}
-  if(data.user.id!==ADMIN_UID){await db.auth.signOut();msg('loginMessage','Esta conta não está autorizada a administrar a REIS STORE.',true);return}
-  setLoggedIn(data.user);await loadProducts();
- });
- $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();setLoggedIn(null)});
- async function loadProducts(){
-  $('productRows').innerHTML='<tr><td colspan="5" class="muted">Carregando produtos...</td></tr>';
-  const {data,error}=await db.from('produtos').select('*').order('created_at',{ascending:false});
-  if(error){msg('listMessage','Erro ao carregar produtos: '+error.message,true);return}
-  products=data||[];render();
- }
- function render(){
-  const q=$('search').value.trim().toLowerCase(),cat=$('filter').value;
-  const visible=products.filter(p=>(!cat||p.category===cat)&&(!q||[p.name,p.brand].some(v=>String(v||'').toLowerCase().includes(q))));
-  $('totalCount').textContent=products.length;
-  $('activeCount').textContent=products.filter(p=>p.active).length;
-  $('stockCount').textContent=products.reduce((n,p)=>n+Number(p.stock_full||0)+Number(p.stock_d10||0)+Number(p.stock_d30||0),0);
-  $('productRows').innerHTML=visible.length?visible.map(p=>'<tr><td><div class="product">'+(p.img_full?'<img class="thumb" src="'+escapeHtml(p.img_full)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'<div class="thumb"></div>')+'<div><strong>'+escapeHtml(p.name)+'</strong><div class="muted">'+escapeHtml(p.brand||p.category||'')+'</div></div></div></td><td>'+money(p.price_full)+'</td><td>'+Number(p.stock_full||0)+'</td><td><span class="pill '+(p.active?'':'off')+'">'+(p.active?'Ativo':'Inativo')+'</span></td><td><div class="actions"><button class="btn secondary small" data-edit="'+p.id+'">Editar</button><button class="btn secondary small" data-toggle="'+p.id+'">'+(p.active?'Desativar':'Ativar')+'</button><button class="btn danger small" data-delete="'+p.id+'">Excluir</button></div></td></tr>').join(''):'<tr><td colspan="5" class="muted">Nenhum produto encontrado.</td></tr>';
- }
- $('search').addEventListener('input',render);$('filter').addEventListener('change',render);
- function resetForm(){ $('productForm').reset();$('productId').value='';$('active').checked=true;['price_full','price_d10','price_d30','stock_full','stock_d10','stock_d30'].forEach(id=>$(id).value='0');$('formTitle').textContent='Adicionar produto';$('saveBtn').textContent='Salvar produto';hide('formMessage')}
- $('cancelBtn').addEventListener('click',resetForm);
- $('productForm').addEventListener('submit',async e=>{
-  e.preventDefault();$('saveBtn').disabled=true;hide('formMessage');
-  const payload={};
-  fields.forEach(k=>{const el=$(k);payload[k]=['price_full','price_d10','price_d30','stock_full','stock_d10','stock_d30'].includes(k)?Number(el.value||0):(el.value.trim()||null)});
-  payload.active=$('active').checked;
-  const id=$('productId').value;
-  const result=id?await db.from('produtos').update(payload).eq('id',id).select().single():await db.from('produtos').insert(payload).select().single();
-  $('saveBtn').disabled=false;
-  if(result.error){msg('formMessage','Não foi possível salvar: '+result.error.message,true);return}
-  msg('formMessage',id?'Produto atualizado com sucesso.':'Produto cadastrado com sucesso.');
-  resetForm();await loadProducts();
- });
- $('productRows').addEventListener('click',async e=>{
-  const edit=e.target.closest('[data-edit]'),toggle=e.target.closest('[data-toggle]'),del=e.target.closest('[data-delete]');
-  if(edit){const p=products.find(x=>String(x.id)===edit.dataset.edit);if(!p)return;$('productId').value=p.id;fields.forEach(k=>$(k).value=p[k]??'');$('active').checked=!!p.active;$('formTitle').textContent='Editar produto';$('saveBtn').textContent='Salvar alterações';window.scrollTo({top:0,behavior:'smooth'});return}
-  if(toggle){const p=products.find(x=>String(x.id)===toggle.dataset.toggle);if(!p)return;const {error}=await db.from('produtos').update({active:!p.active}).eq('id',p.id);if(error){msg('listMessage','Erro ao alterar status: '+error.message,true);return}await loadProducts();return}
-  if(del){const p=products.find(x=>String(x.id)===del.dataset.delete);if(!p||!confirm('Excluir permanentemente "'+p.name+'"?'))return;const {error}=await db.from('produtos').delete().eq('id',p.id);if(error){msg('listMessage','Erro ao excluir: '+error.message,true);return}await loadProducts()}
- });
- db.auth.onAuthStateChange((_event,session)=>{if(!session)setLoggedIn(null)});
- checkSession();
+(()=> {
+const SUPABASE_URL='https://cuyppgxhmssgmrzycnrc.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Tmn0ILumHozAbDl7kZDlYA_5Et4UjdH';
+const ADMIN_UID='3ca0c896-cef7-4ff6-964a-ffcf61b11cef';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY),$=id=>document.getElementById(id);
+let products=[];
+const fields=['name','brand','category','tag','description','notes','price_full','price_d10','price_d30','stock_full','stock_d10','stock_d30','img_full','img_d10','img_d30'];
+const numeric=['price_full','price_d10','price_d30','stock_full','stock_d10','stock_d30'];
+const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const showMsg=(id,t,error=false)=>{const e=$(id);e.textContent=t;e.classList.remove('hidden','error');if(error)e.classList.add('error')};
+const hide=id=>$(id).classList.add('hidden');
+function authView(user){$('loginScreen').classList.toggle('hidden',!!user);$('appShell').classList.toggle('hidden',!user)}
+function switchView(name){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));$('view-'+name).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));const titles={overview:['Painel administrativo','Gerencie os produtos da sua loja.'],products:['Produtos cadastrados','Consulte e gerencie o catálogo completo.'],create:['Cadastro de produto','Adicione ou atualize os produtos da REIS STORE.'],stock:['Estoque e preços','Acompanhe a disponibilidade de frascos e decants.']};$('pageTitle').textContent=titles[name][0];$('pageSubtitle').textContent=titles[name][1]}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{resetForm();switchView(b.dataset.go)}));
+async function loadProducts(){const {data,error}=await db.from('produtos').select('*').order('created_at',{ascending:false});if(error){showMsg('overviewMessage','Falha ao carregar: '+error.message,true);return}products=data||[];renderAll()}
+function updateStats(){$('totalCount').textContent=products.length;$('activeCount').textContent=products.filter(p=>p.active).length;$('lowCount').textContent=products.filter(p=>p.active&&Number(p.stock_full||0)+Number(p.stock_d10||0)+Number(p.stock_d30||0)<=3).length;$('stockCount').textContent=products.reduce((n,p)=>n+Number(p.stock_full||0)+Number(p.stock_d10||0)+Number(p.stock_d30||0),0)}
+function tableRows(target,query='',cat='',lowOnly=false){const q=query.trim().toLowerCase();const list=products.filter(p=>(!cat||p.category===cat)&&(!q||[p.name,p.brand].some(v=>String(v||'').toLowerCase().includes(q)))&&(!lowOnly||Number(p.stock_full||0)+Number(p.stock_d10||0)+Number(p.stock_d30||0)<=3));$(target).innerHTML=list.length?list.map(p=>'<tr><td><div class="prod">'+(p.img_full?'<img class="thumb" src="'+esc(p.img_full)+'" alt="" onerror="this.style.display=\'none\'">':'<div class="thumb"></div>')+'<div><b>'+esc(p.name)+'</b><div class="muted">'+esc(p.brand||'Sem marca')+'</div></div></div></td><td>'+esc(p.category||'—')+'</td><td>'+money(p.price_full)+'</td><td>'+(Number(p.stock_full||0)+Number(p.stock_d10||0)+Number(p.stock_d30||0))+'</td><td><span class="pill '+(p.active?'':'off')+'">'+(p.active?'Ativo':'Inativo')+'</span></td><td><div class="actions"><button class="btn ghost mini" data-edit="'+p.id+'">Editar</button><button class="btn ghost mini" data-toggle="'+p.id+'">'+(p.active?'Desativar':'Ativar')+'</button><button class="btn danger mini" data-delete="'+p.id+'">Excluir</button></div></td></tr>').join(''):'<tr><td colspan="6" class="empty">Nenhum produto encontrado.</td></tr>'}
+function renderStock(){$('stockRows').innerHTML=products.length?products.map(p=>{const total=Number(p.stock_full||0)+Number(p.stock_d10||0)+Number(p.stock_d30||0);return '<tr><td><b>'+esc(p.name)+'</b></td><td>'+money(p.price_full)+' <span class="muted">· '+Number(p.stock_full||0)+' un.</span></td><td>'+money(p.price_d10)+' <span class="muted">· '+Number(p.stock_d10||0)+' un.</span></td><td>'+money(p.price_d30)+' <span class="muted">· '+Number(p.stock_d30||0)+' un.</span></td><td class="'+(total<=3?'low':'')+'">'+(total<=3?'Estoque baixo':'Disponível')+'</td></tr>'}).join(''):'<tr><td colspan="5" class="empty">Nenhum produto cadastrado.</td></tr>'}
+function renderAll(){updateStats();tableRows('overviewRows',$('searchOverview').value,$('filterOverview').value);tableRows('productsRows',$('searchProducts').value,$('filterProducts').value);renderStock()}
+['searchOverview','filterOverview','searchProducts','filterProducts'].forEach(id=>$(id).addEventListener(id.startsWith('search')?'input':'change',renderAll));
+['refreshOverview','refreshProducts','refreshStock'].forEach(id=>$(id).addEventListener('click',loadProducts));
+function resetForm(){$('productForm').reset();$('productId').value='';$('active').checked=true;numeric.forEach(id=>$(id).value='0');$('formTitle').textContent='Cadastrar produto';$('saveBtn').textContent='Salvar produto';$('backBtn').classList.add('hidden');hide('formMessage')}
+$('cancelBtn').addEventListener('click',resetForm);$('backBtn').addEventListener('click',()=>switchView('products'));
+$('productForm').addEventListener('submit',async e=>{e.preventDefault();$('saveBtn').disabled=true;hide('formMessage');const payload={};fields.forEach(k=>payload[k]=numeric.includes(k)?Number($(k).value||0):($(k).value.trim()||null));payload.active=$('active').checked;const id=$('productId').value;const result=id?await db.from('produtos').update(payload).eq('id',id).select().single():await db.from('produtos').insert(payload).select().single();$('saveBtn').disabled=false;if(result.error){showMsg('formMessage','Não foi possível salvar: '+result.error.message,true);return}showMsg('formMessage',id?'Produto atualizado com sucesso.':'Produto cadastrado com sucesso.');resetForm();await loadProducts();switchView('products')});
+document.body.addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]'),toggle=e.target.closest('[data-toggle]'),del=e.target.closest('[data-delete]');if(edit){const p=products.find(x=>String(x.id)===edit.dataset.edit);if(!p)return;$('productId').value=p.id;fields.forEach(k=>$(k).value=p[k]??'');$('active').checked=!!p.active;$('formTitle').textContent='Editar produto';$('saveBtn').textContent='Salvar alterações';$('backBtn').classList.remove('hidden');switchView('create');window.scrollTo({top:0,behavior:'smooth'});return}if(toggle){const p=products.find(x=>String(x.id)===toggle.dataset.toggle);if(!p)return;const {error}=await db.from('produtos').update({active:!p.active}).eq('id',p.id);if(error){showMsg('overviewMessage',error.message,true);return}await loadProducts();return}if(del){const p=products.find(x=>String(x.id)===del.dataset.delete);if(!p||!confirm('Excluir permanentemente "'+p.name+'"?'))return;const {error}=await db.from('produtos').delete().eq('id',p.id);if(error){showMsg('overviewMessage',error.message,true);return}await loadProducts()}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();hide('loginMessage');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){showMsg('loginMessage',error.message,true);return}if(data.user.id!==ADMIN_UID){await db.auth.signOut();showMsg('loginMessage','Esta conta não possui permissão administrativa.',true);return}authView(data.user);await loadProducts()});
+$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();authView(null)});
+async function init(){const {data:{session}}=await db.auth.getSession();if(!session){authView(null);return}if(session.user.id!==ADMIN_UID){await db.auth.signOut();authView(null);return}authView(session.user);await loadProducts()}
+db.auth.onAuthStateChange((_event,session)=>{if(!session)authView(null)});init();
 })();
 </script>
-</body>
-</html>
+</body></html>
