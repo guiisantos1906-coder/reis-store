@@ -756,5 +756,27 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
  window.reisRefreshSelects=function(){document.querySelectorAll(selector).forEach(select=>{if(select._reisSync)select._reisSync();else enhance(select)})};
 })();
 </script>
+
+<style id="reis-select-layer-fix">
+/* Menus devem ficar visualmente separados do conteúdo atrás deles */
+#atmosphereCanvas{z-index:1!important}
+.reis-select-host{z-index:5}
+.reis-select-host.is-open{z-index:9999!important}
+.reis-select-menu{
+ background:rgba(12,16,14,.99)!important;
+ background-image:linear-gradient(145deg,rgba(23,29,25,.995),rgba(10,14,12,.995))!important;
+ opacity:1!important;
+ -webkit-backdrop-filter:blur(18px);
+ backdrop-filter:blur(18px);
+ isolation:isolate;
+ box-shadow:0 24px 60px rgba(0,0,0,.88),0 0 0 1px rgba(220,194,135,.12),inset 0 1px rgba(255,255,255,.045)!important;
+}
+.reis-select-menu:before{content:"";position:sticky;top:0;display:block;height:0;background:#111713;z-index:1}
+.reis-select-option{background-color:rgba(15,20,17,.98)!important;position:relative;z-index:2}
+.reis-select-option[aria-selected="true"]{background:linear-gradient(90deg,rgba(196,165,96,.24),rgba(196,165,96,.1))!important}
+.reis-select-search{background:rgba(9,13,11,.995)!important;position:sticky;top:0;z-index:4;box-shadow:0 5px 12px rgba(0,0,0,.35)}
+.reis-select-host.is-open .reis-select-menu{animation:reisSelectIn .14s ease-out}
+@media(prefers-reduced-motion:reduce){.reis-select-host.is-open .reis-select-menu{animation:none}}
+</style>
 </body>
 </html>
