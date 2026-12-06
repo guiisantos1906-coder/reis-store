@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="REIS STORE">
+  <g fill="none" stroke="#D8B96F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".24">
+    <path d="M166 260 128 112l116 91 76-128 76 128 116-91-38 148Z"/>
+    <path d="M166 260h308l-18 54H184Z"/>
+    <path d="M194 344h252M218 365h204"/>
+    <circle cx="128" cy="112" r="13"/><circle cx="244" cy="203" r="11"/><circle cx="320" cy="75" r="14"/><circle cx="396" cy="203" r="11"/><circle cx="512" cy="112" r="13"/>
+    <path d="M230 405h180"/>
+  </g>
+  <text x="320" y="474" fill="#E8CC8C" fill-opacity=".19" text-anchor="middle" font-family="Georgia,serif" font-size="58" letter-spacing="9">REIS STORE</text>
+  <text x="320" y="520" fill="#E8CC8C" fill-opacity=".16" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" letter-spacing="9">FRAGRÂNCIAS &amp; DECANTS</text>
+</svg>
