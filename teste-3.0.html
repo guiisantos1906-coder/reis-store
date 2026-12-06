@@ -793,5 +793,34 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
 .reis-select-menu .reis-select-option{background:#141a16!important;color:#f0eee5!important;min-height:48px}
 .reis-select-menu .reis-select-option[aria-selected="true"]{background:linear-gradient(90deg,#3a3020,#211e17)!important;color:#f4d99b!important}
 .reis-select-menu .reis-select-search{background:#0b100d!important;color:#fff!important}
-</style></body>
+</style>
+<style id="reis-product-image-spacing-fix">
+/* Catálogo: reserva espaço próprio para a foto e protege os textos/badges */
+#products .product{display:flex!important;flex-direction:column!important;overflow:hidden!important;isolation:isolate!important}
+#products .product-image{
+ position:relative!important;display:flex!important;flex:0 0 235px!important;
+ width:100%!important;height:235px!important;min-height:235px!important;
+ box-sizing:border-box!important;padding:42px 16px 14px!important;
+ align-items:center!important;justify-content:center!important;
+ overflow:hidden!important;z-index:0!important;
+}
+#products .product-image img{
+ position:relative!important;display:block!important;inset:auto!important;
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center center!important;
+ transform:none!important;filter:drop-shadow(0 10px 12px rgba(0,0,0,.42))!important;
+}
+#products .product:hover .product-image img{transform:scale(1.025)!important}
+#products .product-image .tag{position:absolute!important;z-index:5!important;top:10px!important;left:10px!important;max-width:calc(100% - 20px)!important}
+#products .product-image-hint{z-index:6!important}
+#products .product-info{position:relative!important;display:flex!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;box-sizing:border-box!important;z-index:2!important;padding:15px!important;background:#101212!important}
+#products .product-brand,#products .product-name,#products .vibe-tag,#products .product-desc{position:relative!important;z-index:2!important;overflow-wrap:anywhere!important}
+#products .product-name{margin-top:7px!important;line-height:1.3!important}
+@media(max-width:650px){
+ #products .product-image{flex-basis:205px!important;height:205px!important;min-height:205px!important;padding:39px 12px 12px!important}
+ #products .product-info{padding:13px 12px!important}
+ #products .product-image img{transform:none!important}
+}
+</style>
+</body>
 </html>
