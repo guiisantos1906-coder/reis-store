@@ -591,12 +591,24 @@ function recommendReis(){
  };
  candidates=candidates.map(x=>({p:x.p,d:x.d,price:x.price,s:score(x.p)})).sort((a,b)=>b.s-a.s||a.price-b.price).slice(0,3);
  const box=$('#consultorResults');
- if(!candidates.length){box.innerHTML='<div class="consultor-empty">Não encontramos opções nessa faixa no catálogo atual. Tente ampliar o orçamento ou fale com a gente.</div>';return}
- box.innerHTML=candidates.map(x=>{
+ if(!candidates.length){box.innerHTML='<div class="consultor-empty"><strong>Nenhuma opção encontrada nesta seleção.</strong><span>Tente ampliar a faixa de investimento ou escolha frasco original/decant conforme a disponibilidade.</span></div>';return}
+ const reasonFor=x=>{
+  const t=words(x.p),reasons=[];
+  if(olf==='fresh'&&/(cítric|fresc|gengibre|aromátic)/.test(t))reasons.push('perfil fresco ou cítrico');
+  if(olf==='sweet'&&/(doce|envolvente|baunilha|gourmand|âmbar)/.test(t))reasons.push('perfil doce ou envolvente');
+  if(olf==='woody'&&/(madeir|wood|amadeir)/.test(t))reasons.push('notas amadeiradas');
+  if(olf==='strong'&&/(marcant|intens|presença|forte|noite)/.test(t))reasons.push('perfil marcante');
+  if(occasion==='daily'&&/(fresc|cítric|confort|dia)/.test(t))reasons.push('uso no dia a dia');
+  if(occasion==='night'&&/(intens|marcant|presença|envolvente)/.test(t))reasons.push('ocasiões à noite');
+  if(occasion==='special'&&/(sofistic|marcant|presença|elegant)/.test(t))reasons.push('ocasiões especiais');
+  return reasons.length?'Selecionado por '+reasons.slice(0,2).join(' e ')+'.':'Uma opção para você explorar dentro da seleção disponível.';
+ };
+ box.innerHTML='<div class="consultor-results-head"><span class="eyebrow">CURADORIA REIS</span><strong>Encontramos opções para explorar</strong><small>Recomendações baseadas nas informações cadastradas para cada fragrância.</small></div>'+candidates.map((x,i)=>{
   const action=x.d?"openDecantChoicesFor('"+x.d.id+"')":"showDetails('"+x.p.id+"')";
   const cartId=x.d?x.d.id+'-decant10':x.p.id;
-  const label=format==='decant'?'Decant 10 ml · ':'Frasco original · ';
-  return '<article class="consultor-result">'+(x.p.image?'<img class="consultor-result-image" src="'+safe(x.p.image)+'" alt="'+safe(x.p.name)+'" loading="lazy">':'')+'<span class="match-badge">'+(x.s>=5?'Alta afinidade':x.s>=3?'Boa afinidade':'Opção para explorar')+'</span><strong>'+safe(x.p.name)+'</strong><small>'+safe(x.p.description)+'</small><span class="price">'+label+money(x.price)+'</span><button type="button" onclick="'+action+'">Ver opções ↗</button><button type="button" onclick="addToCart(\''+cartId+'\')">Adicionar ao carrinho +</button></article>';
+  const label=format==='decant'?'Decant 10 ml':'Frasco original';
+  const badge=x.s>=5?'Alta afinidade':x.s>=3?'Boa afinidade':'Para explorar';
+  return '<article class="consultor-result"><div class="consultor-result-media">'+(x.p.image?'<img class="consultor-result-image" src="'+safe(x.p.image)+'" alt="'+safe(x.p.name)+'" loading="lazy">':'<span class="consultor-result-placeholder">♛</span>')+'<span class="match-badge">'+(i+1)+' · '+badge+'</span></div><div class="consultor-result-copy"><span class="consultor-result-brand">'+safe(x.p.brand||'REIS STORE')+'</span><strong>'+safe(x.p.name)+'</strong><small>'+safe(reasonFor(x))+'</small><span class="consultor-result-format">'+label+'</span><span class="price">'+money(x.price)+'</span></div><div class="consultor-result-actions"><button type="button" onclick="'+action+'">Conhecer fragrância ↗</button><button type="button" class="consultor-add" onclick="addToCart(\''+cartId+'\')">Adicionar ao carrinho +</button></div></article>';
  }).join('');
 }
 function resetReisConsultor(){ $('#perfilOlfativo').value='any';$('#perfilOcasion').value='any';if($('#perfilFormato'))$('#perfilFormato').value='frasco';$('#perfilBudget').value='any';$('#consultorResults').innerHTML='';if(window.reisRefreshSelects)window.reisRefreshSelects();}
@@ -821,6 +833,58 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
  #products .product-info{padding:13px 12px!important}
  #products .product-image img{transform:none!important}
 }
+</style>
+
+<style id="reis-premium-refresh">
+/* Vitrine premium: hierarquia, movimento e foco nas fragrâncias */
+#products .product{border-radius:20px;border-color:rgba(198,176,119,.2);background:linear-gradient(160deg,#171b18,#0d100f);box-shadow:0 12px 28px rgba(0,0,0,.18);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+#products .product:hover{transform:translateY(-5px);border-color:rgba(216,190,130,.58);box-shadow:0 22px 42px rgba(0,0,0,.32),0 0 24px rgba(196,165,96,.07)}
+#products .product-image{background:radial-gradient(ellipse at 50% 45%,rgba(190,166,105,.17),transparent 63%),linear-gradient(145deg,#171b18,#0b0e0d);border-bottom:1px solid rgba(198,176,119,.12)}
+#products .product-image img{transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .3s ease;filter:drop-shadow(0 15px 18px rgba(0,0,0,.5))}
+#products .product:hover .product-image img{transform:scale(1.055)!important;filter:drop-shadow(0 18px 22px rgba(0,0,0,.58))}
+#products .product-info{gap:2px}
+#products .product-brand{color:#c9b47d;letter-spacing:.2em}
+#products .product-name{font-family:Georgia,serif;font-size:clamp(16px,1.5vw,20px);line-height:1.25}
+#products .vibe-tag{border-left:2px solid #bda36a;background:rgba(190,166,105,.075);border-radius:0 8px 8px 0;padding:8px 10px;color:#d9cfb1;line-height:1.45}
+#products .product-desc{font-size:12px;line-height:1.65}
+#products .product-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:auto}
+#products .add{width:42px;height:42px;border-color:rgba(211,187,129,.55);color:#e3cb91;transition:background .2s,transform .2s}
+#products .add:hover{background:rgba(211,187,129,.13);transform:scale(1.06)}
+#products .product-details-btn{border-color:rgba(211,187,129,.42);border-radius:11px;letter-spacing:.1em;transition:background .2s,border-color .2s}
+#products .product-details-btn:hover{background:rgba(211,187,129,.1);border-color:#d6bd85}
+/* Consultor: recomendações com contexto e chamadas claras */
+#consultor{scroll-margin-top:100px}
+.consultor-results{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.consultor-results-head{grid-column:1/-1;display:flex;flex-direction:column;gap:5px;padding:15px 17px;border:1px solid rgba(202,179,119,.2);border-radius:14px;background:linear-gradient(110deg,rgba(195,169,105,.11),rgba(255,255,255,.02))}
+.consultor-results-head strong{font:22px Georgia,serif;color:#f1eadb}
+.consultor-results-head small{color:#a9aca3;font-size:11px;line-height:1.5}
+.consultor-result{padding:0;overflow:hidden;border-radius:16px;background:linear-gradient(160deg,#1a201c,#0c100e);border-color:rgba(202,179,119,.25);gap:0;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.consultor-result-media{height:155px;position:relative;display:grid;place-items:center;padding:12px;background:radial-gradient(ellipse,rgba(190,166,105,.16),transparent 70%)}
+.consultor-result-image{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.4))}
+.consultor-result-placeholder{font:48px Georgia;color:#c6ad75}
+.consultor-result-media .match-badge{position:absolute;left:10px;top:10px;padding:6px 9px;border:1px solid rgba(211,187,129,.35);border-radius:20px;background:#171b18;color:#e4d09c;font-size:9px;letter-spacing:.05em}
+.consultor-result-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:13px;flex:1}
+.consultor-result-brand{color:#c9b47d;font-size:9px;letter-spacing:.17em;text-transform:uppercase}
+.consultor-result strong{font:17px Georgia,serif;line-height:1.25;color:#f4efe4}
+.consultor-result small{font-size:11px;line-height:1.55;color:#aeb2a9}
+.consultor-result-format{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#c9b47d}
+.consultor-result .price{font-size:16px;color:#f0d89f}
+.consultor-result-actions{display:grid;grid-template-columns:1fr;padding:0 12px 12px;gap:7px}
+.consultor-result-actions button{width:100%;min-height:40px;border:1px solid rgba(211,187,129,.5);background:rgba(211,187,129,.08);color:#e8d39e;border-radius:9px;font-size:10px;letter-spacing:.05em}
+.consultor-result-actions .consultor-add{background:linear-gradient(110deg,#d9bd7d,#b99a5a);color:#171510;border-color:transparent;font-weight:700}
+.consultor-empty{display:flex;flex-direction:column;gap:7px}
+@media(max-width:650px){
+ #products .product{border-radius:17px}
+ #products .product-name{font-size:16px}
+ .consultor-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .consultor-result-media{height:125px;padding:9px}
+ .consultor-result-copy{padding:10px;gap:6px}
+ .consultor-result strong{font-size:14px}
+ .consultor-result small{font-size:10px}
+ .consultor-result-actions{padding:0 9px 9px}
+ .consultor-result-actions button{font-size:9px;padding:9px 5px}
+}
+@media(prefers-reduced-motion:reduce){#products .product,#products .product-image img,#products .add{transition:none!important}}
 </style>
 </body>
 </html>
