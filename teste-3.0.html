@@ -714,7 +714,15 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
 (function(){
  const selector='select';
  let opened=null;
- function closeAll(){document.querySelectorAll('.reis-select-host.is-open').forEach(host=>{host.classList.remove('is-open');const trigger=host.querySelector('.reis-select-trigger');if(trigger)trigger.setAttribute('aria-expanded','false')});opened=null}
+ function positionMenu(host){
+  if(!host)return;const trigger=host.querySelector('.reis-select-trigger'),menu=host.querySelector('.reis-select-menu');if(!trigger||!menu)return;
+  const r=trigger.getBoundingClientRect(),gap=8,pad=12,maxH=Math.min(360,window.innerHeight*.48);
+  menu.style.position='fixed';menu.style.left=Math.max(pad,Math.min(r.left,window.innerWidth-r.width-pad))+'px';menu.style.width=Math.min(r.width,window.innerWidth-pad*2)+'px';menu.style.maxHeight=maxH+'px';
+  const below=window.innerHeight-r.bottom-gap-pad,above=r.top-gap-pad;
+  if(below>=Math.min(220,maxH)||below>=above){menu.style.top=(r.bottom+gap)+'px';menu.style.bottom='auto';menu.style.maxHeight=Math.max(130,Math.min(maxH,below))+'px'}
+  else{menu.style.top='auto';menu.style.bottom=(window.innerHeight-r.top+gap)+'px';menu.style.maxHeight=Math.max(130,Math.min(maxH,above))+'px'}
+ }
+ function closeAll(){document.querySelectorAll('.reis-select-host.is-open').forEach(host=>{host.classList.remove('is-open');const trigger=host.querySelector('.reis-select-trigger');if(trigger)trigger.setAttribute('aria-expanded','false');const menu=host.querySelector('.reis-select-menu');if(menu){menu.style.display='none';menu.style.top='';menu.style.bottom='';menu.style.left='';menu.style.width='';menu.style.position=''}});opened=null;}
  function sync(host){
   const select=host.querySelector('select');if(!select)return;
   const trigger=host.querySelector('.reis-select-trigger');const value=host.querySelector('.reis-select-value');const menu=host.querySelector('.reis-select-menu');const search=host.querySelector('.reis-select-search');
@@ -743,15 +751,16 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
   const menu=document.createElement('div');menu.className='reis-select-menu';menu.setAttribute('role','listbox');
   const searchable=select.id==='compareOne'||select.id==='compareTwo'||select.options.length>8;
   let search=null;if(searchable){search=document.createElement('input');search.type='search';search.className='reis-select-search';search.placeholder='Buscar opção...';search.setAttribute('aria-label','Buscar opção');search.addEventListener('input',()=>sync(host));menu.appendChild(search)}
-  host.appendChild(trigger);host.appendChild(menu);
-  trigger.addEventListener('click',()=>{const wasOpen=host.classList.contains('is-open');closeAll();if(!wasOpen){host.classList.add('is-open');trigger.setAttribute('aria-expanded','true');opened=host;if(search){search.value='';sync(host);search.focus()}else sync(host)}});
+  host.appendChild(trigger);document.body.appendChild(menu);menu.style.display='none';
+  trigger.addEventListener('click',()=>{const wasOpen=host.classList.contains('is-open');closeAll();if(!wasOpen){host.classList.add('is-open');trigger.setAttribute('aria-expanded','true');opened=host;menu.style.display='block';if(search){search.value='';sync(host)}else sync(host);positionMenu(host);if(search)search.focus()}});
   select.addEventListener('change',()=>sync(host));
   select._reisSync=()=>sync(host);
   const observer=new MutationObserver(()=>sync(host));observer.observe(select,{childList:true,subtree:true,attributes:true});
   sync(host);
  }
  document.querySelectorAll(selector).forEach(enhance);
- document.addEventListener('click',e=>{if(opened&&!opened.contains(e.target))closeAll()});
+ document.addEventListener('click',e=>{if(opened&&!opened.contains(e.target)&&!opened.querySelector('.reis-select-menu').contains(e.target))closeAll()});
+ window.addEventListener('resize',()=>{if(opened)positionMenu(opened)});window.addEventListener('scroll',()=>{if(opened)positionMenu(opened)},true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){const trigger=opened.querySelector('.reis-select-trigger');closeAll();trigger&&trigger.focus()}});
  window.reisRefreshSelects=function(){document.querySelectorAll(selector).forEach(select=>{if(select._reisSync)select._reisSync();else enhance(select)})};
 })();
@@ -778,5 +787,11 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
 .reis-select-host.is-open .reis-select-menu{animation:reisSelectIn .14s ease-out}
 @media(prefers-reduced-motion:reduce){.reis-select-host.is-open .reis-select-menu{animation:none}}
 </style>
-</body>
+<style id="reis-select-portal-fix">
+/* Menus em camada global: não ficam presos ao bloco/ seção do formulário */
+.reis-select-menu{position:fixed!important;z-index:2147483000!important;display:none;overflow:auto;max-height:48vh;opacity:1!important;background:#101612!important;background-image:linear-gradient(145deg,#1b211d,#0c100e)!important;border:1px solid rgba(211,187,129,.65)!important;border-radius:15px!important;box-shadow:0 26px 70px rgba(0,0,0,.96),0 0 0 1px rgba(220,194,135,.16)!important;isolation:isolate}
+.reis-select-menu .reis-select-option{background:#141a16!important;color:#f0eee5!important;min-height:48px}
+.reis-select-menu .reis-select-option[aria-selected="true"]{background:linear-gradient(90deg,#3a3020,#211e17)!important;color:#f4d99b!important}
+.reis-select-menu .reis-select-search{background:#0b100d!important;color:#fff!important}
+</style></body>
 </html>
