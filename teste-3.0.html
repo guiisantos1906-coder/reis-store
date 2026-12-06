@@ -907,15 +907,13 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
 
 <script id="reis-reviews-client">
 (function(){
- const db=window.supabaseClient||window.supabase;
+ const client=typeof reisSupabase!=='undefined'?reisSupabase:null;
  const list=document.getElementById('reisReviewsList'),form=document.getElementById('reisReviewForm'),product=document.getElementById('reviewProduct');
  if(!list||!form)return;
  const safeText=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const data=Array.isArray(window.productsData)?window.productsData:[];
+ const data=typeof productsData!=='undefined'?productsData:[];
  product.innerHTML='<option value="">Selecione um perfume</option>'+data.map(p=>'<option value="'+safeText(p.id)+'">'+safeText(p.name)+'</option>').join('');
  async function loadReviews(){
-  if(!window.supabase||!window.supabase.createClient){list.innerHTML='<p class="review-muted">Avaliações serão ativadas após configurar a tabela no Supabase.</p>';return}
-  const client=window.reisSupabase||window.supabaseClient;
   if(!client){list.innerHTML='<p class="review-muted">A área de avaliações aguarda a configuração do banco de dados.</p>';return}
   const {data,error}=await client.from('reis_reviews').select('display_name,product_name,rating,comment,created_at').eq('approved',true).order('created_at',{ascending:false}).limit(12);
   if(error){list.innerHTML='<p class="review-muted">Aplique o arquivo sql/reviews-loyalty.sql no Supabase para ativar as avaliações.</p>';return}
@@ -923,7 +921,6 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
  }
  form.addEventListener('submit',async e=>{
   e.preventDefault();const feedback=document.getElementById('reviewFeedback'),btn=form.querySelector('button[type=submit]');
-  const client=window.reisSupabase||window.supabaseClient;
   if(!client){feedback.textContent='A área ainda aguarda a configuração do Supabase.';return}
   const id=product.value,p=data.find(x=>String(x.id)===id);if(!p){feedback.textContent='Selecione um perfume.';return}
   btn.disabled=true;btn.textContent='Enviando...';
