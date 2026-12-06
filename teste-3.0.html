@@ -174,6 +174,68 @@ footer{border-top:1px solid var(--line);background:#060707;color:var(--muted);pa
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
+
+/* REFINAMENTO MOBILE — controles, consultor, comparador e imagens */
+:root{color-scheme:dark}
+select,.select,.consultor-field select,.compare-controls select{
+ -webkit-appearance:none;appearance:none;width:100%;min-height:52px;
+ padding:13px 46px 13px 16px;border:1px solid rgba(193,174,119,.34);
+ border-radius:13px;color:#f2eee3;
+ background-color:#111513;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23d4bd83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 16px center;
+ box-shadow:inset 0 1px rgba(255,255,255,.025),0 5px 16px rgba(0,0,0,.14);
+ font:inherit;font-size:14px;line-height:1.35;transition:border-color .2s,box-shadow .2s,background-color .2s;
+}
+select:focus,.select:focus,.consultor-field select:focus,.compare-controls select:focus{
+ outline:none;border-color:#d6bd7e;box-shadow:0 0 0 3px rgba(214,189,126,.13),0 8px 22px rgba(0,0,0,.2)
+}
+select option{background:#151a18;color:#f2eee3;padding:12px}
+.consultor{position:relative;overflow:hidden;border:1px solid rgba(193,174,119,.27);border-radius:24px;padding:clamp(20px,4vw,38px);background:radial-gradient(ellipse at 90% 0%,rgba(188,160,91,.13),transparent 42%),linear-gradient(145deg,rgba(22,26,23,.98),rgba(9,12,11,.98));box-shadow:0 20px 55px rgba(0,0,0,.28)}
+.consultor:before{content:"♛";position:absolute;right:18px;top:8px;color:rgba(213,190,132,.055);font:120px Georgia;pointer-events:none}
+.consultor>.eyebrow,.consultor>h3,.consultor-grid,.consultor-actions,.consultor-results{position:relative;z-index:1}
+.consultor>h3{font-size:clamp(25px,4vw,38px);line-height:1.18;max-width:540px}
+.consultor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.consultor-field{min-width:0;padding:15px;border:1px solid rgba(193,174,119,.17);border-radius:15px;background:rgba(255,255,255,.025)}
+.consultor-field label,.compare-controls label{display:block;margin-bottom:9px;color:#d7c38e;font-size:10px;font-weight:650;letter-spacing:.15em;text-transform:uppercase}
+.consultor-field select{display:block}
+.consultor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.consultor-actions .btn{min-height:49px}
+.consultor-results{gap:14px}
+.compare-panel{padding:clamp(16px,3vw,28px);background:radial-gradient(ellipse at 5% 0%,rgba(183,163,107,.09),transparent 38%),linear-gradient(145deg,#171b18,#0c0f0e);box-shadow:0 18px 45px rgba(0,0,0,.2)}
+.compare-controls{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:14px;align-items:end}
+.compare-controls .btn{grid-column:1/-1;width:100%;min-height:52px;justify-content:center;margin-top:2px}
+.compare-controls label{min-width:0}
+.compare-versus{text-align:center;padding:0 0 13px}
+.compare-card{overflow:hidden;border-color:rgba(193,174,119,.2);background:linear-gradient(160deg,#171b18,#0d100f);box-shadow:0 10px 25px rgba(0,0,0,.16)}
+.compare-card img{height:clamp(125px,26vw,190px);max-width:100%;object-fit:contain;background:radial-gradient(ellipse,rgba(185,164,109,.11),transparent 72%);border-radius:10px}
+.compare-card h3{overflow-wrap:anywhere}
+.compare-card .product-details-btn{width:100%}
+/* Isola a fotografia do conteúdo textual para impedir sobreposição */
+#products .product{min-width:0;isolation:isolate;overflow:hidden}
+#products .product-image{position:relative;z-index:0;display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:100%;height:clamp(190px,25vw,280px);min-height:0;padding:16px;overflow:hidden;contain:paint}
+#products .product-image img{position:relative;inset:auto;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;transform:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.45))}
+#products .product:hover .product-image img{transform:scale(1.045) translateY(-2px)}
+#products .product-info{position:relative;z-index:1;min-width:0;background:#101212;overflow-wrap:anywhere}
+#products .product-name{line-height:1.28;overflow-wrap:anywhere}
+#products .product-image-hint{z-index:2}
+@media(max-width:650px){
+ .consultor{border-radius:19px;padding:19px 15px}
+ .consultor-grid{grid-template-columns:1fr;gap:10px}
+ .consultor-field{padding:13px}
+ .consultor-field select{min-height:50px;font-size:14px}
+ .consultor-actions{display:grid;grid-template-columns:1fr auto}
+ .consultor-actions .btn{padding:13px 15px}
+ .compare-controls{grid-template-columns:1fr;gap:10px}
+ .compare-versus{display:none}
+ .compare-controls .btn{grid-column:auto}
+ .compare-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .compare-card{padding:10px}
+ #products .product-image{height:clamp(165px,52vw,225px);padding:12px}
+ #products .product-image img{transform:none}
+ #products .product-info{padding:13px 12px}
+}
+@media(prefers-reduced-motion:reduce){select,.select,.consultor,.compare-panel{transition:none!important}}
 /* Consultor REIS — cartões de recomendação */
 .consultor-result-image{width:100%;height:145px;object-fit:contain;background:radial-gradient(ellipse,#30332e,#101212 72%);border-radius:9px;padding:8px}
 .consultor-result .match-badge{display:inline-flex;align-self:flex-start;border:1px solid rgba(183,163,107,.4);border-radius:99px;padding:5px 8px;color:var(--gold2);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
