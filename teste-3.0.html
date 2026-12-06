@@ -469,9 +469,14 @@ function setReisKitSize(size){
  renderReisKitBuilder();
 }
 function toggleReisKitItem(id){
- const index=reisSelectedKitIds.indexOf(id);
- if(index>=0)reisSelectedKitIds.splice(index,1);
- else{if(reisSelectedKitIds.length>=reisKitSize){showToast('Seu kit já está completo. Remova uma fragrância para trocar.');return}reisSelectedKitIds.push(id)}
+ id=String(id);
+ const index=reisSelectedKitIds.findIndex(selectedId=>String(selectedId)===id);
+ if(index>=0){
+  reisSelectedKitIds.splice(index,1);
+ }else{
+  if(reisSelectedKitIds.length>=reisKitSize){showToast('Seu kit já está completo. Remova uma fragrância para trocar.');return}
+  reisSelectedKitIds.push(id);
+ }
  renderReisKitBuilder();
 }
 function renderReisKitBuilder(){
