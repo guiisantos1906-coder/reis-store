@@ -84,7 +84,7 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans
     </div>
   </fieldset><div id="decant-fields" class="space-y-3"><div class="rounded-xl border border-obsidian-700 bg-obsidian-950 p-4 space-y-3"><b class="text-xs uppercase tracking-wider text-zinc-200">Decant 10 ml</b><div class="grid grid-cols-2 gap-3"><div><label class="label">Preço (R$)</label><input id="price_d10" type="number" min="0" step=".01" value="0" class="field"></div><div><label class="label">Estoque</label><input id="stock_d10" type="number" min="0" step="1" value="0" class="field"></div></div></div><div class="rounded-xl border border-obsidian-700 bg-obsidian-950 p-4 space-y-3"><b class="text-xs uppercase tracking-wider text-zinc-200">Decant 30 ml</b><div class="grid grid-cols-2 gap-3"><div><label class="label">Preço (R$)</label><input id="price_d30" type="number" min="0" step=".01" value="0" class="field"></div><div><label class="label">Estoque</label><input id="stock_d30" type="number" min="0" step="1" value="0" class="field"></div></div></div></div></div>
   <div id="panel-images" class="hidden space-y-4"><div class="rounded-xl border border-gold-500/20 bg-gold-500/10 p-3 text-xs text-gold-300">Cole uma URL pública ou escolha uma foto JPG, PNG ou WebP de até 6 MB.</div><div class="flex items-center gap-4 rounded-xl border border-obsidian-700 bg-obsidian-950 p-3"><img id="preview-img-bottle" src="https://placehold.co/120x140/151519/D4AF37?text=Frasco" alt="Prévia frasco" data-lightbox="preview" data-title="Imagem do frasco" data-subtitle="Prévia do frasco principal" class="w-20 h-24 rounded-xl object-cover bg-obsidian-950 border border-obsidian-700 shrink-0 shadow-md cursor-zoom-in"><div class="min-w-0 flex-1"><label class="label">URL da imagem do frasco</label><input id="img_full" type="url" class="field" placeholder="https://...">
-<label class="label mt-2 block">Ou escolha uma foto<input type="file" data-photo-for="img_full" accept="image/jpeg,image/png,image/webp" class="field mt-1"></label></div></div><div class="flex items-center gap-4 rounded-xl border border-gold-500/30 bg-obsidian-950 p-3"><img id="preview-featured" src="https://placehold.co/120x140/151519/D4AF37?text=Destaque" alt="Prévia do destaque" class="w-20 h-24 object-contain rounded-xl"><div class="min-w-0 flex-1"><label class="label" for="featured_image_url">Imagem exclusiva do destaque</label><input id="featured_image_url" type="url" class="field" placeholder="https://..."><label class="label mt-2 block">Ou escolha uma foto<input type="file" data-photo-for="featured_image_url" accept="image/png,image/webp,image/jpeg" class="field mt-1"></label><p class="text-xs text-zinc-400 mt-2">Prefira PNG ou WebP com fundo transparente. Não altera a foto do catálogo.</p></div></div><div class="flex items-center gap-4 rounded-xl border border-obsidian-700 bg-obsidian-950 p-3"><img id="preview-img-decant10" data-lightbox="preview" data-title="Imagem do decant 10 ml" data-subtitle="Prévia do decant de 10 ml" src="https://placehold.co/120x140/151519/D4AF37?text=10ml" alt="Prévia decant 10 ml" class="w-20 h-24 rounded-xl object-cover bg-obsidian-950 border border-obsidian-700 shrink-0 shadow-md cursor-zoom-in"><div class="min-w-0 flex-1"><label class="label">URL da imagem decant 10 ml</label><input id="img_d10" type="url" class="field" placeholder="https://...">
+<label class="label mt-2 block">Ou escolha uma foto<input type="file" data-photo-for="img_full" accept="image/jpeg,image/png,image/webp" class="field mt-1"></label></div></div><div class="flex items-center gap-4 rounded-xl border border-gold-500/30 bg-obsidian-950 p-3"><img id="preview-featured" src="https://placehold.co/120x140/151519/D4AF37?text=Destaque" alt="Prévia do destaque" class="w-20 h-24 object-contain rounded-xl"><div class="min-w-0 flex-1"><label class="label" for="featured_image_url">Imagem exclusiva do destaque</label><input id="featured_image_url" type="url" class="field" placeholder="https://..."><label class="label mt-2 block">Ou escolha uma foto<input type="file" data-photo-for="featured_image_url" accept="image/png,image/webp,image/jpeg" class="field mt-1"></label><p class="text-xs text-zinc-400 mt-2">Se deixar vazio, o fundo da foto será removido automaticamente ao definir o perfume da semana. Você também pode escolher um PNG ou WebP transparente. Não altera a foto do catálogo.</p></div></div><div class="flex items-center gap-4 rounded-xl border border-obsidian-700 bg-obsidian-950 p-3"><img id="preview-img-decant10" data-lightbox="preview" data-title="Imagem do decant 10 ml" data-subtitle="Prévia do decant de 10 ml" src="https://placehold.co/120x140/151519/D4AF37?text=10ml" alt="Prévia decant 10 ml" class="w-20 h-24 rounded-xl object-cover bg-obsidian-950 border border-obsidian-700 shrink-0 shadow-md cursor-zoom-in"><div class="min-w-0 flex-1"><label class="label">URL da imagem decant 10 ml</label><input id="img_d10" type="url" class="field" placeholder="https://...">
 <label class="label mt-2 block">Ou escolha uma foto<input type="file" data-photo-for="img_d10" accept="image/jpeg,image/png,image/webp" class="field mt-1"></label></div></div><div class="flex items-center gap-4 rounded-xl border border-obsidian-700 bg-obsidian-950 p-3"><img id="preview-img-decant30" data-lightbox="preview" data-title="Imagem do decant 30 ml" data-subtitle="Prévia do decant de 30 ml" src="https://placehold.co/120x140/151519/D4AF37?text=30ml" alt="Prévia decant 30 ml" class="w-20 h-24 rounded-xl object-cover bg-obsidian-950 border border-obsidian-700 shrink-0 shadow-md cursor-zoom-in"><div class="min-w-0 flex-1"><label class="label">URL da imagem decant 30 ml</label><input id="img_d30" type="url" class="field" placeholder="https://...">
 <label class="label mt-2 block">Ou escolha uma foto<input type="file" data-photo-for="img_d30" accept="image/jpeg,image/png,image/webp" class="field mt-1"></label></div></div></div>
   <p id="form-error" class="hidden text-xs text-red-300"></p>
@@ -252,6 +252,33 @@ for (const input of photoInputs) {
   $(field).addEventListener('input', () => { clearPhoto(input); syncImagePreviews(); });
 }
 
+
+// Recorte local do produto usando Transformers.js e ORMBG (Apache-2.0).
+let reisSegmenter;
+async function prepareFeaturedImage(source){
+ if(!source)throw new Error('Cadastre uma foto do frasco ou uma imagem exclusiva do destaque.');
+ const status=$('save-product');
+ status.textContent='Preparando recorte do perfume...';
+ const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm');
+ env.allowLocalModels=false;
+ if(!reisSegmenter)reisSegmenter=pipeline('background-removal','onnx-community/ormbg-ONNX',{device:'wasm',dtype:'q8'}).catch(e=>{reisSegmenter=null;throw e});
+ const process=await reisSegmenter;
+ const [result]=await process([new URL(source,location.href).href]);
+ const canvas=result.toCanvas();
+ const ctx=canvas.getContext('2d');
+ const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+ let x0=canvas.width,y0=canvas.height,x1=-1,y1=-1;
+ for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){if(pixels[(y*canvas.width+x)*4+3]>100){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}}
+ if(x1<x0||y1<y0)throw new Error('Não foi possível identificar o perfume na foto.');
+ const w=x1-x0+1,h=y1-y0+1,scale=Math.min(1,800/Math.max(w,h));
+ const out=document.createElement('canvas');out.width=Math.ceil(w*scale)+24;out.height=Math.ceil(h*scale)+24;
+ out.getContext('2d').drawImage(canvas,x0,y0,w,h,12,12,w*scale,h*scale);
+ const blob=await new Promise((resolve,reject)=>out.toBlob(b=>b?resolve(b):reject(new Error('Falha no recorte')),'image/webp',0.9));
+ const bucket=db.storage.from('reis-fotos'),path=crypto.randomUUID()+'.webp';
+ const {error}=await bucket.upload(path,blob,{contentType:'image/webp'});if(error)throw error;
+ return bucket.getPublicUrl(path).data.publicUrl;
+}
+
 async function uploadPhotos(payload) {
   const bucket = db.storage.from('reis-fotos');
   for (const input of photoInputs) {
@@ -287,6 +314,12 @@ $('product-form').addEventListener('submit',async e=>{e.preventDefault();hideErr
     const featured=$('featured_image_url').value.trim();
     if(featured||previousFeatured)payload.featured_image_url=featured||null;
     await uploadPhotos(payload);
+    if(isWeekTag(payload.tag)&&!payload.featured_image_url&&String(payload.name||'').trim().toLowerCase()!=='hawas black'){
+      try{
+        payload.featured_image_url=await prepareFeaturedImage(payload.img_full||payload.img_d10||payload.img_d30);
+        $('featured_image_url').value=payload.featured_image_url;syncImagePreviews();
+      }catch(e){switchTab('images');throw new Error('Não foi possível gerar o recorte automático. Escolha uma imagem PNG/WebP transparente no campo de destaque e salve novamente. '+e.message);}
+    }
     const result=id?await db.from('produtos').update(payload).eq('id',id).select('id').single():await db.from('produtos').insert(payload).select('id').single();
     if(result.error) throw result.error;
     if(isWeekTag(payload.tag)){
@@ -299,6 +332,7 @@ $('product-form').addEventListener('submit',async e=>{e.preventDefault();hideErr
   } finally {
     $('drawer').inert=false;
     $('save-product').disabled=false;
+    $('save-product').textContent=id?'Salvar alterações':'Salvar produto';
   }
   closeDrawer();await load();toast(id?'Produto atualizado com sucesso!':'Produto cadastrado com sucesso!')});
 document.body.addEventListener('click',async e=>{const zoom=e.target.closest('[data-lightbox]');if(zoom){e.preventDefault();openImageLightbox(zoom.currentSrc||zoom.src,zoom.dataset.title,zoom.dataset.subtitle);return}const edit=e.target.closest('[data-edit]'),toggle=e.target.closest('[data-toggle]'),del=e.target.closest('[data-delete]');if(edit){const p=products.find(x=>String(x.id)===edit.dataset.edit);if(p)openDrawer(p)}if(toggle){const p=products.find(x=>String(x.id)===toggle.dataset.toggle);if(!p)return;const {error}=await db.from('produtos').update({active:!p.active}).eq('id',p.id);if(error){toast(error.message,'error');return}await load();toast(p.active?'Produto ocultado da loja.':'Produto ativado na loja.')}if(del){const p=products.find(x=>String(x.id)===del.dataset.delete);if(!p)return;deleteId=p.id;$('delete-name').textContent=p.name;$('delete-modal').classList.remove('hidden');$('delete-modal').classList.add('flex')}});
