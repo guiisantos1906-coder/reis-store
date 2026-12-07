@@ -130,8 +130,25 @@ function updateDecantStockInfo(){
 async function loadDecantMovements(){
  const {data,error}=await db.from(movementTable).select('*').order('created_at',{ascending:false}).limit(20);
  if(error){$('decant-movements').innerHTML='<p class="text-xs text-amber-300">Aplique o SQL de configuração para ativar o histórico de vendas.</p>';return}
- $('decant-movements').innerHTML=(data||[]).length?(data||[]).map(m=>'<div class="flex items-center justify-between gap-3 rounded-xl border border-obsidian-700 bg-obsidian-950 px-3 py-3"><div class="min-w-0"><b class="block text-xs text-zinc-200">'+esc(m.product_name)+'</b><span class="text-[10px] text-zinc-500">'+Number(m.quantity||1)+' × '+Number(m.volume_ml)+' ml · '+new Date(m.created_at).toLocaleString('pt-BR')+'</span></div><b class="shrink-0 text-sm text-gold-300">−'+Number(m.quantity||1)*Number(m.volume_ml)+' ml</b></div>').join(''):'<p class="text-xs text-zinc-500">Nenhuma venda de decant registrada ainda.</p>';
+ $('decant-movements').innerHTML=(data||[]).length?(data||[]).map(m=>'<div class="flex items-center justify-between gap-3 rounded-xl border border-obsidian-700 bg-obsidian-950 px-3 py-3"><div class="min-w-0"><b class="block text-xs text-zinc-200">'+esc(m.product_name)+'</b><span class="text-[10px] text-zinc-500">'+Number(m.quantity||1)+' × '+Number(m.volume_ml)+' ml · '+new Date(m.created_at).toLocaleString('pt-BR')+'</span></div><b class="shrink-0 text-sm text-gold-300">−'+Number(m.quantity||1)*Number(m.volume_ml)+' ml</b><button type="button" class="shrink-0 rounded-lg border border-red-500/30 px-3 py-2 text-xs text-red-300" data-excluir-venda="'+esc(m.id)+'" data-volume="'+Number(m.volume_ml)*Number(m.quantity)+'" data-perfume="'+esc(m.product_name)+'">Excluir</button></div>').join(''):'<p class="text-xs text-zinc-500">Nenhuma venda de decant registrada ainda.</p>';
 }
+$('decant-movements').addEventListener('click', async event => {
+  const button = event.target.closest('[data-excluir-venda]');
+  if (!button || button.disabled) return;
+  const {excluirVenda, volume, perfume} = button.dataset;
+  if (!window.confirm('Excluir esta venda de ' + perfume + ' e devolver ' + volume + ' ml ao frasco?')) return;
+  button.disabled = true;
+  try {
+    const {error} = await db.rpc('excluir_venda_decant', {p_movimento_id: excluirVenda});
+    if (error) throw error;
+    toast('Venda excluída. ' + volume + ' ml devolvidos ao estoque.');
+  } catch (error) {
+    toast(error.code === 'PGRST202' ? 'Execute o SQL de exclusão de vendas de decant no Supabase.' : error.message, 'error');
+  } finally {
+    button.disabled = false;
+    await load();
+  }
+});
 $('decant-sale-product').addEventListener('change',updateDecantStockInfo);
 $('register-decant-sale').addEventListener('click',async()=>{
  $('decant-sale-error').classList.add('hidden');
