@@ -987,12 +987,13 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
 function renderReisWeek(){
  const rows=window.reisProdutosSupabase||[];
  const eligible=rows.filter(r=>r.active&&((r.has_full!==false&&Number(r.price_full)>0&&Number(r.stock_full)>0)||(r.has_decant!==false&&(Number(r.price_d10)>0||Number(r.price_d30)>0)&&Math.max(0,Number(r.decant_remaining_ml||0)-Number(r.decant_loss_margin_ml??10))>= (Number(r.price_d10)>0?10:30))));
- const row=eligible.find(r=>reisNormalizeName(r.tag)==='perfume da semana')||eligible.find(r=>reisNormalizeName(r.name)==='hawas black')||eligible[0];
+ const row=rows.find(r=>r.active&&reisNormalizeName(r.tag)==='perfume da semana')||eligible.find(r=>reisNormalizeName(r.name)==='hawas black')||eligible[0];
  const section=document.getElementById('reisWeek');if(!row){section.hidden=true;return}
  const p=productsData.find(p=>reisNormalizeName(p.name)===reisNormalizeName(row.name)&&!String(p.id).includes('decant'));if(!p){section.hidden=true;return}
  const image=document.getElementById('reisWeekImage');image.src=row.img_full||p.image||row.img_d10||row.img_d30||'';image.alt=p.name;image.onerror=()=>{image.style.visibility='hidden'};image.style.visibility='visible';
  document.getElementById('reisWeekName').textContent=p.name;document.getElementById('reisWeekBrand').textContent=p.brand||'REIS STORE';document.getElementById('reisWeekDescription').textContent=p.fragranceDescription||p.description||'Conheça esta fragrância da seleção REIS.';
  document.getElementById('reisWeekOpen').onclick=()=>openProductPage(p.id);section.hidden=false;
+ const hero=document.querySelector('.hero-bottle-card');if(hero){const photo=hero.querySelector('img');photo.onerror=()=>{photo.style.display='none'};photo.style.display='';photo.src=image.src;photo.alt=p.name;hero.querySelector('h3').textContent=p.name;hero.querySelector('p').textContent=(p.brand||'REIS STORE')+' · Perfume da semana';hero.querySelector('button').onclick=()=>openProductPage(p.id);hero.querySelector('.badge').textContent='Destaque REIS';}
 }
 </script><style id="reis-cinematic-enhanced">
 #reisIntro{opacity:1;transition:opacity .65s ease;background:radial-gradient(ellipse at 50% 44%,#46330f 0%,#171006 36%,#050505 75%)}
