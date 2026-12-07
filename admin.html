@@ -326,7 +326,26 @@ $('fin-today-list').onclick=e=>{
  document.querySelector('[data-fin-tab="3"]').click();
  document.getElementById('charge-'+button.dataset.viewCharge)?.focus();
 };
-$('fin-tabs').onclick=e=>{const b=e.target.closest('[data-fin-tab]');if(b){document.querySelectorAll('[data-fin-panel]').forEach(p=>p.hidden=p.dataset.finPanel!==b.dataset.finTab);}};
+let refreshingCustomers=false;
+async function refreshCustomerList(){
+ const visible=()=>finReady&&!document.hidden&&!document.querySelector('[data-fin-panel="2"]').hidden&&!$('app').classList.contains('hidden');
+ if(refreshingCustomers||!visible())return;
+ refreshingCustomers=true;
+ try{
+  const rows=[];
+  for(let offset=0;;offset+=500){
+   const {data,error}=await db.from('reis_clientes').select('*').order('id').range(offset,offset+499);
+   if(error)throw error;
+   rows.push(...data);
+   if(data.length<500)break;
+  }
+  if(visible()){fin.clientes=rows;finRender();}
+ }catch(e){if(visible())finMsg('Falha ao atualizar clientes. '+e.message);}
+ finally{refreshingCustomers=false;}
+}
+setInterval(refreshCustomerList,10000);
+document.addEventListener('visibilitychange',refreshCustomerList);
+$('fin-tabs').onclick=e=>{const b=e.target.closest('[data-fin-tab]');if(b){document.querySelectorAll('[data-fin-panel]').forEach(p=>p.hidden=p.dataset.finPanel!==b.dataset.finTab);if(b.dataset.finTab==='2')refreshCustomerList();}};
 ['fin-method','fin-count','fin-first','fin-date','fin-period','fin-interval'].forEach(id=>$(id).addEventListener('change',finDates));
 ['fin-product','fin-format','fin-qty'].forEach(id=>$(id).addEventListener('change',finPrice));
 ['fin-month','fin-filter'].forEach(id=>$(id).addEventListener('change',finRender));
