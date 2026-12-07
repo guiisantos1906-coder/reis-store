@@ -409,4 +409,52 @@ $('logout').addEventListener('click',async()=>{await db.auth.signOut();setAuth(f
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session?.user?.id===ADMIN_UID){setAuth(true);await load()}else{if(session)await db.auth.signOut();setAuth(false)}})();
 })();
 </script>
+
+<style>
+.rs-select-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;clip-path:inset(50%)}
+.rs-select-trigger{display:flex!important;align-items:center;justify-content:space-between;gap:12px;text-align:left;min-width:0;cursor:pointer}
+.rs-select-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-select-trigger svg{flex:none;color:#d9b653}
+.rs-select-trigger:focus-visible{outline:2px solid #e2bf65;outline-offset:3px}
+.rs-select-trigger:disabled{opacity:.45;cursor:not-allowed}
+#rs-select-dialog{box-sizing:border-box;color:#f6f2e9;background:#141414;border:1px solid #796334;border-radius:22px;padding:0;width:min(440px,calc(100% - 32px));max-height:min(78dvh,660px);margin:auto;box-shadow:0 20px 80px #000a;overflow:hidden}
+#rs-select-dialog[open]{display:flex;flex-direction:column}
+#rs-select-dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.rs-select-head{padding:20px 20px 14px;border-bottom:1px solid #332b1f}
+.rs-select-kicker{font-size:10px;letter-spacing:.2em;color:#d9b653;text-transform:uppercase}
+.rs-select-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#rs-select-title{font-size:21px;font-weight:650;margin:6px 0 12px}
+.rs-select-close{background:#222;border:1px solid #444;border-radius:50%;width:36px;height:36px;color:#fff;font-size:23px;cursor:pointer}
+.rs-select-search{width:100%;box-sizing:border-box;background:#0b0b0b;border:1px solid #504327;border-radius:12px;padding:12px;color:#fff;font-size:16px}
+#rs-select-options{overflow-y:auto;overscroll-behavior:contain;padding:8px 12px 12px;min-height:0}
+.rs-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:12px 14px;border:1px solid transparent;border-radius:12px;color:#eee;background:transparent;text-align:left;font-size:15px;cursor:pointer;margin:3px 0}
+.rs-option[aria-pressed=true]{background:#2a2315;border-color:#a78a42;color:#f2d58a}
+.rs-option:focus-visible{outline:2px solid #e2bf65;outline-offset:-2px}
+.rs-option:disabled{opacity:.35;cursor:not-allowed}
+.rs-option-mark{border:1px solid #777;border-radius:50%;width:20px;height:20px;flex:none;display:grid;place-items:center}
+.rs-option[aria-pressed=true] .rs-option-mark{border-color:#e2bf65;background:#e2bf65;color:#17130b;font-weight:bold}
+.rs-select-empty{padding:20px;color:#999;text-align:center}
+.rs-select-foot{padding:11px 20px;color:#a9a094;font-size:12px;border-top:1px solid #332b1f}
+@media(hover:hover){.rs-option:not(:disabled):hover{background:#282319}}
+@media(max-width:600px){#rs-select-dialog{margin:auto 0 0;width:100%;max-width:none;max-height:85dvh;border-radius:24px 24px 0 0;border-bottom:0}.rs-select-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
+</style>
+<script>
+(()=>{
+if(typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return;
+const dialog=document.createElement('dialog');dialog.id='rs-select-dialog';dialog.setAttribute('aria-labelledby','rs-select-title');
+dialog.innerHTML='<div class="rs-select-head"><div class="rs-select-kicker">REIS STORE · Seleção</div><div class="rs-select-top"><h2 id="rs-select-title"></h2><button class="rs-select-close" type="button" aria-label="Fechar">×</button></div><input class="rs-select-search" type="search" placeholder="Buscar opção..." aria-label="Buscar opção"></div><div id="rs-select-options"></div><div class="rs-select-foot">Toque em uma opção para selecionar</div>';
+document.body.append(dialog);
+const search=dialog.querySelector('input'),list=dialog.querySelector('#rs-select-options'),title=dialog.querySelector('h2'),pairs=new Map();
+let active=null;
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const names={'fin-month-choice':'Mês','fin-year-choice':'Ano','fin-client':'Cliente','fin-product':'Perfume','fin-format':'Formato','fin-method':'Pagamento','fin-filter':'Filtrar vendas','decant-sale-product':'Perfume','decant-sale-size':'Decant vendido','category-filter':'Categoria','status-filter':'Status','category':'Categoria'};
+function sync(s){const p=pairs.get(s);if(!p)return;const option=s.selectedOptions[0];p.button.firstElementChild.textContent=option?.textContent.trim()||'Selecione uma opção';p.button.disabled=s.matches(':disabled');p.button.setAttribute('aria-label',(names[s.id]||'Selecionar')+': '+p.button.firstElementChild.textContent);}
+function render(){if(!active)return;list.replaceChildren();const query=normalize(search.value.trim());let count=0;for(const o of active.options){if(o.hidden||!normalize(o.textContent).includes(query))continue;count++;const row=document.createElement('button');row.type='button';row.className='rs-option';row.disabled=o.disabled||!!o.closest('optgroup[disabled]');row.setAttribute('aria-pressed',String(o.selected));const label=document.createElement('span');label.textContent=o.textContent;const mark=document.createElement('span');mark.className='rs-option-mark';mark.textContent=o.selected?'✓':'';mark.setAttribute('aria-hidden','true');row.append(label,mark);row.addEventListener('click',()=>{const s=active;if(!s||row.disabled)return;s.selectedIndex=o.index;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));sync(s);dialog.close();});list.append(row);}
+if(!count){const empty=document.createElement('div');empty.className='rs-select-empty';empty.textContent='Nenhuma opção encontrada.';list.append(empty);}}
+function open(s){if(dialog.open||s.matches(':disabled'))return;active=s;title.textContent='Selecionar '+(names[s.id]||'opção').toLowerCase();search.value='';search.hidden=s.options.length<=6;render();pairs.get(s).button.setAttribute('aria-expanded','true');dialog.showModal();dialog.querySelector('.rs-select-close').focus({preventScroll:true});list.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});}
+search.addEventListener('input',render);dialog.querySelector('.rs-select-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{const s=active;active=null;if(s){const b=pairs.get(s)?.button;if(b){b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});}}});
+for(const s of document.querySelectorAll('select.field:not([multiple])')){const button=document.createElement('button');button.type='button';button.className=s.className+' rs-select-trigger';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls',dialog.id);button.setAttribute('aria-expanded','false');button.innerHTML='<span></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';s.after(button);s.classList.add('rs-select-native');s.tabIndex=-1;s.setAttribute('aria-hidden','true');pairs.set(s,{button});button.addEventListener('click',()=>open(s));s.addEventListener('change',()=>sync(s));s.addEventListener('input',()=>sync(s));s.addEventListener('invalid',e=>{e.preventDefault();button.focus();open(s);});new MutationObserver(()=>{sync(s);if(active===s&&dialog.open)render();}).observe(s,{childList:true,subtree:true,attributes:true,characterData:true});sync(s);}
+setInterval(()=>{if(!document.hidden)for(const s of pairs.keys())sync(s);},350);
+})();
+</script>
 </body></html>
