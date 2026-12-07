@@ -308,15 +308,22 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 (function(){
  const intro=document.getElementById('reisIntro'),skip=document.getElementById('reisSkipIntro');
  if(!intro||!skip)return;
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!reduced){for(let i=0;i<36;i++){const p=document.createElement('i');p.style.left=(i*37%100)+'%';p.style.top=(i*53%100)+'%';p.style.animationDelay=-(i%13)*.31+'s';intro.appendChild(p)}}
- intro.hidden=false;
- let timer,closed=false;
- const close=()=>{if(closed)return;closed=true;intro.hidden=true;clearTimeout(timer);document.removeEventListener('keydown',key);if(document.activeElement===skip)skip.blur()};
- const key=e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();skip.focus()}};
- skip.addEventListener('click',close);document.addEventListener('keydown',key);skip.focus({preventScroll:true});
- const begin=()=>{if(!closed)timer=setTimeout(close,reduced?1200:3500)};
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin,{once:true});else begin();
+ let timer,finishTimer,active=false,previous;
+ const reduced=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const close=(immediate=false)=>{if(!active)return;active=false;clearTimeout(timer);clearTimeout(finishTimer);document.removeEventListener('keydown',key);const finish=()=>{intro.hidden=true;intro.classList.remove('reis-leaving');if(document.activeElement===skip){skip.blur();if(previous&&previous!==document.body&&previous.isConnected)previous.focus({preventScroll:true})}};if(immediate||(reduced()&&!document.documentElement.classList.contains('reis-motion-optin')))finish();else{intro.classList.add('reis-leaving');finishTimer=setTimeout(finish,650)}};
+ const key=e=>{if(e.key==='Escape')close(true);if(e.key==='Tab'){e.preventDefault();skip.focus()}};
+ function play(force=false){
+  if(active)return;clearTimeout(finishTimer);previous=document.activeElement;active=true;
+  if(force)document.documentElement.classList.add('reis-motion-optin');
+  intro.classList.remove('reis-leaving');intro.querySelectorAll('i').forEach(p=>p.remove());
+  if(!reduced()||force){for(let i=0;i<54;i++){const p=document.createElement('i');p.style.left=(i*37%100)+'%';p.style.top=(i*53%100)+'%';p.style.animationDelay=-(i%17)*.24+'s';p.style.setProperty('--reis-particle-size',(2+i%4)+'px');intro.appendChild(p)}}
+  intro.hidden=true;void intro.offsetWidth;intro.hidden=false;
+  document.addEventListener('keydown',key);skip.focus({preventScroll:true});
+  timer=setTimeout(()=>close(),reduced()&&!force?1500:4200);
+ }
+ skip.addEventListener('click',()=>close(true));
+ document.addEventListener('click',e=>{if(e.target.closest('#reisReplayIntro'))play(true)});
+ play();
 })();
 </script>
 <canvas id="atmosphereCanvas" aria-hidden="true"></canvas>
@@ -331,7 +338,7 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 <div class="hero-art"><img src="reis-store-banner-identidade-principal.png.png" alt="REIS STORE" onerror="this.style.display='none'"></div>
 <div class="hero-content"><div class="eyebrow">Curadoria REIS · Fragrâncias selecionadas</div><h1>A ASSINATURA QUE <span>MARCA</span> SUA PRESENÇA.</h1><p>Perfumes originais e decants para encontrar o aroma que combina com a sua identidade. Descubra sua próxima fragrância com a experiência REIS STORE.</p>
 <div class="hero-ctas"><a class="btn" href="#catalogo">Explorar catálogo ↗</a><a class="btn btn-ghost" href="#decants" onclick="openDecantsView();return false">Conhecer decants</a></div>
-<div class="hero-metrics"><div><strong>REIS</strong><span>Atendimento próximo</span></div><div><strong>10 ml / 30 ml</strong><span>Decants disponíveis</span></div><div><strong>VIP</strong><span>Suporte no WhatsApp</span></div></div></div>
+<button type="button" id="reisReplayIntro">♛ Reproduzir apresentação</button><div class="hero-metrics"><div><strong>REIS</strong><span>Atendimento próximo</span></div><div><strong>10 ml / 30 ml</strong><span>Decants disponíveis</span></div><div><strong>VIP</strong><span>Suporte no WhatsApp</span></div></div></div>
 <div class="hero-showcase"><div class="hero-orb"></div><div class="hero-bottle-card"><span class="badge">Destaque REIS</span><img src="club-de-nuit-reis-store.jpg" alt="Club de Nuit Intense Man" onerror="this.style.display='none'"><h3>Club de Nuit Intense Man</h3><p>Armaf · Frasco original e decants disponíveis</p><button class="btn" type="button" onclick="openProductPage('cdn-intense')">Explorar fragrância ↗</button></div></div>
 </div></div></section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
@@ -987,5 +994,26 @@ function renderReisWeek(){
  document.getElementById('reisWeekName').textContent=p.name;document.getElementById('reisWeekBrand').textContent=p.brand||'REIS STORE';document.getElementById('reisWeekDescription').textContent=p.fragranceDescription||p.description||'Conheça esta fragrância da seleção REIS.';
  document.getElementById('reisWeekOpen').onclick=()=>openProductPage(p.id);section.hidden=false;
 }
-</script></body>
+</script><style id="reis-cinematic-enhanced">
+#reisIntro{opacity:1;transition:opacity .65s ease;background:radial-gradient(ellipse at 50% 44%,#46330f 0%,#171006 36%,#050505 75%)}
+#reisIntro.reis-leaving{opacity:0;pointer-events:none}
+#reisIntro .reis-intro-brand{animation:reisCinematicReveal 2.2s cubic-bezier(.16,1,.3,1) both}
+#reisIntro .reis-crown{animation:reisCrownGlow 2.6s ease-in-out infinite}
+#reisIntro i{width:var(--reis-particle-size,3px);height:var(--reis-particle-size,3px);animation:reisRise 4s infinite linear}
+#reisWeek img,.hero-bottle-card img{animation:reisPremiumFloat 3.2s ease-in-out infinite;will-change:transform}
+#reisWeek .reis-week-art:before{animation:reisHalo 3.2s ease-in-out infinite}
+#reisReplayIntro{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:9px 15px;border:1px solid #d4af3766;border-radius:30px;color:#e5c776;background:#1118;cursor:pointer;font:inherit;font-size:11px}
+@keyframes reisCinematicReveal{0%{opacity:0;transform:scale(.75) translateY(24px);filter:blur(12px)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+@keyframes reisCrownGlow{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 12px #d4af37)}50%{transform:translateY(-16px);filter:drop-shadow(0 0 35px #ffd97a)}}
+@keyframes reisPremiumFloat{0%,100%{transform:translateY(10px) rotate(-1deg)}50%{transform:translateY(-20px) rotate(1deg)}}
+@keyframes reisHalo{50%{opacity:.45;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){
+html:not(.reis-motion-optin) #reisIntro *,html:not(.reis-motion-optin) #reisWeek *,html:not(.reis-motion-optin) .hero-bottle-card img{animation:none!important}
+html.reis-motion-optin #reisIntro .reis-intro-brand{animation:reisCinematicReveal 2.2s cubic-bezier(.16,1,.3,1) both!important}
+html.reis-motion-optin #reisIntro .reis-crown{animation:reisCrownGlow 2.6s ease-in-out infinite!important}
+html.reis-motion-optin #reisIntro i{animation:reisRise 4s infinite linear!important}
+html.reis-motion-optin #reisWeek img,html.reis-motion-optin .hero-bottle-card img{animation:reisPremiumFloat 3.2s ease-in-out infinite!important}
+html.reis-motion-optin #reisIntro{transition:opacity .65s ease!important}
+}
+</style></body>
 </html>
