@@ -283,8 +283,28 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-<body>
+<style id="reis-cinematic-v1">
+#reisIntro[hidden],#reisWeek[hidden]{display:none!important}
+#reisIntro{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(ellipse at center,#34270e,#080808 65%);display:grid;place-items:center;text-align:center;color:#e5c776;overflow:hidden}
+#reisIntro .reis-intro-brand{position:relative;z-index:2;animation:reisReveal 1.6s both;padding:24px}
+#reisIntro .reis-crown{font-size:clamp(65px,12vw,110px);filter:drop-shadow(0 0 24px #d4af37);animation:reisFloat 3s infinite ease-in-out}
+#reisIntro h2{font:clamp(30px,7vw,65px) Georgia,serif;letter-spacing:.17em;margin:12px 0}
+#reisIntro p{font-size:11px;letter-spacing:.35em;color:#e5c776}
+#reisIntro button{position:absolute;bottom:28px;right:24px;z-index:3;background:#111;color:#e5c776;border:1px solid #d4af3766;border-radius:30px;padding:10px 18px;cursor:pointer}
+#reisIntro i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e5c776;box-shadow:0 0 10px #d4af37;animation:reisRise 4s infinite linear}
+#reisWeek{margin:32px auto;max-width:1200px;width:calc(100% - 32px);border:1px solid #d4af3744;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 25% 50%,#314137,#101713 45%,#080909 80%);color:#eee;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(24px,5vw,64px);gap:32px}
+#reisWeek .reis-week-art{min-height:260px;display:grid;place-items:center;position:relative}
+#reisWeek .reis-week-art:before{content:'';position:absolute;width:75%;height:75%;background:radial-gradient(ellipse,#b4c6a43b,transparent 70%);filter:blur(15px)}
+#reisWeek img{position:relative;width:100%;max-width:340px;height:300px;object-fit:contain;filter:drop-shadow(0 18px 25px #0009);animation:reisFloat 5s infinite ease-in-out}
+#reisWeek h2{font:clamp(32px,5vw,56px) Georgia,serif;color:#f4e4bb;margin:16px 0}
+#reisWeek p{line-height:1.7;color:#c6c6bf;max-width:520px}
+#reisWeek .reis-week-label{font-size:11px;letter-spacing:.25em;color:#e5c776;text-transform:uppercase}
+#reisWeek button{margin-top:18px}
+@keyframes reisFloat{50%{transform:translateY(-9px)}}@keyframes reisReveal{from{opacity:0;transform:scale(.94);filter:blur(7px)}to{opacity:1;transform:scale(1);filter:blur(0)}}@keyframes reisRise{from{transform:translateY(90px);opacity:0}45%{opacity:.9}to{transform:translateY(-180px);opacity:0}}
+@media(max-width:650px){#reisWeek{grid-template-columns:1fr;text-align:center;gap:12px}#reisWeek img{height:240px}#reisWeek .reis-week-art{min-height:240px}}
+@media(prefers-reduced-motion:reduce){#reisIntro *,#reisWeek *{animation:none!important}}
+</style></head>
+<body><div id="reisIntro" hidden role="dialog" aria-modal="true" aria-label="Apresentação REIS STORE"><div class="reis-intro-brand"><div class="reis-crown" aria-hidden="true">♛</div><h2>REIS STORE</h2><p>A ESSÊNCIA DO LUXO</p></div><button type="button" id="reisSkipIntro">Pular apresentação ↗</button></div>
 <canvas id="atmosphereCanvas" aria-hidden="true"></canvas>
 <div class="top-bar">FRAGRÂNCIAS ORIGINAIS · DECANTS SELECIONADOS · ATENDIMENTO PELO WHATSAPP</div>
 <header><div class="wrap header">
@@ -306,7 +326,7 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 </div></div>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Escolha seu caminho</div><h2>Explore por categoria</h2></div><p>Encontre seu próximo aroma.</p></div>
 <div class="categories"><button class="category" data-category="Masculinos"><img class="category-art" src="categoria-masculinos-reis-store.png" alt="" loading="lazy"><small>01 / coleção</small><strong>Masculinos</strong><span class="arrow">↗</span></button><button class="category" data-category="Femininos"><img class="category-art" src="categoria-femininos-reis-store.png" alt="" loading="lazy"><small>02 / coleção</small><strong>Femininos</strong><span class="arrow">↗</span></button><button class="category" data-category="Unissex"><img class="category-art" src="reis-store-categoria-unissex.jpg" alt="" loading="lazy"><small>03 / coleção</small><strong>Unissex</strong><span class="arrow">↗</span></button><button class="category" data-category="Decantes"><img class="category-art" src="reis-store-categoria-decants.jpg" alt="" loading="lazy"><small>04 / experiência</small><strong>Decants</strong><span class="arrow">↗</span></button></div></div></section>
-<section class="section" id="catalogo"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Seleção REIS</div><h2>Catálogo</h2></div><p>Escolha sem pressa. Descubra com intenção.</p></div>
+<section id="reisWeek" hidden aria-label="Perfume da semana"><div class="reis-week-art"><img id="reisWeekImage" alt=""></div><div><div class="reis-week-label">✦ Seleção exclusiva · Perfume da semana</div><h2 id="reisWeekName"></h2><div class="reis-week-label" id="reisWeekBrand"></div><p id="reisWeekDescription"></p><button type="button" class="btn" id="reisWeekOpen">Descobrir fragrância ↗</button></div></section><section class="section" id="catalogo"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Seleção REIS</div><h2>Catálogo</h2></div><p>Escolha sem pressa. Descubra com intenção.</p></div>
 <div class="toolbar"><div class="search"><input id="searchInput" type="search" placeholder="Buscar perfume, marca ou nota…" aria-label="Buscar perfume"></div><select id="categoryFilter" class="select" aria-label="Filtrar categoria"><option value="Todos">Todas as categorias</option><option value="Masculinos">Masculinos</option><option value="Femininos">Femininos</option><option value="Unissex">Unissex</option><option value="Decantes">Decantes</option></select><select id="sortOrder" class="select" aria-label="Ordenar catálogo"><option value="default">Ordenar: REIS</option><option value="priceAsc">Menor preço</option><option value="priceDesc">Maior preço</option><option value="nameAsc">A–Z</option></select></div><div class="products" id="products"></div></div></section>
 
 <section class="section compare-section" id="comparar"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Escolha com confiança</div><h2>Compare fragrâncias</h2></div><p>Coloque duas opções lado a lado<br>e veja os dados disponíveis.</p></div><div class="compare-panel"><div class="compare-controls"><label>Primeira fragrância<select id="compareOne" class="select"><option value="">Selecione um perfume</option></select></label><span class="compare-versus">×</span><label>Segunda fragrância<select id="compareTwo" class="select"><option value="">Selecione um perfume</option></select></label><button class="btn" type="button" onclick="compareReisFragrances()">Comparar agora ↗</button></div><div id="compareResults" class="compare-results" aria-live="polite"><p>Selecione dois perfumes para comparar preço, marca, categoria e perfil descrito no catálogo.</p></div></div></div></section>
@@ -698,6 +718,7 @@ async function carregarCatalogoSupabase(){
   renderCartCount();
   renderCart();
   if(typeof renderDecantsCatalog==='function') renderDecantsCatalog();
+  if(typeof renderReisWeek==='function') renderReisWeek();
   console.info('REIS STORE: catálogo sincronizado com Supabase.');
  }catch(error){console.error('REIS STORE: não foi possível carregar o catálogo do Supabase.',error)}
 }
@@ -941,5 +962,28 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
  loadReviews();
 })();
 </script>
-</body>
+<script id="reis-cinematic-script">
+(function(){
+ const intro=document.getElementById('reisIntro'),skip=document.getElementById('reisSkipIntro');
+ let seen=false;try{seen=sessionStorage.getItem('reisIntroSeen')==='1'}catch(e){}
+ if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const previous=document.activeElement;
+  for(let i=0;i<36;i++){const p=document.createElement('i');p.style.left=(i*37%100)+'%';p.style.top=(i*53%100)+'%';p.style.animationDelay=-(i%13)*.31+'s';intro.appendChild(p)}
+  intro.hidden=false;skip.focus();let timer;
+  const close=()=>{intro.hidden=true;clearTimeout(timer);document.removeEventListener('keydown',key);try{sessionStorage.setItem('reisIntroSeen','1')}catch(e){}if(previous&&previous.focus)previous.focus()};
+  const key=e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();skip.focus()}};
+  skip.addEventListener('click',close);document.addEventListener('keydown',key);timer=setTimeout(close,3000);
+ }
+})();
+function renderReisWeek(){
+ const rows=window.reisProdutosSupabase||[];
+ const eligible=rows.filter(r=>r.active&&((r.has_full!==false&&Number(r.price_full)>0&&Number(r.stock_full)>0)||(r.has_decant!==false&&(Number(r.price_d10)>0||Number(r.price_d30)>0)&&Math.max(0,Number(r.decant_remaining_ml||0)-Number(r.decant_loss_margin_ml??10))>= (Number(r.price_d10)>0?10:30))));
+ const row=eligible.find(r=>reisNormalizeName(r.tag)==='perfume da semana')||eligible.find(r=>reisNormalizeName(r.name)==='hawas black')||eligible[0];
+ const section=document.getElementById('reisWeek');if(!row){section.hidden=true;return}
+ const p=productsData.find(p=>reisNormalizeName(p.name)===reisNormalizeName(row.name)&&!String(p.id).includes('decant'));if(!p){section.hidden=true;return}
+ const image=document.getElementById('reisWeekImage');image.src=row.img_full||p.image||row.img_d10||row.img_d30||'';image.alt=p.name;image.onerror=()=>{image.style.visibility='hidden'};image.style.visibility='visible';
+ document.getElementById('reisWeekName').textContent=p.name;document.getElementById('reisWeekBrand').textContent=p.brand||'REIS STORE';document.getElementById('reisWeekDescription').textContent=p.fragranceDescription||p.description||'Conheça esta fragrância da seleção REIS.';
+ document.getElementById('reisWeekOpen').onclick=()=>openProductPage(p.id);section.hidden=false;
+}
+</script></body>
 </html>
