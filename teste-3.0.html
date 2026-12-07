@@ -738,6 +738,10 @@ async function carregarCatalogoSupabase(){
   for(const row of window.reisProdutosSupabase){
    const key=reisNormalizeName(row.name);
    const photoNames=[
+    [/^(?:lattafa )?maahir(?: gold)?(?: lattafa)?(?: 100 ?ml)?$/,'maahir'],
+    [/^(?:lattafa )?the kingdom(?: man| men| for men)?(?: lattafa)?(?: 100 ?ml)?$/,'the-kingdom-man'],
+    [/^(?:asdaaf )?ameer al arab(?: asdaaf)?(?: 100 ?ml)?$/,'ameer-al-arab'],
+    [/\b(?:spectre ghost|ghost spectre)\b/,'spectre-ghost'],
     [/\bmaktub la vie\b/,'maktub-la-vie'],
     [/\b(?:s x|sex|sx) on the rocks\b/,'sx-on-the-rocks'],
     [/\bfakhar (?:lattafa )?(?:platin|platinum)\b/,'fakhar-platin'],
