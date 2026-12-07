@@ -34,6 +34,18 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans
  </div>
 </header>
 <main class="max-w-[1500px] mx-auto px-4 sm:px-7 py-7 space-y-7">
+<section id="fin" class="rounded-2xl border border-gold-500/25 bg-obsidian-900 p-5 space-y-4">
+<div><span class="text-xs text-gold-400 uppercase tracking-widest">Gestão comercial</span><h2 class="text-xl font-semibold">Financeiro REIS STORE</h2><p class="text-xs text-zinc-400">Vendas, clientes, parcelas e lembretes</p></div>
+<nav class="flex flex-wrap gap-2" id="fin-tabs"><button type="button" data-fin-tab="0" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Visão geral</button><button type="button" data-fin-tab="1" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Vendas</button><button type="button" data-fin-tab="2" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Clientes</button><button type="button" data-fin-tab="3" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Cobranças</button></nav>
+<p id="fin-msg" role="status" class="text-sm text-gold-300"></p>
+<div data-fin-panel="0" class="space-y-3"><label class="label">Mês de referência<input id="fin-month" type="month" class="field"></label><div id="fin-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div><div id="fin-methods" class="space-y-2"></div></div>
+<div data-fin-panel="1" hidden class="space-y-4"><form id="fin-sale" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<label class="label">Cliente<select id="fin-client" class="field"></select></label><label class="label">Perfume<select id="fin-product" required class="field"></select></label><label class="label">Formato<select id="fin-format" class="field"><option value="0">Frasco</option><option value="10">Decant 10 ml</option><option value="30">Decant 30 ml</option></select></label>
+<label class="label">Quantidade<input id="fin-qty" class="field" type="number" min="1" max="100" value="1" required></label><label class="label">Valor total (R$), após desconto<input id="fin-total" type="number" min=".01" step=".01" max="1000000" required class="field"></label><label class="label">Data da venda<input id="fin-date" type="date" required class="field"></label>
+<label class="label">Pagamento<select id="fin-method" class="field"><option value="pix">À vista — PIX</option><option value="dinheiro">À vista — dinheiro</option><option value="debito">À vista — débito</option><option value="cartao">Cartão parcelado</option><option value="crediario">Crediário</option></select></label><label class="label">Parcelas<input id="fin-count" type="number" min="1" max="36" value="1" class="field"></label><label class="label">Primeiro vencimento<input id="fin-first" type="date" class="field"></label><div id="fin-dates" class="sm:col-span-3 grid grid-cols-2 sm:grid-cols-4 gap-2"></div><button class="rounded-xl bg-gold-400 text-black font-bold p-3 sm:col-span-3">Registrar venda e baixar estoque</button></form><p class="text-xs text-zinc-400">Não registre novamente no controle de decants uma venda já lançada aqui.</p><div id="fin-sales" class="space-y-2"></div></div>
+<div data-fin-panel="2" hidden class="space-y-3"><form id="fin-customer" class="grid grid-cols-1 sm:grid-cols-3 gap-3"><label class="label">Nome<input id="fin-name" required class="field" maxlength="120"></label><label class="label">WhatsApp com DDD<input id="fin-phone" required type="tel" class="field"></label><label class="label">CPF (opcional)<input id="fin-cpf" class="field" inputmode="numeric"></label><button class="rounded-xl bg-gold-400 text-black font-bold p-3 sm:col-span-3">Cadastrar cliente</button></form><div id="fin-customers" class="space-y-2"></div></div>
+<div data-fin-panel="3" hidden class="space-y-3"><p class="text-xs text-zinc-400">Lembretes de crediário: 2 dias antes, no vencimento e atrasados. Envio manual pelo WhatsApp.</p><label class="label">Filtrar<select id="fin-filter" class="field"><option value="all">Todas as parcelas</option><option value="open">Em aberto</option><option value="remind">Lembretes</option><option value="paid">Pagas</option></select></label><div id="fin-installments" class="space-y-2"></div></div>
+</section>
  <section><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-gold-500"></span><h2 class="text-xs font-semibold uppercase tracking-[.16em] text-gold-400">Central de controle</h2></div><span class="hidden sm:block text-xs text-zinc-500">Resumo atualizado do catálogo</span></div>
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
    <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Produtos cadastrados</span><i data-lucide="package" class="w-5 h-5 text-gold-400"></i></div><strong id="kpi-total" class="block text-3xl font-semibold mt-3">0</strong><p class="text-[11px] text-zinc-500 mt-1">Total de fragrâncias no sistema</p></div>
@@ -184,7 +196,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeImageLightbox()
 function toast(msg,type='success'){const el=document.createElement('div');el.className='toast pointer-events-auto rounded-xl border px-4 py-3 text-xs shadow-xl '+(type==='error'?'bg-red-950 border-red-500/40 text-red-200':'bg-obsidian-900 border-gold-500/40 text-gold-200');el.textContent=msg;$('toast-container').appendChild(el);setTimeout(()=>el.remove(),3400)}
 function showError(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
 function hideError(id){$(id).classList.add('hidden')}
-function setAuth(ok){$('login-screen').classList.toggle('hidden',ok);$('app').classList.toggle('hidden',!ok)}
+function setAuth(ok){if(!ok){finReady=false;for(const k of Object.keys(fin))fin[k]=[];finRender();finOptions();}$('login-screen').classList.toggle('hidden',ok);$('app').classList.toggle('hidden',!ok)}
 function hasFull(p){return p.has_full==null?Number(p.price_full)>0:p.has_full===true}
 function hasDecant(p){return p.has_decant==null?(Number(p.price_d10)>0||Number(p.price_d30)>0):p.has_decant===true}
 function stock(p){return (hasFull(p)?Number(p.stock_full||0):0)+(hasDecant(p)?Number(p.stock_d10||0)+Number(p.stock_d30||0):0)}
@@ -219,7 +231,55 @@ async function loadReviewModeration(){
  box.querySelectorAll('[data-review-delete]').forEach(btn=>btn.addEventListener('click',async()=>{btn.disabled=true;const {error}=await db.from('reis_reviews').delete().eq('id',btn.dataset.reviewDelete);if(error){toast('Não foi possível rejeitar: '+error.message,'error');btn.disabled=false;return}toast('Avaliação rejeitada.');loadReviewModeration()}));
 }
 
-async function load(){const {data,error}=await db.from('produtos').select('*').order('created_at',{ascending:false});if(error){toast('Erro ao carregar produtos: '+error.message,'error');return}products=data||[];render();renderDecantProductOptions();await loadDecantMovements();await loadReviewModeration();}
+
+let fin={clientes:[],vendas:[],parcelas:[],pagamentos:[]},finReady=false;
+const finToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const finMoney=n=>money(n/100),finSum=(arr,fn)=>arr.reduce((s,x)=>s+Number(fn(x)||0),0),finPaid=id=>finSum(fin.pagamentos.filter(x=>x.parcela_id===id),x=>x.valor);
+const finLabel={pix:'PIX',dinheiro:'Dinheiro',debito:'Débito',cartao:'Cartão parcelado',crediario:'Crediário'};
+function finMsg(s){$('fin-msg').textContent=s}
+function finOptions(){
+ const c=$('fin-client'),p=$('fin-product'),cv=c.value,pv=p.value;
+ c.innerHTML='<option value="">Sem cliente</option>'+fin.clientes.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.nome)+'</option>').join('');c.value=cv;
+ p.innerHTML='<option value="">Selecione</option>'+products.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');p.value=pv;
+}
+async function finLoad(){
+ finReady=false;
+ try{const keys=Object.keys(fin);for(const k of keys){let all=[],offset=0;while(true){const {data,error}=await db.from('reis_'+k).select('*').order('id').range(offset,offset+499);if(error)throw error;all.push(...data);if(data.length<500)break;offset+=500;}fin[k]=all;}
+ finReady=true;finOptions();finRender();finMsg('');
+ }catch(e){finMsg('Financeiro indisponível. Execute o SQL de configuração no projeto da loja. '+e.message);}
+}
+function finRender(){
+ const month=$('fin-month').value,today=finToday(),vs=fin.vendas.filter(v=>v.data_venda.startsWith(month)),open=fin.parcelas.map(p=>({...p,saldo:Number(p.valor)-finPaid(p.id)}));
+ const cards=[['Vendido no mês',finSum(vs,v=>v.total)],['Recebido no mês',finSum(fin.pagamentos.filter(p=>p.data_pagamento.startsWith(month)),p=>p.valor)],['A receber (total)',finSum(open,p=>p.saldo)],['Em atraso',finSum(open.filter(p=>p.vencimento<today),p=>p.saldo)]];
+ $('fin-kpis').innerHTML=cards.map(([k,v])=>'<div class="stat-card"><p class="text-xs text-zinc-400">'+k+'</p><strong class="text-xl text-gold-400">'+finMoney(v)+'</strong></div>').join('');
+ $('fin-methods').innerHTML=Object.entries(finLabel).map(([k,v])=>'<p class="text-sm">'+v+' · '+finMoney(finSum(vs.filter(x=>x.metodo===k),x=>x.total))+'</p>').join('');
+ const customer=id=>fin.clientes.find(c=>c.id===id);
+ $('fin-sales').innerHTML=fin.vendas.slice().sort((a,b)=>b.data_venda.localeCompare(a.data_venda)).map(v=>'<div class="stat-card text-sm"><b>'+esc(v.produto)+'</b> · '+finMoney(v.total)+'<p class="text-zinc-400">'+esc(customer(v.cliente_id)?.nome||'Sem cliente')+' · '+esc(finLabel[v.metodo])+' · '+esc(v.data_venda)+' · '+v.quantidade+' un.</p></div>').join('')||'Nenhuma venda registrada.';
+ $('fin-customers').innerHTML=fin.clientes.map(c=>{const sales=fin.vendas.filter(v=>v.cliente_id===c.id),ids=new Set(sales.map(v=>v.id));return '<div class="stat-card text-sm"><b>'+esc(c.nome)+'</b> · '+esc(c.telefone)+'<p class="text-zinc-400">'+sales.length+' vendas · Saldo '+finMoney(finSum(open.filter(p=>ids.has(p.venda_id)),p=>p.saldo))+'</p></div>'}).join('')||'Nenhum cliente cadastrado.';
+ const target=new Date(today+'T12:00:00Z');target.setUTCDate(target.getUTCDate()+2);const in2=target.toISOString().slice(0,10),filter=$('fin-filter').value;
+ $('fin-installments').innerHTML=open.sort((a,b)=>a.vencimento.localeCompare(b.vencimento)).map(p=>{const v=fin.vendas.find(x=>x.id===p.venda_id);if(!v)return '';const c=customer(v.cliente_id),rem=p.saldo>0&&v.metodo==='crediario'&&p.vencimento<=in2&&(p.vencimento<=today||p.vencimento===in2);if(filter==='paid'&&p.saldo>0||filter==='open'&&p.saldo<=0||filter==='remind'&&!rem)return '';
+ const status=p.saldo<=0?'Paga':p.saldo<Number(p.valor)?'Parcial':'Pendente';const phone=c?.telefone||'',num=phone.length<=11?'55'+phone:phone;
+ const msg='Olá, '+(c?.nome||'')+'! Aqui é da REIS STORE. Lembrete da parcela '+p.numero+' de '+v.produto+', saldo '+finMoney(p.saldo)+', vencimento '+p.vencimento.split('-').reverse().join('/')+'. Se já pagou, desconsidere. Obrigado!';
+ return '<div class="stat-card text-sm"><b>'+esc(c?.nome||'Sem cliente')+' · '+esc(v.produto)+'</b><p>Parcela '+p.numero+' · '+p.vencimento+' · '+status+(p.saldo>0&&p.vencimento<today?' · Atrasada':'')+'</p><p>Valor '+finMoney(p.valor)+' · Recebido '+finMoney(finPaid(p.id))+' · Saldo '+finMoney(p.saldo)+'</p>'+(p.saldo>0?'<button type="button" data-fin-pay="'+p.id+'" class="mt-2 border rounded-lg p-2">Registrar pagamento</button>':'')+(rem&&phone?'<a class="inline-block ml-2 text-gold-400" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+num+'?text='+encodeURIComponent(msg)+'">Abrir WhatsApp</a>':'')+'</div>';
+ }).join('')||'Nenhuma parcela neste filtro.';
+}
+function finDates(){const method=$('fin-method').value,split=['cartao','crediario'].includes(method),count=$('fin-count');count.disabled=!split;$('fin-first').disabled=!split;if(!split)count.value=1;
+ const n=Math.max(1,Math.min(36,Number(count.value)||1)),first=split?$('fin-first').value:$('fin-date').value;let html='';
+ for(let i=0;i<n;i++){let date=first;if(first){const d=new Date(first+'T12:00:00Z'),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+i);const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(day,last));date=d.toISOString().slice(0,10);}html+='<label class="label">Parcela '+(i+1)+'<input type="date" required class="field fin-due" value="'+date+'"></label>'}
+ $('fin-dates').innerHTML=html;
+}
+function finPrice(){const p=products.find(x=>String(x.id)===$('fin-product').value),format=$('fin-format').value;if(p)$('fin-total').value=(Number(p[format==='0'?'price_full':'price_d'+format]||0)*Number($('fin-qty').value||1)).toFixed(2);}
+$('fin-month').value=finToday().slice(0,7);$('fin-date').value=$('fin-first').value=finToday();finDates();
+$('fin-tabs').onclick=e=>{const b=e.target.closest('[data-fin-tab]');if(b){document.querySelectorAll('[data-fin-panel]').forEach(p=>p.hidden=p.dataset.finPanel!==b.dataset.finTab);}};
+['fin-method','fin-count','fin-first','fin-date'].forEach(id=>$(id).addEventListener('change',finDates));
+['fin-product','fin-format','fin-qty'].forEach(id=>$(id).addEventListener('change',finPrice));
+['fin-month','fin-filter'].forEach(id=>$(id).addEventListener('change',finRender));
+async function finSubmit(e,fn){e.preventDefault();if(!finReady)return;const b=e.currentTarget.querySelector('button');if(b.disabled)return;b.disabled=true;try{await fn();await load();finMsg('Registro salvo com sucesso.');}catch(err){finMsg(err.message);}finally{b.disabled=false;}}
+$('fin-customer').onsubmit=e=>finSubmit(e,async()=>{const phone=$('fin-phone').value.replace(/\D/g,''),cpf=$('fin-cpf').value.replace(/\D/g,'');const {error}=await db.from('reis_clientes').insert({nome:$('fin-name').value.trim(),telefone:phone,cpf:cpf||null});if(error)throw error;$('fin-customer').reset();});
+$('fin-sale').onsubmit=e=>finSubmit(e,async()=>{const {error}=await db.rpc('reis_registrar_venda',{p_cliente:$('fin-client').value||null,p_produto:$('fin-product').value,p_formato:Number($('fin-format').value),p_quantidade:Number($('fin-qty').value),p_total:Math.round(Number($('fin-total').value)*100),p_metodo:$('fin-method').value,p_data:$('fin-date').value,p_vencimentos:[...document.querySelectorAll('.fin-due')].map(x=>x.value)});if(error)throw error;$('fin-total').value='';});
+$('fin-installments').onclick=async e=>{const b=e.target.closest('[data-fin-pay]');if(!b||!finReady||b.disabled)return;const p=fin.parcelas.find(x=>x.id===b.dataset.finPay);if(!p)return;const raw=prompt('Valor recebido (R$)',((Number(p.valor)-finPaid(p.id))/100).toFixed(2));if(raw===null)return;const amount=Math.round(Number(raw.replace(',','.'))*100);if(!Number.isSafeInteger(amount)||amount<=0)return finMsg('Valor inválido.');b.disabled=true;try{const {error}=await db.rpc('reis_baixar_parcela',{p_parcela:p.id,p_valor:amount,p_data:finToday()});if(error)throw error;await finLoad();finMsg('Pagamento registrado.');}catch(err){finMsg(err.message);}finally{b.disabled=false;}};
+
+async function load(){const {data,error}=await db.from('produtos').select('*').order('created_at',{ascending:false});if(error){toast('Erro ao carregar produtos: '+error.message,'error');return}products=data||[];render();renderDecantProductOptions();await loadDecantMovements();await loadReviewModeration();await finLoad();}
 function switchTab(tab){['general','prices','images'].forEach(t=>{$('panel-'+t).classList.toggle('hidden',t!==tab);document.querySelector('[data-tab="'+t+'"]').classList.toggle('active',t===tab)})}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 const photoInputs = [...document.querySelectorAll('[data-photo-for]')];
