@@ -698,6 +698,19 @@ function customerMode(mode){reisCustomerMode=mode;customerEl('reisCustomerForm')
 async function customerLoad(){
  const {data:{user},error}=await reisCustomerAuth.auth.getUser();if(error||!user){reisProfile=null;customerMode('login');return false;}
  const result=await reisCustomerAuth.from('reis_clientes').select('id,nome,telefone').eq('auth_user_id',user.id).maybeSingle();if(result.error)throw result.error;
+ if(!result.data){
+  const nome=String(user.user_metadata?.nome||'').trim();
+  const telefone=String(user.user_metadata?.telefone||'').replace(/\D/g,'');
+  if(nome && /^\d{10,15}$/.test(telefone)){
+   const saved=await reisCustomerAuth.from('reis_clientes').insert({auth_user_id:user.id,nome,telefone}).select('id,nome,telefone').single();
+   if(saved.error?.code==='23505'){
+    const existing=await reisCustomerAuth.from('reis_clientes').select('id,nome,telefone').eq('auth_user_id',user.id).single();
+    if(existing.error)throw existing.error;
+    result.data=existing.data;
+   }else if(saved.error)throw saved.error;
+   else result.data=saved.data;
+  }
+ }
  if(!result.data){customerMode('profile');customerEl('reisCustomerName').value=user.user_metadata?.nome||'';customerEl('reisCustomerPhone').value=user.user_metadata?.telefone||'';return false;}
  reisProfile=result.data;customerEl('reisCustomerForm').hidden=true;customerEl('reisCustomerTabs').hidden=true;customerEl('reisCustomerLogged').hidden=false;customerEl('reisCustomerWelcome').textContent='Olá, '+reisProfile.nome+'! Sua conta está pronta.';return true;
 }
@@ -714,7 +727,7 @@ customerEl('reisCustomerForm').onsubmit=async e=>{e.preventDefault();const b=cus
  customerEl('reisCustomerPassword').value='';if(await customerLoad())customerStatus('Cadastro concluído! Clique em Finalizar pelo WhatsApp.');else customerStatus('Confirme seus dados para concluir o cadastro.');
  }catch(err){customerStatus(err.message);}finally{b.disabled=false;}};
 customerMode('login');
-reisCustomerAuth.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){reisProfile=null;customerMode('login');}});
+reisCustomerAuth.auth.onAuthStateChange((event,session)=>{if(session && (event==='INITIAL_SESSION'||event==='SIGNED_IN'))setTimeout(()=>customerLoad().catch(e=>customerStatus('Falha ao sincronizar cadastro. '+e.message)),0);if(event==='SIGNED_OUT'){reisProfile=null;customerMode('login');}});
 
 function reisNormalizeName(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 async function carregarCatalogoSupabase(){
