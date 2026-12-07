@@ -737,6 +737,17 @@ async function carregarCatalogoSupabase(){
   window.reisProdutosSupabase=data||[];
   for(const row of window.reisProdutosSupabase){
    const key=reisNormalizeName(row.name);
+   const photoNames=[
+    [/\bmaktub la vie\b/,'maktub-la-vie'],
+    [/\b(?:s x|sex|sx) on the rocks\b/,'sx-on-the-rocks'],
+    [/\bfakhar (?:lattafa )?(?:platin|platinum)\b/,'fakhar-platin'],
+    [/\bdynasty\b/,'dynasty'],
+    [/\bocean rush\b/,'ocean-rush'],
+    [/\bal noble ameer\b/,'al-noble-ameer'],
+    [/\bno ?2 men\b/,'no-2-men']
+   ];
+   const photo=photoNames.find(([pattern])=>pattern.test(key));
+   if(photo)row.img_full='assets/perfumes/'+photo[1]+'.webp';
    const hasFull=row.has_full==null?Number(row.price_full)>0:row.has_full===true;
    const hasDecant=row.has_decant==null?(Number(row.price_d10)>0||Number(row.price_d30)>0):row.has_decant===true;
    let product=productsData.find(p=>reisNormalizeName(p.name)===key && !String(p.id).includes('decant'));
