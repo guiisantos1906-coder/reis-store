@@ -1,0 +1,12 @@
+begin;
+alter table public.reis_clientes add column if not exists auth_user_id uuid references auth.users(id) on delete set null;
+create unique index if not exists reis_clientes_auth_uid_unique on public.reis_clientes(auth_user_id);
+alter table public.reis_clientes enable row level security;
+revoke all on public.reis_clientes from anon, public;
+grant select,insert,update on public.reis_clientes to authenticated;
+drop policy if exists reis_cliente_proprio_select on public.reis_clientes;
+create policy reis_cliente_proprio_select on public.reis_clientes for select to authenticated using ((select auth.uid())=auth_user_id);
+drop policy if exists reis_cliente_proprio_insert on public.reis_clientes;
+create policy reis_cliente_proprio_insert on public.reis_clientes for insert to authenticated with check ((select auth.uid())=auth_user_id and cpf is null);
+notify pgrst,'reload schema';
+commit;
