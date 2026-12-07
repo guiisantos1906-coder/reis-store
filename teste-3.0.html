@@ -1066,7 +1066,7 @@ function renderReisWeek(){
  renderReisShowcase(eligible,row);
  const section=document.getElementById('reisWeek');if(!row){section.hidden=true;return}
  const p=productsData.find(p=>reisNormalizeName(p.name)===reisNormalizeName(row.name)&&!String(p.id).includes('decant'));if(!p){section.hidden=true;return}
- const image=document.getElementById('reisWeekImage');const weekOriginal=row.featured_image_url||row.img_full||p.image||row.img_d10||row.img_d30||'';const weekCutout=reisCatalogImage(p);const weekSrc=weekCutout&&weekCutout!==p.image?weekCutout:weekOriginal;image.alt=p.name;image.style.visibility='visible';image.onerror=()=>{if(weekOriginal&&image.getAttribute('src')!==weekOriginal){image.src=weekOriginal;return}image.style.visibility='hidden'};image.src=weekSrc;
+ const image=document.getElementById('reisWeekImage');const weekOriginal=row.featured_image_url||row.img_full||p.image||row.img_d10||row.img_d30||'';const weekCutout=reisCatalogImage(p);const weekSrc=reisNormalizeName(p.name)==='al noble safeer'?'safeer-destaque.webp.png':(weekCutout&&weekCutout!==p.image?weekCutout:weekOriginal);image.alt=p.name;image.style.visibility='visible';image.onerror=()=>{if(weekOriginal&&image.getAttribute('src')!==weekOriginal){image.src=weekOriginal;return}image.style.visibility='hidden'};image.src=weekSrc;
  document.getElementById('reisWeekName').textContent=p.name;document.getElementById('reisWeekBrand').textContent=p.brand||'REIS STORE';document.getElementById('reisWeekDescription').textContent=p.fragranceDescription||p.description||'Conheça esta fragrância da seleção REIS.';
  document.getElementById('reisWeekOpen').onclick=()=>openProductPage(p.id);section.hidden=false;
 
