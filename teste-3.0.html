@@ -1173,5 +1173,17 @@ html.reis-motion-optin #reisIntro{transition:opacity .65s ease!important}
 #products .reis-catalog-art img{object-fit:contain!important;filter:none!important;mask-image:radial-gradient(ellipse 80% 85%,#000 63%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 85%,#000 63%,transparent 100%)}
 #products .reis-catalog-art img.reis-catalog-cutout{mask-image:none;-webkit-mask-image:none;filter:drop-shadow(0 10px 9px #0009)!important}
 #products .reis-catalog-art:before{content:"";position:absolute;bottom:12%;left:20%;width:60%;height:12%;background:radial-gradient(ellipse,#0008,transparent 70%);pointer-events:none}
+@media (max-width: 650px) {
+  .categories .category[data-category="Body Splash"] {
+    grid-column: 1 / -1;
+    aspect-ratio: 720 / 378;
+    height: auto;
+    min-height: 0;
+  }
+  .category[data-category="Body Splash"] .category-art {
+    object-fit: contain;
+    transform: none;
+  }
+}
 </style></body>
 </html>
