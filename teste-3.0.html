@@ -1014,23 +1014,45 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
 })();
 </script>
 <script id="reis-cinematic-script">
-var reisShowcaseTimer;
+var reisShowcaseTimer,reisShowcaseCleanup;
 function renderReisShowcase(eligible,week){
+ if(reisShowcaseCleanup)reisShowcaseCleanup();
  clearInterval(reisShowcaseTimer);
  const hero=document.querySelector('.hero-bottle-card');if(!hero)return;
  const list=eligible.filter(r=>reisNormalizeName(r.name)!==reisNormalizeName(week?.name)&&reisNormalizeName(r.tag)!=='perfume da semana').map(r=>({r,p:productsData.find(p=>reisNormalizeName(p.name)===reisNormalizeName(r.name)&&!String(p.id).includes('decant'))})).filter(x=>x.p&&(x.r.featured_image_url||x.r.img_full||x.p.image||x.r.img_d10||x.r.img_d30)).slice(0,3);
  const photo=hero.querySelector('img'),title=hero.querySelector('h3'),desc=hero.querySelector('p'),link=hero.querySelector('.btn'),controls=hero.querySelector('.reis-showcase-controls'),pause=controls.querySelector('.reis-showcase-pause');
- let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const stage=photo.parentElement.classList.contains('reis-showcase-stage')?photo.parentElement:document.createElement('div');
+ if(stage!==photo.parentElement){stage.className='reis-showcase-stage';photo.before(stage);stage.append(photo);}
+ const targets=[stage,title,desc],motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,requested=0,paused=motion.matches,serial=0,disposed=false,animations=[];
+ const url=({r,p})=>r.featured_image_url||r.img_full||p.image||r.img_d10||r.img_d30;
+ const cache=new Map();
+ function preload(i){if(!list[i])return Promise.resolve();const src=url(list[i]);if(!cache.has(src)){const img=new Image();const ready=new Promise(resolve=>{img.onload=()=>{if(img.decode)img.decode().catch(()=>{}).then(resolve);else resolve()};img.onerror=resolve;img.src=src;});cache.set(src,{img,ready});}return cache.get(src).ready;}
+ function cancel(){animations.forEach(a=>a.cancel());animations=[];}
  function draw(){
-  if(!list.length){photo.hidden=true;title.textContent='Explore nossa seleção';desc.textContent='Descubra as fragrâncias REIS';link.textContent='Explorar catálogo ↗';link.onclick=()=>document.getElementById('catalogo').scrollIntoView();controls.hidden=true;return;}
-  const {r,p}=list[index];photo.hidden=false;photo.style.display='';photo.onerror=()=>{photo.style.display='none'};photo.src=r.featured_image_url||r.img_full||p.image||r.img_d10||r.img_d30;photo.alt=p.name;title.textContent=p.name;desc.textContent=(p.brand||'REIS STORE')+' · Disponível na loja';link.textContent='Explorar fragrância ↗';link.onclick=()=>openProductPage(p.id);
+  if(!list.length){stage.hidden=true;photo.hidden=true;title.textContent='Explore nossa seleção';desc.textContent='Descubra as fragrâncias REIS';link.textContent='Explorar catálogo ↗';link.onclick=()=>document.getElementById('catalogo').scrollIntoView();controls.hidden=true;return;}
+  const {r,p}=list[index];stage.hidden=false;photo.hidden=false;photo.style.visibility='';photo.style.display='';photo.onerror=()=>{photo.style.visibility='hidden'};photo.src=url({r,p});photo.alt=p.name;title.textContent=p.name;desc.textContent=(p.brand||'REIS STORE')+' · Disponível na loja';link.textContent='Explorar fragrância ↗';link.onclick=()=>openProductPage(p.id);
   controls.hidden=list.length<2;controls.querySelector('.reis-showcase-position').textContent=(index+1)+' / '+list.length;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&hero.animate)hero.animate([{opacity:.55},{opacity:1}],{duration:450});
  }
- function move(delta){if(list.length){index=(index+delta+list.length)%list.length;draw();}}
- function start(){clearInterval(reisShowcaseTimer);pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Retomar vitrine':'Pausar vitrine');if(!paused&&list.length>1)reisShowcaseTimer=setInterval(()=>{if(!document.hidden&&!hero.matches(':hover')&&!hero.contains(document.activeElement))move(1)},6000);}
+ async function move(delta){
+  if(list.length<2)return;
+  requested=(requested+delta+list.length)%list.length;const dest=requested,token=++serial;cancel();
+  if(dest===index)return;
+  await Promise.race([preload(dest),new Promise(resolve=>setTimeout(resolve,1800))]);
+  if(disposed||token!==serial)return;
+  if(motion.matches||!stage.animate){index=dest;draw();return;}
+  const direction=delta<0?-1:1;
+  animations=targets.map((el,i)=>el.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX('+(-direction*(i===0?14:8))+'px)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
+  await Promise.allSettled(animations.map(a=>a.finished));
+  if(disposed||token!==serial)return;
+  index=dest;draw();cancel();
+  animations=targets.map((el,i)=>el.animate([{opacity:0,transform:'translateX('+(direction*(i===0?18:10))+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:430,delay:i*35,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}));
+  await Promise.allSettled(animations.map(a=>a.finished));if(!disposed&&token===serial)cancel();
+ }
+ function start(){clearInterval(reisShowcaseTimer);pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Retomar vitrine':'Pausar vitrine');if(!paused&&list.length>1)reisShowcaseTimer=setInterval(()=>{if(!document.hidden&&!hero.matches(':hover')&&!hero.contains(document.activeElement)&&!document.documentElement.classList.contains('reis-intro-active'))move(1)},6500);}
  controls.querySelector('.reis-showcase-prev').onclick=()=>{move(-1);start()};controls.querySelector('.reis-showcase-next').onclick=()=>{move(1);start()};pause.onclick=()=>{paused=!paused;start()};
- draw();start();
+ reisShowcaseCleanup=()=>{disposed=true;serial++;cancel();clearInterval(reisShowcaseTimer);};
+ draw();start();list.forEach((_,i)=>preload(i));
 }
 function renderReisWeek(){
  const rows=window.reisProdutosSupabase||[];
@@ -1074,7 +1096,7 @@ html.reis-motion-optin #reisIntro{transition:opacity .65s ease!important}
 @media(max-width:650px){#reisWeek .reis-week-art{min-height:280px;padding:15px 0 38px}#reisWeek img{height:245px}#reisWeek .reis-week-art:before{width:min(78%,270px)}#reisWeek p{margin-inline:auto}}
 </style><style>
 .reis-showcase-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;color:var(--gold2);font-size:11px}
-.reis-showcase-controls[hidden],.hero-bottle-card img[hidden]{display:none!important}
+.reis-showcase-stage{display:grid;place-items:center;margin:0 auto;min-width:0}.reis-showcase-stage img{display:block;margin:0 auto}.reis-showcase-stage[hidden],.reis-showcase-controls[hidden],.hero-bottle-card img[hidden]{display:none!important}
 .reis-showcase-controls button{width:32px;height:28px;border:1px solid var(--line-gold);border-radius:8px;background:transparent;color:var(--gold2);cursor:pointer;font-size:16px}
 </style></body>
 </html>
