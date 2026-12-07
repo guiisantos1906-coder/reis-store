@@ -738,6 +738,11 @@ async function carregarCatalogoSupabase(){
   for(const row of window.reisProdutosSupabase){
    const key=reisNormalizeName(row.name);
    const photoNames=[
+    [/\bclub de nuit wom[ae]n\b/,'club-de-nuit-woman'],
+    [/\bassala prime gold\b/,'assala-prime-gold'],
+    [/^(?:maison alhambra )?camille(?: for women)?(?: 100 ?ml)?$/,'camille'],
+    [/^(?:lattafa )?asad(?: lattafa)?(?: 100 ?ml)?$/,'asad'],
+    [/^(?:al wataniah )?sabah al ward(?: al wataniah)?(?: 100 ?ml)?$/,'sabah-al-ward'],
     [/^(?:lattafa )?maahir(?: gold)?(?: lattafa)?(?: 100 ?ml)?$/,'maahir'],
     [/^(?:lattafa )?the kingdom(?: man| men| for men)?(?: lattafa)?(?: 100 ?ml)?$/,'the-kingdom-man'],
     [/^(?:asdaaf )?ameer al arab(?: asdaaf)?(?: 100 ?ml)?$/,'ameer-al-arab'],
