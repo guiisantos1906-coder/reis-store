@@ -981,6 +981,7 @@ $('#searchInput').addEventListener('input',renderProducts);$('#sortOrder').addEv
  const safeText=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const data=typeof productsData!=='undefined'?productsData:[];
  const testimonials=[
+  {name:'Jeseph',product:'Asad tradicional · Royal Nero · 9 PM Night',comment:'“Nada a reclamar, qualidade excelente, não é à toa que todo mês compro um.”'},
   {name:'João',product:'Royal Blend',comment:'“Usei uma vez só. Topado! A minha esposa passou a noite elogiando o cheiro.”'},
   {name:'Ian Lucas',product:'Vulcan Feu',comment:'“Ele é muito cheiroso! Tomei banho e o cheiro ainda estava no meu pulso.”'},
   {name:'Otaviano',product:'Club de Nuit Intense Man',comment:'“Gostei bastante. Fui assistir ao jogo com uma galera e todo mundo comentou sobre o perfume.”'},
