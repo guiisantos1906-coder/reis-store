@@ -1,0 +1,42 @@
+// @ts-nocheck
+// Sandbox only. Prices are read from the store catalog with the customer's permissions.
+const origin = "https://guiisantos1906-coder.github.io";
+const headers = {"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"authorization, apikey, x-client-info, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
+const reply = (message, status=200) => Response.json(message,{status,headers});
+Deno.serve(async req => {
+  if(req.method==="OPTIONS") return new Response(null,{headers});
+  if(req.method!=="POST") return reply({error:"Método inválido."},405);
+  try {
+    const token=Deno.env.get("PAGBANK_SANDBOX_TOKEN");
+    if(!token) return reply({error:"Teste PagBank ainda não configurado."},503);
+    const base=Deno.env.get("SUPABASE_URL");
+    const dbHeaders={apikey:Deno.env.get("SUPABASE_ANON_KEY"),Authorization:req.headers.get("Authorization")||""};
+    const user=await fetch(base+"/auth/v1/user",{headers:dbHeaders});
+    if(!user.ok) return reply({error:"Entre na sua conta para testar."},401);
+    const {cart}=await req.json();
+    if(!Array.isArray(cart)||!cart.length||cart.length>50) return reply({error:"Carrinho inválido."},400);
+    const items=[];
+    for(const item of cart){
+      if(typeof item.id!=="string"||item.id.length>150||!Number.isInteger(item.qty)||item.qty<1||item.qty>99) return reply({error:"Item inválido."},400);
+      const match=item.id.match(/-decant(10|30)$/);
+      const id=match?item.id.slice(0,-match[0].length):item.id;
+      const url=new URL("/rest/v1/produtos",base);
+      url.searchParams.set("id","eq."+id);url.searchParams.set("active","eq.true");
+      url.searchParams.set("select","name,price_full,price_d10,price_d30,has_full,has_decant,stock_full,decant_remaining_ml,decant_loss_margin_ml");
+      const response=await fetch(url,{headers:dbHeaders});
+      if(!response.ok) throw Error();
+      const [p]=await response.json();
+      const ml=match?Number(match[1]):0;
+      if(!p||(ml?(p.has_decant===false||Number(p.decant_remaining_ml)-(p.decant_loss_margin_ml??10)<ml*item.qty):(p.has_full===false||p.stock_full<item.qty)))return reply({error:"Produto indisponível no catálogo de teste."},400);
+      const price=Math.round(Number(ml?p["price_d"+ml]:p.price_full)*100);
+      if(!Number.isSafeInteger(price)||price<1)return reply({error:"Preço indisponível."},400);
+      items.push({reference_id:item.id,name:p.name+(ml?" · "+ml+" ml":""),quantity:item.qty,unit_amount:price});
+    }
+    const response=await fetch("https://sandbox.api.pagseguro.com/checkouts",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({reference_id:crypto.randomUUID(),items,payment_methods:[{type:"PIX"},{type:"CREDIT_CARD"}],payment_methods_configs:[{type:"CREDIT_CARD",config_options:[{option:"INSTALLMENTS_LIMIT",value:"3"},{option:"INTEREST_FREE_INSTALLMENTS",value:"1"}]}],redirect_url:origin+"/reis-store/teste-3.0.html?pagbank=teste"})});
+    if(!response.ok)return reply({error:"O PagBank recusou a criação do checkout de teste."},502);
+    const result=await response.json();
+    const link=new URL(result.links.find(x=>x.rel==="PAY").href);
+    if(link.protocol!=="https:"||!/(^|\.)(pagseguro\.uol\.com\.br|pagseguro\.com|pagbank\.com\.br)$/.test(link.hostname))throw Error();
+    return reply({url:link.href});
+  }catch{return reply({error:"Falha ao preparar o pagamento de teste."},502);}
+});
