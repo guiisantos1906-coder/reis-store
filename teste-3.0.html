@@ -722,6 +722,7 @@ async function customerLoad(){
  if(!result.data){customerMode('profile');customerEl('reisCustomerName').value=user.user_metadata?.nome||'';customerEl('reisCustomerPhone').value=user.user_metadata?.telefone||'';return false;}
  reisProfile=result.data;customerEl('reisCustomerForm').hidden=true;customerEl('reisCustomerTabs').hidden=true;customerEl('reisCustomerLogged').hidden=false;customerEl('reisCustomerWelcome').textContent='Olá, '+reisProfile.nome+'! Sua conta está pronta.';return true;
 }
+const pagbankCatalogIds = new Map();
 if(new URLSearchParams(location.search).get('pagbank')==='teste'){
  const btn=document.getElementById('pagbankTest'),status=document.getElementById('pagbankTestStatus');
  btn.style.display='flex';status.textContent='Ambiente de teste. Use apenas dados fictícios de pagamento.';
@@ -732,7 +733,12 @@ if(new URLSearchParams(location.search).get('pagbank')==='teste'){
      const {data:{session}}=await reisCustomerAuth.auth.getSession();
      if(!session){customerEl('reisCustomer').hidden=false;status.textContent='Entre na conta de cliente para testar o PagBank.';return;}
      status.textContent='Abrindo o checkout de teste…';
-     const {data,error}=await reisCustomerAuth.functions.invoke('pagbank-sandbox',{body:{cart:cart.map(({id,qty})=>({id,qty}))}});
+     const items = cart.map(({id, qty}) => {
+       const catalogId = pagbankCatalogIds.get(id);
+       if (!catalogId) throw Error('Não foi possível identificar o produto no catálogo. Atualize a página e confira o carrinho.');
+       return {id: catalogId, qty};
+     });
+     const {data,error}=await reisCustomerAuth.functions.invoke('pagbank-sandbox',{body:{cart:items}});
      if(error){
        const response=error.context;
        const detail=await response?.clone?.().json().catch(()=>null);
@@ -822,7 +828,13 @@ async function carregarCatalogoSupabase(){
     decant.image30=row.img_d30||decant.image30;
    }
    const id=product.id;
+   pagbankCatalogIds.set(id, String(row.id));
    if(decant&&hasDecant){
+    for (const size of [10, 30]) {
+     const suffix = '-decant' + size;
+     pagbankCatalogIds.set(id + suffix, row.id + suffix);
+     pagbankCatalogIds.set(decant.id + suffix, row.id + suffix);
+    }
     const variant10Id=id+'-decant10';
     const variant30Id=id+'-decant30';
     let variant10=productsData.find(p=>p.id===variant10Id);
