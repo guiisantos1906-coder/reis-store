@@ -311,8 +311,16 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 #productPage .pp-option .option-thumb,#productPage .pp-option .option-text small{display:none}
 #productPage .pp-option.active{border-color:#dbbb71;background:#30291a}
 #productTestimonials .review-card{margin-top:12px}
+</style><style id="reis-intro-clean">
+#reisIntro{background:#080705 radial-gradient(ellipse at 50% 42%,#35230e 0%,#100c08 38%,#050505 76%)!important;isolation:isolate}
+#reisIntro:before,#reisIntro:after{display:none!important}
+#reisIntro .reis-intro-brand{width:min(92vw,690px)}
+#reisIntro h2{font-family:Cinzel,Georgia,serif;font-size:clamp(29px,7vw,68px);letter-spacing:.16em;color:#f2dfb8;margin:22px 0 12px}
+#reisIntro p{letter-spacing:.26em;font-size:10px}
+#reisIntro .reis-intro-line{display:block;width:95px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,#e9c87b,transparent)}
+#reisIntro button{right:clamp(24px,5vw,80px);bottom:clamp(28px,5vw,65px)}
 </style></head>
-<body><div id="reisIntro" hidden role="dialog" aria-modal="true" aria-label="Apresentação REIS STORE"><div class="reis-intro-brand"><div class="reis-crown" aria-hidden="true">♛</div><h2>REIS STORE</h2><p>A ESSÊNCIA DO LUXO</p></div><button type="button" id="reisSkipIntro">Pular apresentação ↗</button></div><script id="reis-intro-start">
+<body><div id="reisIntro" hidden role="dialog" aria-modal="true" aria-label="Apresentação REIS STORE"><div class="reis-intro-brand"><div class="reis-crown" aria-hidden="true">♛</div><h2>REIS STORE</h2><span class="reis-intro-line" aria-hidden="true"></span><p>ALTA PERFUMARIA · DECANTS</p></div><button type="button" id="reisSkipIntro">Pular apresentação ↗</button></div><script id="reis-intro-start">
 (function(){
  const intro=document.getElementById('reisIntro'),skip=document.getElementById('reisSkipIntro');
  if(!intro||!skip)return;
