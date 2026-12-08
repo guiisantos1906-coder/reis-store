@@ -357,11 +357,11 @@ $('fin-sales').onclick=async e=>{
  const b=e.target.closest('[data-fin-sale-delete]');if(!b||!finReady||b.disabled)return;
  const v=fin.vendas.find(x=>x.id===b.dataset.finSaleDelete);if(!v)return;
  const c=fin.clientes.find(x=>x.id===v.cliente_id),parts=fin.parcelas.filter(p=>p.venda_id===v.id),received=finSum(parts,p=>finPaid(p.id));
- if(!confirm('Excluir definitivamente esta venda de '+(c?.nome||'Sem cliente')+' — '+v.produto+' ('+finMoney(v.total)+')? Serão removidas '+parts.length+' parcelas e '+finMoney(received)+' em pagamentos registrados. Outras vendas e o estoque não serão alterados.'))return;
+ if(!confirm('Excluir definitivamente esta venda de '+(c?.nome||'Sem cliente')+' — '+v.produto+' ('+finMoney(v.total)+')? Serão removidas '+parts.length+' parcelas e '+finMoney(received)+' em pagamentos registrados. Os frascos e o volume de decants desta venda voltarão ao estoque.'))return;
  b.disabled=true;try{
- const {error}=await db.rpc('reis_excluir_venda',{p_venda:v.id});if(error)throw error;
- await finLoad();if(!finReady)throw Error('Venda excluída, mas não foi possível atualizar os indicadores. Recarregue a página.');
- finMsg('Venda e parcelas vinculadas excluídas.');toast('Venda excluída com sucesso!');
+ const {error}=await db.rpc('reis_excluir_venda_com_reposicao',{p_venda:v.id});if(error)throw error;
+ finReady=false;await load();if(!finReady)throw Error('Venda excluída e estoque reposto. Recarregue a página para atualizar os valores.');
+ finMsg('Venda e parcelas vinculadas excluídas.');toast('Venda excluída e estoque reposto!');
  }catch(err){finMsg(err.code==='PGRST202'?'Ative a exclusão de vendas executando excluir-vendas-supabase.sql no Supabase.':err.message);}finally{b.disabled=false;}
 };
 $('fin-customers').onclick=async e=>{const b=e.target.closest('[data-fin-delete]');if(!b||!finReady||b.disabled)return;const c=fin.clientes.find(x=>x.id===b.dataset.finDelete);if(!c)return;const linked=!!c.auth_user_id||fin.vendas.some(v=>v.cliente_id===c.id);if(!confirm('Excluir '+c.nome+'? '+(linked?'Apenas o cadastro será arquivado; as vendas e cobranças continuarão no financeiro. Para cancelar uma venda específica, use Excluir venda na lista de vendas.':'O cadastro será removido definitivamente.')))return;b.disabled=true;try{const {data,error}=await db.rpc('reis_excluir_cliente',{p_cliente:c.id});if(error)throw error;await finLoad();finMsg(data==='arquivado'?'Cliente removido da lista ativa. Histórico preservado.':'Cliente excluído com sucesso.');}catch(err){finMsg(err.message);}finally{b.disabled=false;}};
