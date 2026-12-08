@@ -7,7 +7,7 @@ Deno.serve(async req => {
   if(req.method==="OPTIONS") return new Response(null,{headers});
   if(req.method!=="POST") return reply({error:"Método inválido."},405);
   try {
-    const token=Deno.env.get("PAGBANK_SANDBOX_TOKEN");
+    const token=Deno.env.get("PAGBANK_SANDBOX_TOKEN")?.trim().replace(/^Bearer\s+/i, "");
     if(!token) return reply({error:"Teste PagBank ainda não configurado."},503);
     const base=Deno.env.get("SUPABASE_URL");
     const dbHeaders={apikey:Deno.env.get("SUPABASE_ANON_KEY"),Authorization:req.headers.get("Authorization")||""};
@@ -33,7 +33,20 @@ Deno.serve(async req => {
       items.push({reference_id:item.id,name:p.name+(ml?" · "+ml+" ml":""),quantity:item.qty,unit_amount:price});
     }
     const response=await fetch("https://sandbox.api.pagseguro.com/checkouts",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({reference_id:crypto.randomUUID(),items,payment_methods:[{type:"PIX"},{type:"CREDIT_CARD"}],payment_methods_configs:[{type:"CREDIT_CARD",config_options:[{option:"INSTALLMENTS_LIMIT",value:"3"},{option:"INTEREST_FREE_INSTALLMENTS",value:"1"}]}],redirect_url:origin+"/reis-store/teste-3.0.html?pagbank=teste"})});
-    if(!response.ok)return reply({error:"O PagBank recusou a criação do checkout de teste."},502);
+    if (!response.ok) {
+      const body = await response.json().catch(() => null);
+      const issue = body?.error_messages?.[0];
+      const code = String(issue?.code ?? "");
+      const field = String(issue?.parameter_name ?? "");
+      const details = [response.status];
+      if (/^[a-z0-9_-]{1,60}$/i.test(code)) details.push(code);
+      if (/^[a-z_][a-z0-9_.\[\]-]{0,99}$/i.test(field)) details.push(field);
+      console.warn("pagbank-sandbox", ...details);
+      const message = response.status === 401 ? "O PagBank não aceitou a credencial de sandbox." :
+        response.status === 403 ? "O PagBank não autorizou esse checkout para a conta de teste." :
+        "O PagBank não criou o checkout de teste.";
+      return reply({error: message + " (" + details.join(" · ") + ")"}, 502);
+    }
     const result=await response.json();
     const link=new URL(result.links.find(x=>x.rel==="PAY").href);
     if(link.protocol!=="https:"||!/(^|\.)(pagseguro\.uol\.com\.br|pagseguro\.com|pagbank\.com\.br)$/.test(link.hostname))throw Error();
