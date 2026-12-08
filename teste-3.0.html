@@ -725,7 +725,13 @@ if(new URLSearchParams(location.search).get('pagbank')==='teste'){
      if(!session){customerEl('reisCustomer').hidden=false;status.textContent='Entre na conta de cliente para testar o PagBank.';return;}
      status.textContent='Abrindo o checkout de teste…';
      const {data,error}=await reisCustomerAuth.functions.invoke('pagbank-sandbox',{body:{cart:cart.map(({id,qty})=>({id,qty}))}});
-     if(error||!data?.url)throw Error('Checkout de teste indisponível. Confira a configuração da função no Supabase.');
+     if(error){
+       const response=error.context;
+       const detail=await response?.clone?.().json().catch(()=>null);
+       const messages={401:'Entre novamente na conta de cliente.',404:'Função pagbank-sandbox não encontrada no projeto da loja.',503:'Serviço de teste indisponível. Confira a função e o token de sandbox.'};
+       throw Error(typeof detail?.error==='string'?detail.error:(messages[response?.status]||'Não foi possível acessar o checkout de teste. Confira a conexão e a publicação da função.'));
+     }
+     if(!data?.url)throw Error('O PagBank não retornou o link de teste.');
      location.assign(data.url);
    }catch(err){status.textContent=err.message;}finally{btn.disabled=false;}
  };
