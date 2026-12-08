@@ -63,10 +63,11 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans
 <div data-fin-panel="3" hidden class="space-y-3"><div class="reis-charge-intro"><span>CONTROLE DE RECEBIMENTOS</span><h3>Parcelas e cobranças</h3><p>Lembretes de crediário: 2 dias antes, no vencimento e atrasados. Envio manual pelo WhatsApp.</p></div><label class="label">Filtrar<select id="fin-filter" class="field"><option value="all">Todas as parcelas</option><option value="open">Em aberto</option><option value="remind">Lembretes</option><option value="paid">Pagas</option><option value="archived">Excluídas / arquivadas</option></select></label><div id="fin-installments" class="reis-charge-grid"></div></div>
 </section>
  <section><div class="flex items-center justify-between mb-4"><div class="flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-gold-500"></span><h2 class="text-xs font-semibold uppercase tracking-[.16em] text-gold-400">Central de controle</h2></div><span class="hidden sm:block text-xs text-zinc-500">Resumo atualizado do catálogo</span></div>
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
    <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Produtos cadastrados</span><i data-lucide="package" class="w-5 h-5 text-gold-400"></i></div><strong id="kpi-total" class="block text-3xl font-semibold mt-3">0</strong><p class="text-[11px] text-zinc-500 mt-1">Total de fragrâncias no sistema</p></div>
    <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Produtos ativos na loja</span><i data-lucide="eye" class="w-5 h-5 text-emerald-400"></i></div><strong id="kpi-active" class="block text-3xl font-semibold mt-3">0</strong><p class="text-[11px] text-emerald-400 mt-1">Visíveis na vitrine</p></div>
    <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Unidades em estoque</span><i data-lucide="layers" class="w-5 h-5 text-gold-400"></i></div><strong id="kpi-stock" class="block text-3xl font-semibold mt-3">0</strong><p id="kpi-stock-sub" class="text-[11px] text-zinc-500 mt-1">0 frascos · 0 decants</p></div>
+   <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Valor total do estoque</span><i data-lucide="wallet" class="w-5 h-5 text-gold-400"></i></div><strong id="kpi-stock-value" class="block text-2xl font-semibold mt-3">—</strong><p class="text-[11px] text-zinc-400 mt-1">Estimativa a preço de venda. Decants por volume disponível, priorizando 10 ml.</p></div>
   </div>
  </section>
 
@@ -216,7 +217,18 @@ function setAuth(ok){if(!ok){finCart=[];finReady=false;for(const k of Object.key
 function hasFull(p){return p.has_full==null?Number(p.price_full)>0:p.has_full===true}
 function hasDecant(p){return p.has_decant==null?(Number(p.price_d10)>0||Number(p.price_d30)>0):p.has_decant===true}
 function stock(p){return (hasFull(p)?Number(p.stock_full||0):0)+(hasDecant(p)?Number(p.stock_d10||0)+Number(p.stock_d30||0):0)}
+function inventoryValueCents(p){
+ const cents=value=>Math.max(0,Math.round(Number(value)||0));
+ const bottleValue=hasFull(p)?Math.max(0,Number(p.stock_full)||0)*cents(100*p.price_full):0;
+ if(!hasDecant(p)) return bottleValue;
+ const ten=cents(100*p.price_d10), thirty=cents(100*p.price_d30);
+ if(p.decant_remaining_ml==null) return bottleValue+ten*(Number(p.stock_d10)||0)+thirty*(Number(p.stock_d30)||0);
+ const available=Math.max(0,Number(p.decant_remaining_ml)-Number(p.decant_loss_margin_ml??10));
+ return bottleValue+(ten?Math.floor(available/10)*ten:Math.floor(available/30)*thirty);
+}
 function render(){
+ const inventoryCents=products.reduce((total,p)=>total+inventoryValueCents(p),0);
+ $('kpi-stock-value').textContent=(inventoryCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
  const active=products.filter(p=>p.active).length;
  const bottles=products.reduce((s,p)=>s+(hasFull(p)?Number(p.stock_full||0):0),0);
  const decants=products.reduce((s,p)=>s+(hasDecant(p)?Number(p.stock_d10||0)+Number(p.stock_d30||0):0),0);
