@@ -67,7 +67,7 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans
    <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Produtos cadastrados</span><i data-lucide="package" class="w-5 h-5 text-gold-400"></i></div><strong id="kpi-total" class="block text-3xl font-semibold mt-3">0</strong><p class="text-[11px] text-zinc-500 mt-1">Total de fragrâncias no sistema</p></div>
    <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Produtos ativos na loja</span><i data-lucide="eye" class="w-5 h-5 text-emerald-400"></i></div><strong id="kpi-active" class="block text-3xl font-semibold mt-3">0</strong><p class="text-[11px] text-emerald-400 mt-1">Visíveis na vitrine</p></div>
    <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Unidades em estoque</span><i data-lucide="layers" class="w-5 h-5 text-gold-400"></i></div><strong id="kpi-stock" class="block text-3xl font-semibold mt-3">0</strong><p id="kpi-stock-sub" class="text-[11px] text-zinc-500 mt-1">0 frascos · 0 decants</p></div>
-   <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Valor total do estoque</span><i data-lucide="wallet" class="w-5 h-5 text-gold-400"></i></div><strong id="kpi-stock-value" class="block text-2xl font-semibold mt-3">—</strong><p class="text-[11px] text-zinc-400 mt-1">Estimativa a preço de venda. Decants por volume disponível, priorizando 10 ml.</p></div>
+   <div class="stat-card"><div class="flex justify-between text-xs text-zinc-400"><span>Valor total do estoque</span><i data-lucide="wallet" class="w-5 h-5 text-gold-400"></i></div><strong id="kpi-stock-value" class="block text-2xl font-semibold mt-3">—</strong><p class="text-[11px] text-zinc-400 mt-1">Estimativa a preço de venda</p><dl class="mt-3 space-y-2 border-t border-zinc-700 pt-3 text-sm"><div class="flex flex-wrap justify-between gap-x-2"><dt>Frascos fechados</dt><dd id="kpi-bottle-value" class="font-semibold">—</dd></div><div class="flex flex-wrap justify-between gap-x-2"><dt>Decants (estimativa)</dt><dd id="kpi-decant-value" class="font-semibold">—</dd></div></dl></div>
   </div>
  </section>
 
@@ -217,18 +217,20 @@ function setAuth(ok){if(!ok){finCart=[];finReady=false;for(const k of Object.key
 function hasFull(p){return p.has_full==null?Number(p.price_full)>0:p.has_full===true}
 function hasDecant(p){return p.has_decant==null?(Number(p.price_d10)>0||Number(p.price_d30)>0):p.has_decant===true}
 function stock(p){return (hasFull(p)?Number(p.stock_full||0):0)+(hasDecant(p)?Number(p.stock_d10||0)+Number(p.stock_d30||0):0)}
-function inventoryValueCents(p){
+function inventoryDecantCents(p){
  const cents=value=>Math.max(0,Math.round(Number(value)||0));
- const bottleValue=hasFull(p)?Math.max(0,Number(p.stock_full)||0)*cents(100*p.price_full):0;
- if(!hasDecant(p)) return bottleValue;
+ if(!hasDecant(p)) return 0;
  const ten=cents(100*p.price_d10), thirty=cents(100*p.price_d30);
- if(p.decant_remaining_ml==null) return bottleValue+ten*(Number(p.stock_d10)||0)+thirty*(Number(p.stock_d30)||0);
+ if(p.decant_remaining_ml==null) return ten*(Number(p.stock_d10)||0)+thirty*(Number(p.stock_d30)||0);
  const available=Math.max(0,Number(p.decant_remaining_ml)-Number(p.decant_loss_margin_ml??10));
- return bottleValue+(ten?Math.floor(available/10)*ten:Math.floor(available/30)*thirty);
+ return (ten?Math.floor(available/10)*ten:Math.floor(available/30)*thirty);
 }
 function render(){
- const inventoryCents=products.reduce((total,p)=>total+inventoryValueCents(p),0);
- $('kpi-stock-value').textContent=(inventoryCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ const bottleCents=products.reduce((sum,p)=>sum+(hasFull(p)?Math.max(0,Number(p.stock_full)||0)*Math.max(0,Math.round(100*p.price_full)||0):0),0);
+ const decantCents=products.reduce((sum,p)=>sum+inventoryDecantCents(p),0);
+ $('kpi-stock-value').textContent=money((bottleCents+decantCents)/100);
+ $('kpi-bottle-value').textContent=money(bottleCents/100);
+ $('kpi-decant-value').textContent=money(decantCents/100);
  const active=products.filter(p=>p.active).length;
  const bottles=products.reduce((s,p)=>s+(hasFull(p)?Number(p.stock_full||0):0),0);
  const decants=products.reduce((s,p)=>s+(hasDecant(p)?Number(p.stock_d10||0)+Number(p.stock_d30||0):0),0);
