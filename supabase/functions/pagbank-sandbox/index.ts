@@ -32,7 +32,7 @@ Deno.serve(async req => {
       if(!Number.isSafeInteger(price)||price<1)return reply({error:"Preço indisponível."},400);
       items.push({reference_id:item.id,name:p.name+(ml?" · "+ml+" ml":""),quantity:item.qty,unit_amount:price});
     }
-    const response=await fetch("https://sandbox.api.pagseguro.com/checkouts",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({reference_id:crypto.randomUUID(),items,payment_methods:[{type:"PIX"},{type:"CREDIT_CARD"}],payment_methods_configs:[{type:"CREDIT_CARD",config_options:[{option:"INSTALLMENTS_LIMIT",value:"3"},{option:"INTEREST_FREE_INSTALLMENTS",value:"1"}]}],redirect_url:origin+"/reis-store/teste-3.0.html?pagbank=teste"})});
+    const response=await fetch("https://sandbox.api.pagseguro.com/checkouts",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({reference_id:crypto.randomUUID(),items,payment_methods:[{type:"PIX"},{type:"CREDIT_CARD"}],payment_methods_configs:[{type:"CREDIT_CARD",config_options:[{option:"INSTALLMENTS_LIMIT",value:"3"}]}],redirect_url:origin+"/reis-store/teste-3.0.html?pagbank=teste"})});
     if (!response.ok) {
       const body = await response.json().catch(() => null);
       const issue = body?.error_messages?.[0];
