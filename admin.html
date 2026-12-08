@@ -354,15 +354,40 @@ async function finSubmit(e,fn){e.preventDefault();if(!finReady){toast($('fin-msg
 $('fin-customer').onsubmit=e=>finSubmit(e,async()=>{const phone=$('fin-phone').value.replace(/\D/g,''),cpf=$('fin-cpf').value.replace(/\D/g,'');const {error}=await db.from('reis_clientes').insert({nome:$('fin-name').value.trim(),telefone:phone,cpf:cpf||null});if(error)throw error;$('fin-customer').reset();toast('Cliente cadastrado com sucesso!');});
 $('fin-sale').onsubmit=e=>finSubmit(e,async()=>{const items=finItems();if(!items.length||items.some(x=>!finValidItem(x)))throw Error('Selecione produtos, formatos com preço e quantidades válidas.');const common={p_cliente:$('fin-client').value||null,p_total:Math.round(Number($('fin-total').value)*100),p_metodo:$('fin-method').value,p_data:$('fin-date').value,p_vencimentos:[...document.querySelectorAll('#fin-dates input[type="date"]')].map(x=>x.value)};const x=items[0];const {error}=items.length===1?await db.rpc('reis_registrar_venda',{...common,p_produto:x.produto,p_formato:x.formato,p_quantidade:x.quantidade}):await db.rpc('reis_registrar_venda_itens',{...common,p_itens:items.map(({produto,formato,quantidade})=>({produto,formato,quantidade}))});if(error)throw Error(error.message.includes('reis_registrar_venda_itens')?'Execute vendas-multiplas-supabase.sql para ativar vendas com vários produtos.':error.message);finCart=[];$('fin-product').value='';$('fin-qty').value=1;finPrice();});
 $('fin-sales').onclick=async e=>{
- const b=e.target.closest('[data-fin-sale-delete]');if(!b||!finReady||b.disabled)return;
- const v=fin.vendas.find(x=>x.id===b.dataset.finSaleDelete);if(!v)return;
- const c=fin.clientes.find(x=>x.id===v.cliente_id),parts=fin.parcelas.filter(p=>p.venda_id===v.id),received=finSum(parts,p=>finPaid(p.id));
- if(!confirm('Excluir definitivamente esta venda de '+(c?.nome||'Sem cliente')+' — '+v.produto+' ('+finMoney(v.total)+')? Serão removidas '+parts.length+' parcelas e '+finMoney(received)+' em pagamentos registrados. Os frascos e o volume de decants desta venda voltarão ao estoque.'))return;
- b.disabled=true;try{
- const {error}=await db.rpc('reis_excluir_venda_com_reposicao',{p_venda:v.id});if(error)throw error;
- finReady=false;await load();if(!finReady)throw Error('Venda excluída e estoque reposto. Recarregue a página para atualizar os valores.');
- finMsg('Venda e parcelas vinculadas excluídas.');toast('Venda excluída e estoque reposto!');
- }catch(err){finMsg(err.code==='PGRST202'?'Ative a exclusão de vendas executando excluir-vendas-supabase.sql no Supabase.':err.message);}finally{b.disabled=false;}
+ const cancel=e.target.closest('[data-cancel-delete]');
+ if(cancel){cancel.parentElement.remove();return;}
+ const b=e.target.closest('[data-fin-sale-delete],[data-confirm-delete]');
+ if(!b||b.disabled)return;
+ const card=b.closest('.stat-card');
+ const report=msg=>{let note=card.querySelector('[role="status"]');if(!note){note=document.createElement('p');note.setAttribute('role','status');card.append(note);}note.textContent=msg;};
+ if(!finReady){report($('fin-msg').textContent||'Aguarde o carregamento do financeiro e tente novamente.');return;}
+ const id=b.dataset.finSaleDelete||b.dataset.confirmDelete;
+ const v=fin.vendas.find(x=>String(x.id)===id);
+ if(!v){report('Venda não encontrada. Atualize a página.');return;}
+ if(b.hasAttribute('data-fin-sale-delete')){
+   if(card.querySelector('[data-confirm-delete]'))return;
+   const box=document.createElement('div'),msg=document.createElement('p');
+   const c=fin.clientes.find(x=>x.id===v.cliente_id);
+   msg.textContent='Excluir a venda de '+(c?.nome||'Sem cliente')+' de '+v.data_venda.split('-').reverse().join('/')+' — '+v.produto+' ('+finMoney(v.total)+')? As parcelas e pagamentos desta venda serão removidos e o estoque será reposto.';
+   const yes=document.createElement('button'),no=document.createElement('button');
+   yes.type=no.type='button';yes.dataset.confirmDelete=id;no.dataset.cancelDelete='';
+   yes.textContent='Confirmar exclusão';no.textContent='Cancelar';yes.className=no.className=b.className+' mr-2';
+   box.append(msg,yes,no);card.append(box);no.focus();return;
+ }
+ b.disabled=true;b.parentElement.querySelector('[data-cancel-delete]').disabled=true;
+ report('Excluindo venda…');
+ let committed=false;
+ try{
+   const {error}=await db.rpc('reis_excluir_venda_com_reposicao',{p_venda:v.id});
+   if(error)throw error;
+   committed=true;finReady=false;await load();
+   if(!finReady)throw Error('Recarregue a página para atualizar o painel.');
+   toast('Venda excluída e estoque reposto!');
+ }catch(err){
+   const msg=committed?'Venda excluída. Recarregue a página.':(err.message||'Falha ao excluir a venda.');
+   report(msg);toast(msg,'error');
+   if(!committed){b.disabled=false;b.parentElement.querySelector('[data-cancel-delete]').disabled=false;}
+ }
 };
 $('fin-customers').onclick=async e=>{const b=e.target.closest('[data-fin-delete]');if(!b||!finReady||b.disabled)return;const c=fin.clientes.find(x=>x.id===b.dataset.finDelete);if(!c)return;const linked=!!c.auth_user_id||fin.vendas.some(v=>v.cliente_id===c.id);if(!confirm('Excluir '+c.nome+'? '+(linked?'Apenas o cadastro será arquivado; as vendas e cobranças continuarão no financeiro. Para cancelar uma venda específica, use Excluir venda na lista de vendas.':'O cadastro será removido definitivamente.')))return;b.disabled=true;try{const {data,error}=await db.rpc('reis_excluir_cliente',{p_cliente:c.id});if(error)throw error;await finLoad();finMsg(data==='arquivado'?'Cliente removido da lista ativa. Histórico preservado.':'Cliente excluído com sucesso.');}catch(err){finMsg(err.message);}finally{b.disabled=false;}};
 $('fin-installments').onclick=async e=>{const a=e.target.closest('[data-fin-archive]');if(a){if(!finReady||a.disabled)return;const p=fin.parcelas.find(x=>x.id===a.dataset.finArchive);if(!p)return;const archive=!p.arquivada;if(!confirm(archive?'Excluir esta cobrança da lista ativa? Os valores e pagamentos serão preservados no financeiro. Você poderá restaurá-la pelo filtro Excluídas / arquivadas.':'Restaurar esta cobrança na lista ativa?'))return;a.disabled=true;try{const {data,error}=await db.from('reis_parcelas').update({arquivada:archive}).eq('id',p.id).select('id');if(error)throw error;if(!data?.length)throw Error('Cobrança não encontrada ou acesso negado.');await finLoad();finMsg(archive?'Cobrança excluída da lista ativa. Histórico preservado.':'Cobrança restaurada.');}catch(err){finMsg(err.message.includes('arquivada')?'Execute arquivar-cobrancas-supabase.sql no Supabase.':err.message);}finally{a.disabled=false;}return;}const b=e.target.closest('[data-fin-pay]');if(!b||!finReady||b.disabled)return;const p=fin.parcelas.find(x=>x.id===b.dataset.finPay);if(!p)return;const raw=prompt('Valor recebido (R$)',((Number(p.valor)-finPaid(p.id))/100).toFixed(2));if(raw===null)return;const amount=Math.round(Number(raw.replace(',','.'))*100);if(!Number.isSafeInteger(amount)||amount<=0)return finMsg('Valor inválido.');b.disabled=true;try{const {error}=await db.rpc('reis_baixar_parcela',{p_parcela:p.id,p_valor:amount,p_data:finToday()});if(error)throw error;await finLoad();finMsg('Pagamento registrado.');}catch(err){finMsg(err.message);}finally{b.disabled=false;}};
