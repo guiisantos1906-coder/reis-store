@@ -41,7 +41,16 @@
   }
 }
   </style>
-</head>
+<style>
+.reis-natal{position:absolute;top:0;right:3%;width:130px;height:105px;pointer-events:none;overflow:hidden;z-index:1;color:#d6ae61}
+.reis-natal i{position:absolute;top:-1px;left:13%;width:1px;height:43px;background:linear-gradient(#8f743d,#ead49b)}
+.reis-natal i:nth-child(2){left:49%;height:65px}
+.reis-natal i:nth-child(3){left:83%;height:31px}
+.reis-natal i:before{content:"";position:absolute;bottom:-3px;left:-3px;width:7px;height:5px;border-radius:2px;background:#d5b57a}
+.reis-natal i:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0bf,#c7a25a 30%,#765021 74%,#dcb872);box-shadow:inset 0 0 0 1px #d4ae6444}
+.reis-natal i:nth-child(2):after{width:30px;height:30px;background:radial-gradient(circle at 30% 25%,#92ae89,#315d4d 36%,#112e25 76%,#7e9e7e)}
+@media(max-width:650px){.reis-natal{transform:scale(.55);transform-origin:top right;right:2%}}
+</style></head>
 <body>
 <header>
   <div class="wrap header-inner">
@@ -50,11 +59,11 @@
   </div>
 </header>
 <main class="wrap" id="top">
-  <section class="hero">
-    <div class="eyebrow">Perfume é presença.</div>
-    <h1>Encontre sua<br><span>assinatura.</span></h1>
+  <section class="hero" style="position:relative"><div class="reis-natal" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="eyebrow">Natal na REIS STORE</div>
+    <h1>Um perfume para<br><span>presentear neste Natal.</span></h1>
     <p>Perfumes que marcam presença. Descubra sua próxima fragrância — sem escolher no escuro.</p>
-    <div class="hero-meta"><span class="pill">PERFUMES ORIGINAIS</span><span class="pill">DECANTS</span><span class="pill">SEU PRÓXIMO FAVORITO</span></div>
+    <a href="#catalogTitle" style="display:inline-block;padding:12px 20px;background:#e8c57f;color:#18130c;border-radius:8px;font-weight:700">Escolher presente ↗</a><div class="hero-meta"><span class="pill">PERFUMES ORIGINAIS</span><span class="pill">DECANTS</span><span class="pill">SEU PRÓXIMO FAVORITO</span></div>
   </section>
   <section aria-label="Catálogo">
     <div class="toolbar"><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Buscar perfume, marca ou estilo..." autocomplete="off" /></div></div>
