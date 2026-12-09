@@ -60,26 +60,33 @@
 .reis-sprig b:nth-child(2){transform:rotate(24deg);width:115px}.reis-sprig b:nth-child(3){transform:rotate(48deg);width:88px}
 @media(max-width:650px){.reis-sprig{transform:scale(.53);transform-origin:top left}.reis-garland{height:23px}.reis-garland i{top:-11px}}
 </style><style>
-.reis-hat,.reis-holly{display:inline-block;position:relative;vertical-align:baseline;pointer-events:none;flex:none;margin-inline-end:.33em}
-.reis-hat{width:.99em;height:.86em;background:radial-gradient(circle at 87% 42%,#fff5da 0 9%,transparent 10%);transform:rotate(-10deg)}
-.reis-hat:before{content:"";position:absolute;inset:0 7% 10% 0;background:linear-gradient(135deg,#e65a50,#a22130 65%,#671324);clip-path:polygon(4% 99%,23% 41%,42% 8%,59% 0,76% 6%,94% 38%,78% 39%,62% 27%,71% 96%)}
-.reis-hat:after{content:"";position:absolute;bottom:0;left:0;width:74%;height:22%;border-radius:.12em;background:linear-gradient(#fff8e8,#dbcfb7);box-shadow:0 1px 2px #0005}
+.luxury-santa-hat,.reis-holly{display:inline-block;position:relative;vertical-align:baseline;pointer-events:none;flex:none;margin-inline-end:.33em}
+
+
+
 .reis-holly{width:.9em;height:.65em;background:radial-gradient(circle at 48% 75%,#ce5252 0 12%,transparent 14%),radial-gradient(circle at 63% 72%,#9f2635 0 13%,transparent 15%)}
 .reis-holly:before,.reis-holly:after{content:"";position:absolute;top:10%;left:1%;width:52%;height:55%;background:linear-gradient(30deg,#214338,#629266);clip-path:polygon(0 0,36% 13%,49% 3%,64% 37%,84% 31%,100% 100%,60% 78%,41% 84%,30% 59%,15% 61%)}
 .reis-holly:after{left:46%;transform:scaleX(-1)}
 </style><style>
 header .brand .brand-name{position:relative;isolation:isolate}
-header .brand-name .reis-hat{position:absolute;font-size:22px;left:-9px;top:-12px;transform:rotate(-21deg);z-index:2}
+header .brand-name .luxury-santa-hat{position:absolute;font-size:22px;left:-9px;top:-12px;transform:rotate(-21deg);z-index:2}
 .gift-season{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,58px);padding:20px 16px;border-block:1px solid #a98549;background:repeating-linear-gradient(127deg,transparent 0 17px,#ffe7ac08 18px 19px),linear-gradient(105deg,#102e26,#214336 38%,#402227 72%,#641f32);color:#ffedc8}
 .gift-season strong{font:italic clamp(19px,3vw,32px)/1.2 Georgia,serif}.gift-season a{color:#fff1cc;border-bottom:1px solid #dfbc74;padding:6px 0;font-size:14px;white-space:nowrap}
 .gift-box{position:relative;flex:0 0 42px;height:35px;transform:rotate(-9deg);background:linear-gradient(90deg,transparent 40%,#eac071 41% 57%,transparent 58%),linear-gradient(125deg,#b74650,#63172a);box-shadow:0 4px 9px #0005;border-top:6px solid #c96766}
 .gift-box:before,.gift-box:after{content:"";position:absolute;bottom:calc(100% + 4px);width:17px;height:10px;border:3px solid #e9c382;border-radius:85% 75% 0 75%;left:0;transform:rotate(12deg)}.gift-box:after{left:18px;transform:scaleX(-1) rotate(12deg)}
-@media(max-width:500px){.gift-season{gap:12px;padding:18px 12px}.gift-box{transform:scale(.78) rotate(-9deg);flex-basis:35px}.gift-season a{font-size:12px}header .brand-name .reis-hat{font-size:18px;top:-10px}}
+@media(max-width:500px){.gift-season{gap:12px;padding:18px 12px}.gift-box{transform:scale(.78) rotate(-9deg);flex-basis:35px}.gift-season a{font-size:12px}header .brand-name .luxury-santa-hat{font-size:18px;top:-10px}}
+</style><style>
+.luxury-santa-hat{display:inline-block;width:1.28em;height:1.28em;vertical-align:-.24em;transform:rotate(-14deg);pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
+header .brand-name .luxury-santa-hat{width:1.45em;height:1.45em;top:-.91em;left:-.55em;transform:rotate(-14deg)}
+#reisIntro .intro-wordmark .luxury-santa-hat{font-size:inherit;width:1em;height:1em;top:-.60em;left:-.30em;transform:rotate(-14deg)}
+.hat-pompom{transform-origin:55px 30px;animation:swingPompom 3s ease-in-out infinite}
+@keyframes swingPompom{0%,100%{transform:rotate(0deg)}50%{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.hat-pompom{animation:none}}
 </style></head>
 <body>
 <header>
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Reis STORE início"><span class="crown">♛</span><div><div class="brand-name"><span class="reis-hat" aria-hidden="true"></span>REIS STORE</div><div class="brand-sub">PERFUMARIA · ORIGINAL · DECANTS</div></div></a>
+    <a class="brand" href="#top" aria-label="Reis STORE início"><span class="crown">♛</span><div><div class="brand-name"><svg class="luxury-santa-hat" aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 52 C 18 22, 48 12, 65 34 C 52 34, 46 42, 48 52 Z" fill="#7A1C24" stroke="#D4AF37" stroke-width="1.2"/><rect x="10" y="48" width="42" height="11" rx="5.5" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/><circle class="hat-pompom" cx="66" cy="36" r="6" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/></svg>REIS STORE</div><div class="brand-sub">PERFUMARIA · ORIGINAL · DECANTS</div></div></a>
     <div class="header-actions"><button class="icon-btn" id="topCart" aria-label="Abrir carrinho">♧<span class="cart-count" id="cartCount">0</span></button></div>
   </div>
 </header>
@@ -93,15 +100,15 @@ header .brand-name .reis-hat{position:absolute;font-size:22px;left:-9px;top:-12p
   <section aria-label="Catálogo">
     <div class="toolbar"><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Buscar perfume, marca ou estilo..." autocomplete="off" /></div></div>
     <nav class="category-nav" id="categories" aria-label="Categorias"></nav>
-    <div class="section-head"><span class="reis-hat" aria-hidden="true" style="font-size:1.6rem"></span><h2 id="catalogTitle" style="margin-right:auto">Catálogo</h2><small id="resultsCount"></small></div>
+    <div class="section-head"><svg class="luxury-santa-hat" style="font-size:1.6rem" aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 52 C 18 22, 48 12, 65 34 C 52 34, 46 42, 48 52 Z" fill="#7A1C24" stroke="#D4AF37" stroke-width="1.2"/><rect x="10" y="48" width="42" height="11" rx="5.5" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/><circle class="hat-pompom" cx="66" cy="36" r="6" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/></svg><h2 id="catalogTitle" style="margin-right:auto">Catálogo</h2><small id="resultsCount"></small></div>
     <div class="product-grid" id="products"></div>
   </section>
-  <section class="about"><div class="about-mark">REIS STORE / CURADORIA</div><h2><span class="reis-hat" aria-hidden="true"></span>Não é só perfume.<br>É presença.</h2><p>Fragrâncias originais e decants para você descobrir, experimentar e encontrar o perfume que combina com seu estilo. Escolha o seu. O resto é presença.</p></section>
+  <section class="about"><div class="about-mark">REIS STORE / CURADORIA</div><h2><svg class="luxury-santa-hat" aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 52 C 18 22, 48 12, 65 34 C 52 34, 46 42, 48 52 Z" fill="#7A1C24" stroke="#D4AF37" stroke-width="1.2"/><rect x="10" y="48" width="42" height="11" rx="5.5" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/><circle class="hat-pompom" cx="66" cy="36" r="6" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/></svg>Não é só perfume.<br>É presença.</h2><p>Fragrâncias originais e decants para você descobrir, experimentar e encontrar o perfume que combina com seu estilo. Escolha o seu. O resto é presença.</p></section>
 </main>
 <footer><div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div><div class="wrap"><div class="footer-brand">♛ REIS STORE</div><div>Perfumes originais · Decants · Atendimento direto</div><div class="footer-row"><span>© <span id="year"></span> REIS STORE</span><span>Feito para quem tem presença.</span></div></div></footer>
 <div class="cart-float" id="cartFloat" style="display:none"><div><strong>🛒 Meu carrinho</strong><br><span id="cartFloatText">0 itens</span></div><button class="cart-open" id="openCart">VER PEDIDO</button></div>
 <!-- CART DRAWER -->
-<div class="overlay" id="cartOverlay"><div class="drawer" role="dialog" aria-modal="true" aria-label="Carrinho"><div class="drawer-head"><h2><span class="reis-hat" aria-hidden="true"></span>🛒 Seu pedido</h2><button class="close" data-close="cartOverlay">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-summary"><div class="total-row"><span>Total</span><span id="cartTotal">R$ 0,00</span></div><p class="cart-note">Confira seus itens. Ao continuar, o pedido será enviado para a Reis STORE no WhatsApp para confirmação.</p><button class="checkout" id="checkout" disabled>Finalizar pelo WhatsApp</button></div></div></div>
+<div class="overlay" id="cartOverlay"><div class="drawer" role="dialog" aria-modal="true" aria-label="Carrinho"><div class="drawer-head"><h2><svg class="luxury-santa-hat" aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 52 C 18 22, 48 12, 65 34 C 52 34, 46 42, 48 52 Z" fill="#7A1C24" stroke="#D4AF37" stroke-width="1.2"/><rect x="10" y="48" width="42" height="11" rx="5.5" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/><circle class="hat-pompom" cx="66" cy="36" r="6" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/></svg>🛒 Seu pedido</h2><button class="close" data-close="cartOverlay">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-summary"><div class="total-row"><span>Total</span><span id="cartTotal">R$ 0,00</span></div><p class="cart-note">Confira seus itens. Ao continuar, o pedido será enviado para a Reis STORE no WhatsApp para confirmação.</p><button class="checkout" id="checkout" disabled>Finalizar pelo WhatsApp</button></div></div></div>
 <!-- PRODUCT DETAIL -->
 <div class="overlay detail-overlay" id="detailOverlay"><div class="drawer" role="dialog" aria-modal="true" aria-label="Detalhes do perfume"><div class="drawer-head"><h2><span class="reis-holly" aria-hidden="true"></span>Detalhes da fragrância</h2><button class="close" data-close="detailOverlay">×</button></div><div id="detailContent"></div></div></div>
 <script>
