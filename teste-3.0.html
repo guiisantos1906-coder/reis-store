@@ -388,14 +388,10 @@ header .brand-name .luxury-santa-hat{position:absolute;font-size:22px;left:-9px;
 }
 @media(prefers-reduced-motion:reduce){#reisIntro .noel-voo{display:none}}
 </style><style>
-.gift-season-wrap{position:relative;padding-top:46px}
-.gift-santa{position:absolute;left:clamp(16px,calc(50% - 215px),30%);bottom:calc(100% - 47px);width:78px;height:50px;overflow:hidden;pointer-events:none}
-.gift-santa.waiting .gift-santa-rise{transform:translateY(100%)}
-.gift-santa.greeting .gift-santa-rise{animation:gift-santa-peek .48s ease-out both}
-.gift-santa.greeting .gift-santa-wave{transform-origin:65px 53px;animation:gift-santa-wave .34s .44s ease-in-out 4 alternate}
-@keyframes gift-santa-peek{from{transform:translateY(100%)}to{transform:translateY(0)}}
-@keyframes gift-santa-wave{from{transform:rotate(0)}to{transform:rotate(-19deg)}}
-@media(prefers-reduced-motion:reduce){.gift-santa.waiting .gift-santa-rise{transform:none}.gift-santa.greeting g{animation:none}}
+.gift-season-wrap{position:relative;--gift-santa-width:120px;padding-top:72px}
+.gift-santa{position:absolute;left:clamp(0px,calc(50% - 315px),30%);top:0;width:var(--gift-santa-width);height:auto;display:block;z-index:3;pointer-events:none}
+@media(max-width:600px){.gift-season-wrap{--gift-santa-width:90px;padding-top:54px}.gift-santa{left:0}.gift-season-wrap .gift-season{padding-top:30px}}
+@media(prefers-reduced-motion:reduce){.gift-santa{display:none}.gift-season-wrap{padding-top:0}.gift-season-wrap .gift-season{padding-top:20px}}
 </style><style>
 .santa-sleigh-wrapper {
   position:absolute; inset:6px 0 auto; height:45px; pointer-events:none;
@@ -486,49 +482,7 @@ header .brand-name .luxury-santa-hat{width:1.45em;height:1.45em;top:-.91em;left:
 <div class="hero-ctas"><a class="btn" href="#catalogo">Escolher presente ↗</a><a class="btn btn-ghost" href="#decants" onclick="openDecantsView();return false">Conhecer decants</a></div>
 <div class="hero-metrics"><div><strong>REIS</strong><span>Atendimento próximo</span></div><div><strong>10 ml / 30 ml</strong><span>Decants disponíveis</span></div><div><strong>VIP</strong><span>Suporte no WhatsApp</span></div></div></div>
 <div class="hero-showcase"><div class="hero-orb"></div><div class="hero-bottle-card"><span class="badge">Vitrine REIS</span><img alt="" hidden><h3>Explore nossa seleção</h3><p>Fragrâncias selecionadas</p><button class="btn" type="button" onclick="document.getElementById('catalogo').scrollIntoView()">Explorar catálogo ↗</button><div class="reis-showcase-controls" hidden><button type="button" class="reis-showcase-prev" aria-label="Perfume anterior">‹</button><span class="reis-showcase-position"></span><button type="button" class="reis-showcase-next" aria-label="Próximo perfume">›</button><button type="button" class="reis-showcase-pause" aria-label="Pausar vitrine">Ⅱ</button></div></div></div>
-</div></div><div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></section><div class="gift-season-wrap"><svg class="gift-santa" aria-hidden="true" focusable="false" viewBox="0 0 100 64">
- <g class="gift-santa-rise">
-  <path fill="#b32c41" d="M12 67q3-24 32-24t32 24"/>
-  <g class="gift-santa-wave">
-   <path fill="#ac273d" d="m58 55 15-16 8 4-9 18z"/>
-   <path fill="#e8c58c" d="m71 41 5-7 9 4-4 8z"/>
-   <path fill="#cb4150" d="M76 36q-7-9-4-11 2-2 5 3l1-9q1-4 4-2 7 3 4 12l-3 9z"/>
-  </g>
-  <ellipse cx="44" cy="32" rx="19" ry="17" fill="#efbe97"/>
-  <path fill="#fff0d3" d="M25 32q5 8 11 4 7-5 14 0 6 5 13-4-1 18-19 24-17-3-19-24z"/>
-  <svg x="16" y="-17" width="61" height="61" aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 52 C 18 22, 48 12, 65 34 C 52 34, 46 42, 48 52 Z" fill="#7A1C24" stroke="#D4AF37" stroke-width="1.2"/><rect x="10" y="48" width="42" height="11" rx="5.5" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/><circle class="hat-pompom" cx="66" cy="36" r="6" fill="#F5EFE6" stroke="#D4AF37" stroke-width="1.2"/></svg>
-  <path d="M32 32q2-3 4-1m13-1q2-3 4 0" stroke="#4a302b" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-  <ellipse cx="43" cy="34" rx="4" ry="3" fill="#db8e77"/>
-  <path d="M39 41q4 3 8-1" stroke="#bb9277" stroke-width="1.4" fill="none"/>
-  <ellipse cx="27" cy="61" rx="8" ry="5" fill="#cb4150"/>
- </g>
-</svg><div class="gift-season"><span class="gift-box" aria-hidden="true"></span><strong>Presentes de Natal</strong><a href="#catalogo">Ver perfumes ↗</a></div></div><script>
-(() => {
- const santa = document.querySelector('.gift-santa');
- const intro = document.getElementById('reisIntro');
- if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
- const key = 'reis-gift-santa-greeted';
- try { if (sessionStorage.getItem(key)) return; } catch {}
- santa.classList.add('waiting');
- let visible = false;
- const greet = () => {
-  if (!visible || document.hidden || (intro && !intro.hidden)) return;
-  observer.disconnect();
-  introObserver.disconnect();
-  document.removeEventListener('visibilitychange', greet);
-  santa.classList.replace('waiting','greeting');
-  try { sessionStorage.setItem(key,'1'); } catch {}
- };
- const observer = new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting && entry.intersectionRatio >= .75;
-  greet();
- }, {threshold:.75});
- const introObserver = new MutationObserver(greet);
- if (intro && !intro.hidden) introObserver.observe(intro,{attributes:true,attributeFilter:['hidden']});
- document.addEventListener('visibilitychange', greet);
- observer.observe(santa);
-})();
-</script>
+</div></div><div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></section><div class="gift-season-wrap"><img class="gift-santa" src="papai-noel-balancando-pernas.gif" alt="" aria-hidden="true" width="431" height="405"><div class="gift-season"><span class="gift-box" aria-hidden="true"></span><strong>Presentes de Natal</strong><a href="#catalogo">Ver perfumes ↗</a></div></div>
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
 <span>ARMAF</span><span>✦</span><span>LATTAFA</span><span>✦</span><span>FRENCH AVENUE</span><span>✦</span><span>RASASI</span><span>✦</span><span>AL WATANIAH</span><span>✦</span><span>FRAGRÂNCIAS ORIGINAIS</span><span>✦</span><span>DECANTS 10ML & 30ML</span><span>✦</span>
 <span>ARMAF</span><span>✦</span><span>LATTAFA</span><span>✦</span><span>FRENCH AVENUE</span><span>✦</span><span>RASASI</span><span>✦</span><span>AL WATANIAH</span><span>✦</span><span>FRAGRÂNCIAS ORIGINAIS</span><span>✦</span><span>DECANTS 10ML & 30ML</span><span>✦</span>
