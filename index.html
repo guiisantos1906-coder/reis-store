@@ -67,11 +67,19 @@
 .reis-holly{width:.9em;height:.65em;background:radial-gradient(circle at 48% 75%,#ce5252 0 12%,transparent 14%),radial-gradient(circle at 63% 72%,#9f2635 0 13%,transparent 15%)}
 .reis-holly:before,.reis-holly:after{content:"";position:absolute;top:10%;left:1%;width:52%;height:55%;background:linear-gradient(30deg,#214338,#629266);clip-path:polygon(0 0,36% 13%,49% 3%,64% 37%,84% 31%,100% 100%,60% 78%,41% 84%,30% 59%,15% 61%)}
 .reis-holly:after{left:46%;transform:scaleX(-1)}
+</style><style>
+header .brand .brand-name{position:relative;isolation:isolate}
+header .brand-name .reis-hat{position:absolute;font-size:22px;left:-9px;top:-12px;transform:rotate(-21deg);z-index:2}
+.gift-season{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,58px);padding:20px 16px;border-block:1px solid #a98549;background:repeating-linear-gradient(127deg,transparent 0 17px,#ffe7ac08 18px 19px),linear-gradient(105deg,#102e26,#214336 38%,#402227 72%,#641f32);color:#ffedc8}
+.gift-season strong{font:italic clamp(19px,3vw,32px)/1.2 Georgia,serif}.gift-season a{color:#fff1cc;border-bottom:1px solid #dfbc74;padding:6px 0;font-size:14px;white-space:nowrap}
+.gift-box{position:relative;flex:0 0 42px;height:35px;transform:rotate(-9deg);background:linear-gradient(90deg,transparent 40%,#eac071 41% 57%,transparent 58%),linear-gradient(125deg,#b74650,#63172a);box-shadow:0 4px 9px #0005;border-top:6px solid #c96766}
+.gift-box:before,.gift-box:after{content:"";position:absolute;bottom:calc(100% + 4px);width:17px;height:10px;border:3px solid #e9c382;border-radius:85% 75% 0 75%;left:0;transform:rotate(12deg)}.gift-box:after{left:18px;transform:scaleX(-1) rotate(12deg)}
+@media(max-width:500px){.gift-season{gap:12px;padding:18px 12px}.gift-box{transform:scale(.78) rotate(-9deg);flex-basis:35px}.gift-season a{font-size:12px}header .brand-name .reis-hat{font-size:18px;top:-10px}}
 </style></head>
 <body>
 <header>
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Reis STORE início"><span class="crown">♛</span><div><div class="brand-name">REIS STORE</div><div class="brand-sub">PERFUMARIA · ORIGINAL · DECANTS</div></div></a>
+    <a class="brand" href="#top" aria-label="Reis STORE início"><span class="crown">♛</span><div><div class="brand-name"><span class="reis-hat" aria-hidden="true"></span>REIS STORE</div><div class="brand-sub">PERFUMARIA · ORIGINAL · DECANTS</div></div></a>
     <div class="header-actions"><button class="icon-btn" id="topCart" aria-label="Abrir carrinho">♧<span class="cart-count" id="cartCount">0</span></button></div>
   </div>
 </header>
@@ -81,7 +89,7 @@
     <h1>Um perfume para<br><span>presentear neste Natal.</span></h1>
     <p>Perfumes que marcam presença. Descubra sua próxima fragrância — sem escolher no escuro.</p>
     <a href="#catalogTitle" style="display:inline-block;padding:12px 20px;background:#e8c57f;color:#18130c;border-radius:8px;font-weight:700">Escolher presente ↗</a><div class="hero-meta"><span class="pill">PERFUMES ORIGINAIS</span><span class="pill">DECANTS</span><span class="pill">SEU PRÓXIMO FAVORITO</span></div>
-  <div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></section>
+  <div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></section><div class="gift-season"><span class="gift-box" aria-hidden="true"></span><strong>Presentes de Natal</strong><a href="#catalogTitle">Ver perfumes ↗</a></div>
   <section aria-label="Catálogo">
     <div class="toolbar"><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Buscar perfume, marca ou estilo..." autocomplete="off" /></div></div>
     <nav class="category-nav" id="categories" aria-label="Categorias"></nav>
