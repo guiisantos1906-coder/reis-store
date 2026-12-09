@@ -50,11 +50,26 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans
 <main class="max-w-[1500px] mx-auto px-4 sm:px-7 py-7 space-y-7">
 <section id="fin" class="rounded-2xl border border-gold-500/25 bg-obsidian-900 p-5 space-y-4">
 <div><span class="text-xs text-gold-400 uppercase tracking-widest">Gestão comercial</span><h2 class="text-xl font-semibold">Financeiro REIS STORE</h2><p class="text-xs text-zinc-400">Vendas, clientes, parcelas e lembretes</p></div>
-<nav class="flex flex-wrap gap-2" id="fin-tabs"><button type="button" data-fin-tab="0" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Visão geral</button><button type="button" data-fin-tab="1" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Vendas</button><button type="button" data-fin-tab="2" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Clientes</button><button type="button" data-fin-tab="3" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Cobranças</button><button type="button" data-fin-tab="4" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Relatórios</button></nav>
+<nav class="flex flex-wrap gap-2" id="fin-tabs"><button type="button" data-fin-tab="0" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Visão geral</button><button type="button" data-fin-tab="1" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Vendas</button><button type="button" data-fin-tab="2" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Clientes</button><button type="button" data-fin-tab="3" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Cobranças</button><button type="button" data-fin-tab="4" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Relatórios</button><button type="button" data-fin-tab="5" class="rounded-lg border border-gold-500/40 px-4 py-2 text-sm">Compras</button></nav>
 <p id="fin-msg" role="status" class="text-sm text-gold-300"></p>
 <div data-fin-panel="0" class="space-y-3"><div class="fin-period"><div><span class="fin-period-caption">PERÍODO DO RELATÓRIO</span><h3 id="fin-period-title" class="text-lg font-semibold text-gold-300" aria-live="polite"></h3></div><div class="fin-period-controls"><button type="button" id="fin-prev-month" aria-label="Mês anterior">‹</button><select id="fin-month-choice" aria-label="Mês" class="field"><option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">Março</option><option value="04">Abril</option><option value="05">Maio</option><option value="06">Junho</option><option value="07">Julho</option><option value="08">Agosto</option><option value="09">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option></select><select id="fin-year-choice" aria-label="Ano" class="field"></select><button type="button" id="fin-next-month" aria-label="Próximo mês">›</button><button type="button" id="fin-current-month">Mês atual</button></div><input type="hidden" id="fin-month"></div><div id="fin-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div><section class="stat-card"><h3>Vendas por semana</h3><div id="fin-weekly"></div></section>
 <section class="stat-card"><h3>Cobranças de hoje</h3><div id="fin-today-list"></div></section>
 <button type="button" class="w-full rounded-xl bg-gold-400 text-black font-bold p-3" onclick="document.querySelector('[data-fin-tab=&quot;1&quot;]').click()">Registrar venda</button><div id="fin-methods" class="space-y-2"></div></div>
+<section data-fin-panel="5" hidden class="space-y-4">
+<h3 class="text-lg font-semibold">Compras de fornecedores</h3>
+<details class="stat-card"><summary class="cursor-pointer font-semibold">Registrar pedido</summary>
+<form id="purchase-form" class="grid gap-3 mt-3">
+<label class="label">Fornecedor<input name="supplier" required maxlength="150" class="field"></label>
+<label class="label">Data do pedido<input name="day" type="date" required class="field"></label>
+<div id="purchase-lines" class="space-y-3"></div><button type="button" id="purchase-add">+ Adicionar perfume</button>
+<label class="label">Frete (R$)<input name="freight" type="number" min="0" max="1000000" step=".01" value="0" required class="field"></label>
+<label class="label">Comprovante<input type="file" name="receipt" accept="image/jpeg,image/png,image/webp,application/pdf"></label>
+<label class="label">Lista do fornecedor<input type="file" name="list" accept="image/jpeg,image/png,image/webp,application/pdf"></label>
+<small>JPG, PNG, WebP ou PDF, até 2 MB por arquivo.</small>
+<strong id="purchase-preview"></strong><button class="rounded-xl bg-gold-400 text-black font-bold p-3">Salvar pedido</button>
+</form></details><p id="purchase-msg" role="status"></p>
+<label class="label">Mês do investimento<input id="purchase-month" type="month" class="field"></label>
+<div id="purchase-history" class="space-y-3"></div></section>
 <section data-fin-panel="4" hidden class="space-y-4"><h3 class="text-lg font-semibold text-gold-300">Relatório mensal de vendas</h3>
 <label class="label">Mês e ano<input type="month" id="report-month" class="field"></label>
 <div id="report-results" aria-live="polite" class="space-y-3"></div></section>
@@ -225,7 +240,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeImageLightbox()
 function toast(msg,type='success'){const el=document.createElement('div');el.className='toast pointer-events-auto rounded-xl border px-4 py-3 text-xs shadow-xl '+(type==='error'?'bg-red-950 border-red-500/40 text-red-200':'bg-obsidian-900 border-gold-500/40 text-gold-200');el.textContent=msg;$('toast-container').appendChild(el);setTimeout(()=>el.remove(),3400)}
 function showError(id,msg){$(id).textContent=msg;$(id).classList.remove('hidden')}
 function hideError(id){$(id).classList.add('hidden')}
-function setAuth(ok){if(!ok){reportRequest++;$('report-results').textContent='';finCart=[];finReady=false;for(const k of Object.keys(fin))fin[k]=[];finRender();finOptions();}$('login-screen').classList.toggle('hidden',ok);$('app').classList.toggle('hidden',!ok)}
+function setAuth(ok){if(!ok){purchaseVersion++;$('purchase-history').replaceChildren();$('purchase-lines').replaceChildren();$('purchase-form').reset();delete $('purchase-form').dataset.order;$('purchase-msg').textContent='';reportRequest++;$('report-results').textContent='';finCart=[];finReady=false;for(const k of Object.keys(fin))fin[k]=[];finRender();finOptions();}$('login-screen').classList.toggle('hidden',ok);$('app').classList.toggle('hidden',!ok)}
 function hasFull(p){return p.has_full==null?Number(p.price_full)>0:p.has_full===true}
 function hasDecant(p){return p.has_decant==null?(Number(p.price_d10)>0||Number(p.price_d30)>0):p.has_decant===true}
 function stock(p){return (hasFull(p)?Number(p.stock_full||0):0)+(hasDecant(p)?Number(p.stock_d10||0)+Number(p.stock_d30||0):0)}
@@ -424,7 +439,80 @@ async function loadReport(){
  }catch(error){if(request===reportRequest)results.textContent='Erro ao carregar o relatório: '+error.message;}
 }
 $('report-month').onchange=loadReport;
-$('fin-tabs').onclick=e=>{const b=e.target.closest('[data-fin-tab]');if(b){document.querySelectorAll('[data-fin-panel]').forEach(p=>p.hidden=p.dataset.finPanel!==b.dataset.finTab);if(b.dataset.finTab==='2')refreshCustomerList();if(b.dataset.finTab==='4')loadReport();}};
+let purchaseVersion=0;
+const purchaseForm=$('purchase-form');
+function purchaseLine(){
+ const row=document.createElement('div');
+ row.className='stat-card grid gap-2';
+ row.innerHTML='<label class="label">Perfume<select required class="field"><option value="">Selecione</option>'+products.map(p=>'<option value="'+esc(String(p.id))+'">'+esc(p.name)+'</option>').join('')+'</select></label><label class="label">Quantidade<input class="field" type="number" required min="1" max="10000" step="1" value="1"></label><label class="label">Custo por unidade (R$)<input class="field" type="number" required min=".01" max="1000000" step=".01"></label><button type="button">Remover item</button>';
+ row.querySelector('button').onclick=()=>{row.remove();purchasePreview();};
+ $('purchase-lines').append(row);
+}
+function purchaseItems(){
+ return Array.from($('purchase-lines').children,row=>{
+ const select=row.querySelector('select'),[qty,cost]=row.querySelectorAll('input');
+ return {id:select.value,nome:select.selectedOptions[0].text,quantidade:Number(qty.value),custo:Math.round(Number(cost.value)*100)};
+ });
+}
+function purchaseTotal(order){return order.frete+order.itens.reduce((sum,i)=>sum+i.quantidade*i.custo,0);}
+function purchasePreview(){const total=purchaseTotal({frete:Math.round(Number(purchaseForm.elements.freight.value)*100),itens:purchaseItems()});$('purchase-preview').textContent='Total do pedido · '+finMoney(total);}
+async function purchaseFile(input){
+ const file=input.files[0];if(!file)return null;
+ if(file.size>2*1024*1024||!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type))throw Error('Use JPG, PNG, WebP ou PDF de até 2 MB.');
+ return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Falha ao ler o anexo.'));reader.readAsDataURL(file);});
+}
+async function purchaseHistory(){
+ const version=++purchaseVersion,month=$('purchase-month').value,box=$('purchase-history');
+ box.textContent='Carregando…';
+ try{
+ const orders=[];
+ for(let offset=0;;offset+=200){
+ const {data,error}=await db.from('reis_compras').select('id,data_pedido,fornecedor,frete,itens,criado_em').order('data_pedido').order('criado_em').order('id').range(offset,offset+199);
+ if(version!==purchaseVersion)return;if(error)throw error;orders.push(...data);if(data.length<200)break;
+ }
+ const previous=new Map(),cards=[];let total=0;
+ for(const order of orders){
+ const visible=order.data_pedido.slice(0,7)===month;
+ const lines=order.itens.map(item=>{
+ const prior=previous.get(item.id);previous.set(item.id,item.custo);
+ if(!visible)return '';
+ const delta=item.custo-prior;
+ const change=prior==null?'Primeira compra':delta===0?'Mesmo custo da compra anterior':'Antes '+finMoney(prior)+' · '+(delta>0?'+':'−')+finMoney(Math.abs(delta))+' ('+(delta>0?'+':'')+(100*delta/prior).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%)';
+ return '<li class="py-2"><b>'+esc(item.nome)+'</b> · '+item.quantidade+' × '+finMoney(item.custo)+'<small class="block">'+change+'</small><button type="button" class="text-gold-300" data-purchase-price="'+esc(item.id)+'">Editar preço de venda</button></li>';
+ });
+ if(visible){const value=purchaseTotal(order);total+=value;cards.unshift('<details class="stat-card"><summary>'+esc(order.data_pedido.split('-').reverse().join('/'))+' · '+esc(order.fornecedor)+' · '+finMoney(value)+'</summary><ul>'+lines.join('')+'</ul><p>Frete · '+finMoney(order.frete)+'</p><div class="flex flex-wrap gap-3 mt-2">'+['comprovante','lista'].map(k=>'<button data-purchase-file="'+k+'" data-order="'+order.id+'" class="text-gold-300">Baixar '+k+'</button>').join('')+'</div></details>');}
+ }
+ box.innerHTML='<div class="stat-card">Investido no mês, incluindo frete<strong class="block text-2xl">'+finMoney(total)+'</strong></div>'+(cards.join('')||'<p>Nenhum pedido neste mês.</p>');
+ }catch(e){if(version===purchaseVersion)box.textContent='Erro ao carregar compras: '+e.message;}
+}
+$('purchase-history').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.purchasePrice){const p=products.find(p=>String(p.id)===b.dataset.purchasePrice);if(p){openDrawer(p);switchTab('prices');}else toast('Produto fora do catálogo.','error');return;}
+ const key=b.dataset.purchaseFile;if(!['comprovante','lista'].includes(key))return;
+ try{const {data,error}=await db.from('reis_compras').select(key).eq('id',b.dataset.order).single();if(error)throw error;
+ if(!data[key])throw Error('Este pedido foi salvo sem esse anexo.');
+ const match=/^data:(image\/(?:jpeg|png|webp)|application\/pdf);base64,/.exec(data[key]);if(!match)throw Error('Arquivo inválido.');
+ const link=document.createElement('a');link.href=data[key];link.download=key+'.'+match[1].split('/')[1];link.click();
+ }catch(err){toast(err.message,'error');}
+};
+$('purchase-add').onclick=purchaseLine;
+purchaseForm.oninput=purchasePreview;
+$('purchase-month').onchange=purchaseHistory;
+function openPurchases(){if(!$('purchase-month').value)$('purchase-month').value=finToday().slice(0,7);if(!purchaseForm.elements.day.value)purchaseForm.elements.day.value=finToday();if(!$('purchase-lines').children.length)purchaseLine();purchasePreview();purchaseHistory();}
+purchaseForm.onsubmit=async e=>{
+ e.preventDefault();const button=e.submitter;if(button.disabled)return;button.disabled=true;
+ try{
+ const f=purchaseForm.elements,itens=purchaseItems();
+ if(!itens.length||new Set(itens.map(i=>i.id)).size!==itens.length)throw Error('Inclua os perfumes uma vez cada, com a quantidade total.');
+ const [comprovante,lista]=await Promise.all([purchaseFile(f.receipt),purchaseFile(f.list)]);
+ const order={id:purchaseForm.dataset.order||crypto.randomUUID(),fornecedor:f.supplier.value.trim(),data_pedido:f.day.value,frete:Math.round(Number(f.freight.value)*100),itens,comprovante,lista};
+ purchaseForm.dataset.order=order.id;
+ const {error}=await db.from('reis_compras').insert(order);if(error&&error.code!=='23505')throw error;
+ delete purchaseForm.dataset.order;purchaseForm.reset();$('purchase-lines').replaceChildren();$('purchase-month').value=order.data_pedido.slice(0,7);purchaseForm.closest('details').open=false;$('purchase-msg').textContent='Pedido registrado.';openPurchases();
+ }catch(err){$('purchase-msg').textContent=err.message;}finally{button.disabled=false;}
+};
+
+$('fin-tabs').onclick=e=>{const b=e.target.closest('[data-fin-tab]');if(b){document.querySelectorAll('[data-fin-panel]').forEach(p=>p.hidden=p.dataset.finPanel!==b.dataset.finTab);if(b.dataset.finTab==='2')refreshCustomerList();if(b.dataset.finTab==='4')loadReport();if(b.dataset.finTab==='5')openPurchases();}};
 ['fin-method','fin-count','fin-first','fin-date','fin-period','fin-interval'].forEach(id=>$(id).addEventListener('change',finDates));
 ['fin-product','fin-format','fin-qty'].forEach(id=>$(id).addEventListener('change',finPrice));
 $('charge-views').onclick=e=>{
