@@ -1245,7 +1245,9 @@ function renderReisShowcase(eligible,week){
  if(reisShowcaseCleanup)reisShowcaseCleanup();
  clearInterval(reisShowcaseTimer);
  const hero=document.querySelector('.hero-bottle-card');if(!hero)return;
- const list=eligible.filter(r=>reisNormalizeName(r.name)!==reisNormalizeName(week?.name)&&reisNormalizeName(r.tag)!=='perfume da semana').map(r=>({r,p:productsData.find(p=>reisNormalizeName(p.name)===reisNormalizeName(r.name)&&!String(p.id).includes('decant'))})).filter(x=>x.p&&(x.r.featured_image_url||x.r.img_full||x.p.image||x.r.img_d10||x.r.img_d30)).slice(0,3);
+ const manual=(window.reisProdutosSupabase||[]).some(r=>r.show_in_showcase);
+ const candidates=eligible.filter(r=>manual?r.show_in_showcase:reisNormalizeName(r.name)!==reisNormalizeName(week?.name)&&reisNormalizeName(r.tag)!=='perfume da semana').map(r=>({r,p:productsData.find(p=>reisNormalizeName(p.name)===reisNormalizeName(r.name)&&!String(p.id).includes('decant'))})).filter(x=>x.p&&(x.r.featured_image_url||x.r.img_full||x.p.image||x.r.img_d10||x.r.img_d30));
+ const list=manual?candidates:candidates.slice(0,6);
  const photo=hero.querySelector('img'),title=hero.querySelector('h3'),desc=hero.querySelector('p'),link=hero.querySelector('.btn'),controls=hero.querySelector('.reis-showcase-controls'),pause=controls.querySelector('.reis-showcase-pause');
  const stage=photo.parentElement.classList.contains('reis-showcase-stage')?photo.parentElement:document.createElement('div');
  if(stage!==photo.parentElement){stage.className='reis-showcase-stage';photo.before(stage);stage.append(photo);}
@@ -1279,7 +1281,7 @@ function renderReisShowcase(eligible,week){
  function start(){clearInterval(reisShowcaseTimer);pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Retomar vitrine':'Pausar vitrine');if(!paused&&list.length>1)reisShowcaseTimer=setInterval(()=>{if(!document.hidden&&!hero.matches(':hover')&&!hero.contains(document.activeElement)&&!document.documentElement.classList.contains('reis-intro-active'))move(1)},6500);}
  controls.querySelector('.reis-showcase-prev').onclick=()=>{move(-1);start()};controls.querySelector('.reis-showcase-next').onclick=()=>{move(1);start()};pause.onclick=()=>{paused=!paused;start()};
  reisShowcaseCleanup=()=>{disposed=true;serial++;cancel();clearInterval(reisShowcaseTimer);};
- draw();start();list.forEach((_,i)=>preload(i));
+ draw();start();if(list.length>1)preload(1);
 }
 function renderReisWeek(){
  const rows=window.reisProdutosSupabase||[];
