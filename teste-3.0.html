@@ -387,6 +387,15 @@ header .brand-name .reis-hat{position:absolute;font-size:22px;left:-9px;top:-12p
   html:has(#reisIntro.reis-leaving) body > :is(header,main,footer,.top-bar,.marquee) {visibility:visible}
 }
 @media(prefers-reduced-motion:reduce){#reisIntro .noel-voo{display:none}}
+</style><style>
+.gift-season-wrap{position:relative;padding-top:46px}
+.gift-santa{position:absolute;left:clamp(16px,calc(50% - 215px),30%);bottom:calc(100% - 47px);width:78px;height:50px;overflow:hidden;pointer-events:none}
+.gift-santa.waiting .gift-santa-rise{transform:translateY(100%)}
+.gift-santa.greeting .gift-santa-rise{animation:gift-santa-peek .48s ease-out both}
+.gift-santa.greeting .gift-santa-wave{transform-origin:65px 53px;animation:gift-santa-wave .34s .44s ease-in-out 4 alternate}
+@keyframes gift-santa-peek{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes gift-santa-wave{from{transform:rotate(0)}to{transform:rotate(-19deg)}}
+@media(prefers-reduced-motion:reduce){.gift-santa.waiting .gift-santa-rise{transform:none}.gift-santa.greeting g{animation:none}}
 </style></head>
 <body><div id="reisIntro" hidden role="dialog" aria-modal="true" aria-label="Apresentação REIS STORE"><span class="reis-sprig" aria-hidden="true"><b></b><b></b><b></b></span><div class="reis-natal" aria-hidden="true"><i></i><i></i><i></i></div><div class="winter-horizon" aria-hidden="true"><span class="stars"></span><span class="forest"><i style="--x:2%;--h:82%"></i><i style="--x:7%;--h:64%"></i><i style="--x:12%;--h:100%"></i><i style="--x:17%;--h:52%"></i><i style="--x:23%;--h:72%"></i><i style="--x:29%;--h:44%"></i><i style="--x:36%;--h:58%"></i><i style="--x:44%;--h:35%"></i><i style="--x:53%;--h:42%"></i><i style="--x:61%;--h:54%"></i><i style="--x:68%;--h:38%"></i><i style="--x:75%;--h:70%"></i><i style="--x:82%;--h:62%"></i><i style="--x:88%;--h:90%"></i><i style="--x:93%;--h:68%"></i><i style="--x:98%;--h:100%"></i></span></div><div class="noel-voo" aria-hidden="true"><svg class="noel-treno" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="212" height="70" viewBox="-60 0 272 70"><g fill="#efce80"><path d="m-48 49 1 3 3 1-3 1-1 3-1-3-3-1 3-1zm26-4 2 5 5 1-5 2-2 5-1-5-5-2 5-1z"/><circle cx="-36" cy="53" r="1.4"/><circle cx="-5" cy="48" r="2"/></g><g fill="#dec185"><path fill="none" stroke="#d3ac65" d="M50 39 Q82 52 103 36 Q129 40 155 24"/><g transform="translate(82,18) rotate(-9)"><g class="noel-rena"><path d="M0 20 Q5 23 10 19 Q20 16 29 18 L37 7 L40 4 L43 5 L48 5 L49 7 L44 9 Q42 20 35 24 L44 31 L54 32 L55 34 L43 34 L31 27 L26 26 L18 27 L9 34 L0 34 L0 32 L8 31 L14 24 Q5 27 0 20Z"/><path fill="none" stroke="#dec185" stroke-width="1.5" d="M41 6 Q33 3 32 -6 M36 2 L31 0 L29 -3 M39 4 Q39 0 36 -6 M37 -3 L39 -6"/></g></g><g transform="translate(145,4) rotate(-5)"><g class="noel-rena frente"><path d="M0 20 Q5 23 10 19 Q20 16 29 18 L37 7 L40 4 L43 5 L48 5 L49 7 L44 9 Q42 20 35 24 L44 31 L54 32 L55 34 L43 34 L31 27 L26 26 L18 27 L9 34 L0 34 L0 32 L8 31 L14 24 Q5 27 0 20Z"/><path fill="none" stroke="#dec185" stroke-width="1.5" d="M41 6 Q33 3 32 -6 M36 2 L31 0 L29 -3 M39 4 Q39 0 36 -6 M37 -3 L39 -6"/></g></g><path d="M7 43 Q18 45 27 42 L43 41 Q55 44 61 30 Q64 26 66 30 Q65 41 56 50 Q41 59 19 54Z" fill="#9a3435" stroke="#e4be77" stroke-width="2"/><path d="M21 55 L25 61 M49 53 L53 59 M10 61 Q51 65 66 54" fill="none" stroke="#e4be77" stroke-width="2"/><path d="M12 44 Q5 30 19 24 Q30 25 33 42Z" fill="#92703b"/><path d="M26 43 Q22 34 29 25 L35 24 Q40 28 42 34 L51 34 L52 37 L39 39 L36 35 L37 43Z" fill="#be4740"/><g class="noel-braco"><path d="M32 29 Q25 29 23 22" stroke="#de434b" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22.8" cy="21" r="2.3" fill="#fff1df"/></g><circle cx="34" cy="22" r="5" fill="#f0cf9b"/><path d="M31 23 Q32 34 39 27 L39 23Z" fill="#f5e8cd"/><path d="M28 21 Q29 10 21 15 Q30 6 38 19Z" fill="#b33436"/><circle cx="22" cy="15" r="2" fill="#faf0df"/></g></svg></div><div class="reis-intro-brand"><div class="reis-crown" aria-hidden="true"><span class="intro-crown-mark">♛</span></div><h2><span class="intro-wordmark"><svg class="intro-santa-cap" aria-hidden="true" focusable="false" viewBox="0 0 80 62" width="48" height="38"><path fill="#bc2039" d="M6 49Q16 18 32 7Q49 -4 59 8L72 27L62 31L49 21Q48 33 55 46Z"/><path fill="#ed4850" d="M11 44Q25 8 43 7Q29 17 23 43Z"/><rect x="3" y="42" width="56" height="13" rx="6" fill="#fff8ea"/><circle cx="69" cy="30" r="8" fill="#fffbf0"/></svg>REIS STORE</span></h2><span class="reis-intro-line" aria-hidden="true"></span><p>ALTA PERFUMARIA · DECANTS</p></div><button type="button" id="reisSkipIntro">Pular apresentação ↗</button></div><script id="reis-intro-start">
 (function(){
@@ -437,7 +446,51 @@ header .brand-name .reis-hat{position:absolute;font-size:22px;left:-9px;top:-12p
 <div class="hero-ctas"><a class="btn" href="#catalogo">Escolher presente ↗</a><a class="btn btn-ghost" href="#decants" onclick="openDecantsView();return false">Conhecer decants</a></div>
 <div class="hero-metrics"><div><strong>REIS</strong><span>Atendimento próximo</span></div><div><strong>10 ml / 30 ml</strong><span>Decants disponíveis</span></div><div><strong>VIP</strong><span>Suporte no WhatsApp</span></div></div></div>
 <div class="hero-showcase"><div class="hero-orb"></div><div class="hero-bottle-card"><span class="badge">Vitrine REIS</span><img alt="" hidden><h3>Explore nossa seleção</h3><p>Fragrâncias selecionadas</p><button class="btn" type="button" onclick="document.getElementById('catalogo').scrollIntoView()">Explorar catálogo ↗</button><div class="reis-showcase-controls" hidden><button type="button" class="reis-showcase-prev" aria-label="Perfume anterior">‹</button><span class="reis-showcase-position"></span><button type="button" class="reis-showcase-next" aria-label="Próximo perfume">›</button><button type="button" class="reis-showcase-pause" aria-label="Pausar vitrine">Ⅱ</button></div></div></div>
-</div></div><div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></section><div class="gift-season"><span class="gift-box" aria-hidden="true"></span><strong>Presentes de Natal</strong><a href="#catalogo">Ver perfumes ↗</a></div>
+</div></div><div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></section><div class="gift-season-wrap"><svg class="gift-santa" aria-hidden="true" focusable="false" viewBox="0 0 100 64">
+ <g class="gift-santa-rise">
+  <path fill="#b32c41" d="M12 67q3-24 32-24t32 24"/>
+  <g class="gift-santa-wave">
+   <path fill="#ac273d" d="m58 55 15-16 8 4-9 18z"/>
+   <path fill="#e8c58c" d="m71 41 5-7 9 4-4 8z"/>
+   <path fill="#cb4150" d="M76 36q-7-9-4-11 2-2 5 3l1-9q1-4 4-2 7 3 4 12l-3 9z"/>
+  </g>
+  <ellipse cx="44" cy="32" rx="19" ry="17" fill="#efbe97"/>
+  <path fill="#fff0d3" d="M25 32q5 8 11 4 7-5 14 0 6 5 13-4-1 18-19 24-17-3-19-24z"/>
+  <path fill="#bd3346" d="M23 24Q33-2 47 4q9 2 16 16l6 3-6 4-10-8 1 5z"/>
+  <path fill="#f7e8cb" d="M23 22q15-6 32-2 5 0 5 6-18-3-36 2-4-1-1-6z"/>
+  <circle cx="68" cy="25" r="4.5" fill="#fff3dc"/>
+  <path d="M32 32q2-3 4-1m13-1q2-3 4 0" stroke="#4a302b" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <ellipse cx="43" cy="34" rx="4" ry="3" fill="#db8e77"/>
+  <path d="M39 41q4 3 8-1" stroke="#bb9277" stroke-width="1.4" fill="none"/>
+  <ellipse cx="27" cy="61" rx="8" ry="5" fill="#cb4150"/>
+ </g>
+</svg><div class="gift-season"><span class="gift-box" aria-hidden="true"></span><strong>Presentes de Natal</strong><a href="#catalogo">Ver perfumes ↗</a></div></div><script>
+(() => {
+ const santa = document.querySelector('.gift-santa');
+ const intro = document.getElementById('reisIntro');
+ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const key = 'reis-gift-santa-greeted';
+ try { if (sessionStorage.getItem(key)) return; } catch {}
+ santa.classList.add('waiting');
+ let visible = false;
+ const greet = () => {
+  if (!visible || document.hidden || (intro && !intro.hidden)) return;
+  observer.disconnect();
+  introObserver.disconnect();
+  document.removeEventListener('visibilitychange', greet);
+  santa.classList.replace('waiting','greeting');
+  try { sessionStorage.setItem(key,'1'); } catch {}
+ };
+ const observer = new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting && entry.intersectionRatio >= .75;
+  greet();
+ }, {threshold:.75});
+ const introObserver = new MutationObserver(greet);
+ if (intro && !intro.hidden) introObserver.observe(intro,{attributes:true,attributeFilter:['hidden']});
+ document.addEventListener('visibilitychange', greet);
+ observer.observe(santa);
+})();
+</script>
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
 <span>ARMAF</span><span>✦</span><span>LATTAFA</span><span>✦</span><span>FRENCH AVENUE</span><span>✦</span><span>RASASI</span><span>✦</span><span>AL WATANIAH</span><span>✦</span><span>FRAGRÂNCIAS ORIGINAIS</span><span>✦</span><span>DECANTS 10ML & 30ML</span><span>✦</span>
 <span>ARMAF</span><span>✦</span><span>LATTAFA</span><span>✦</span><span>FRENCH AVENUE</span><span>✦</span><span>RASASI</span><span>✦</span><span>AL WATANIAH</span><span>✦</span><span>FRAGRÂNCIAS ORIGINAIS</span><span>✦</span><span>DECANTS 10ML & 30ML</span><span>✦</span>
