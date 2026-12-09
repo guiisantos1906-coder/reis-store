@@ -68,10 +68,10 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans
 <small>JPG, PNG, WebP ou PDF, até 2 MB por arquivo.</small>
 <strong id="purchase-preview"></strong><button class="rounded-xl bg-gold-400 text-black font-bold p-3">Salvar pedido</button>
 </form></details><p id="purchase-msg" role="status"></p>
-<label class="label">Mês do investimento<input id="purchase-month" type="month" class="field"></label>
+<fieldset class="fin-period"><legend class="label">Mês do investimento</legend><div class="fin-period-controls"><label class="label">Mês<select data-picker-label="Mês" class="field" id="purchase-month-choice"></select></label><label class="label">Ano<select data-picker-label="Ano" class="field" id="purchase-month-year"></select></label></div><input type="hidden" id="purchase-month"></fieldset>
 <div id="purchase-history" class="space-y-3"></div></section>
 <section data-fin-panel="4" hidden class="space-y-4"><h3 class="text-lg font-semibold text-gold-300">Relatório mensal de vendas</h3>
-<label class="label">Mês e ano<input type="month" id="report-month" class="field"></label>
+<fieldset class="fin-period"><legend class="label">Mês e ano</legend><div class="fin-period-controls"><label class="label">Mês<select data-picker-label="Mês" class="field" id="report-month-choice"></select></label><label class="label">Ano<select data-picker-label="Ano" class="field" id="report-month-year"></select></label></div><input type="hidden" id="report-month"></fieldset>
 <div id="report-results" aria-live="polite" class="space-y-3"></div></section>
 <div data-fin-panel="1" hidden class="space-y-4"><form id="fin-sale" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 <label class="label">Cliente<select id="fin-client" class="field"></select></label><label class="label">Perfume<select id="fin-product" class="field"></select></label><label class="label">Formato<select id="fin-format" class="field"><option value="0">Frasco</option><option value="10">Decant 10 ml</option><option value="30">Decant 30 ml</option></select></label>
@@ -419,7 +419,7 @@ function reportItems(sales){
 let reportRequest=0;
 async function loadReport(){
  const request=++reportRequest, field=$('report-month'),results=$('report-results');
- if(!field.value)field.value=finToday().slice(0,7);
+ syncPeriod('report-month');
  const period=field.value;
  const [year,month]=period.split('-').map(Number);
  const end=new Date(Date.UTC(year,month,1)).toISOString().slice(0,10);
@@ -441,6 +441,23 @@ async function loadReport(){
 $('report-month').onchange=loadReport;
 let purchaseVersion=0;
 const purchaseForm=$('purchase-form');
+function syncPeriod(id){
+ const field=$(id);
+ if(!field.value)field.value=finToday().slice(0,7);
+ const [year,month]=field.value.split('-');
+ const years=$(id+'-year');
+ if(!Array.from(years.options).some(option=>option.value===year))years.add(new Option(year,year));
+ years.value=year;
+ $(id+'-choice').value=month;
+}
+for(const id of ['purchase-month','report-month']){
+ const months=$(id+'-choice'),years=$(id+'-year');
+ for(const option of $('fin-month-choice').options)months.add(option.cloneNode(true));
+ for(const option of $('fin-year-choice').options)years.add(option.cloneNode(true));
+ const change=()=>{$(id).value=years.value+'-'+months.value;$(id).dispatchEvent(new Event('change'));};
+ months.onchange=years.onchange=change;
+ syncPeriod(id);
+}
 function purchaseLine(){
  const row=document.createElement('div');
  row.className='stat-card grid gap-2';
@@ -498,7 +515,7 @@ $('purchase-history').onclick=async e=>{
 $('purchase-add').onclick=purchaseLine;
 purchaseForm.oninput=purchasePreview;
 $('purchase-month').onchange=purchaseHistory;
-function openPurchases(){if(!$('purchase-month').value)$('purchase-month').value=finToday().slice(0,7);if(!purchaseForm.elements.day.value)purchaseForm.elements.day.value=finToday();if(!$('purchase-lines').children.length)purchaseLine();purchasePreview();purchaseHistory();}
+function openPurchases(){syncPeriod('purchase-month');if(!purchaseForm.elements.day.value)purchaseForm.elements.day.value=finToday();if(!$('purchase-lines').children.length)purchaseLine();purchasePreview();purchaseHistory();}
 purchaseForm.onsubmit=async e=>{
  e.preventDefault();const button=e.submitter;if(button.disabled)return;button.disabled=true;
  try{
