@@ -608,8 +608,79 @@ function money(n){return n==null?'Consultar preço':n.toLocaleString('pt-BR',{st
 function safe(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function reisCatalogTone(p){const name=String(p.name||'').toLowerCase();if(/liquid|khamrah|hercules|hércules|royal|noir|nero|asad/.test(name))return 'amber';if(/sillage|hawas|ginger|9pm/.test(name))return 'cool';if(/wazeer|safeer|honor|vulcan/.test(name))return 'green';return 'gold';}
 const reisCatalogCutouts={"club de nuit intense man":"assets/catalog/club-de-nuit-intense-man.webp","bareeq al dhahab":"assets/catalog/bareeq-al-dhahab.webp","khamrah dukhan":"assets/catalog/khamrah-dukhan.webp","ravine ginger":"assets/catalog/ravine-ginger.webp","honor & glory":"assets/catalog/honor-glory.webp","attar al wesal":"assets/catalog/attar-al-wesal.webp","hawas black":"assets/catalog/hawas-black.webp","liquid brun":"assets/catalog/liquid-brun.webp","hercules":"assets/catalog/hercules.webp","vulcan feu":"assets/catalog/vulcan-feu.webp","club de nuit sillage":"assets/catalog/club-de-nuit-sillage.webp","al noble safeer":"assets/catalog/al-noble-safeer.webp","al noble wazeer":"assets/catalog/al-noble-wazeer.webp","musamam black intense":"assets/catalog/musamam-black-intense.webp"};
+const reisCardPhotos = {
+  "club-de-nuit-reis-store.jpg": "assets/thumbs/8f1084a124045043.webp",
+  "hawas-black-reis-store.jpg": "assets/thumbs/51e5b2b900c0cfe0.webp",
+  "bareeq-al-dhahab-reis-store.jpg": "assets/thumbs/d84069f1141b9bac.webp",
+  "khamrah-dukhan-reis-store.png": "assets/thumbs/39996474d4adfcb7.webp",
+  "ravine-ginger-reis-store.jpg": "assets/thumbs/6506309316172eab.webp",
+  "honor-glory-reis-store.png": "assets/thumbs/e47b23c3cb91f32b.webp",
+  "attar-al-wesal-reis-store-v2.png": "assets/thumbs/3e987918096a4394.webp",
+  "hercules-maison-alhambra-reis-store.png": "assets/thumbs/36a5c6273d1c3c81.webp",
+  "bareeq-al-dhahab-decant-10ml.png": "assets/thumbs/fd8ef724c7bd259d.webp",
+  "bareeq-al-dhahab-decant-30ml.png": "assets/thumbs/dbf80cd0b4029e14.webp",
+  "khamrah-dukhan-decant-10ml.png": "assets/thumbs/90746d293ece23c8.webp",
+  "khamrah-dukhan-decant-30ml.png": "assets/thumbs/10e990387d5f5d09.webp",
+  "ravine-ginger-decant-10ml.png": "assets/thumbs/3ae5f9df345a3d26.webp",
+  "ravine-ginger-decant-30ml.png": "assets/thumbs/a1c239f62910de44.webp",
+  "honor-and-glory-decant-10ml.png": "assets/thumbs/6812a54efc3ea42c.webp",
+  "honor-and-glory-decant-30ml.png": "assets/thumbs/4b2e84783e332683.webp",
+  "ttar-al-wesal-decant-10ml.png.png": "assets/thumbs/1bc8b82bb37e2b5a.webp",
+  "attar-al-wesal-decant-30ml.png": "assets/thumbs/aef98834045ab1b1.webp",
+  "hercules-decant-10ml.png": "assets/thumbs/24a0bd9f3f273ba0.webp",
+  "hercules-decant-30ml.png": "assets/thumbs/0e0786f06b9f3a6e.webp",
+  "vulcan-feu.png": "assets/thumbs/b618dc2403087dc1.webp",
+  "liquid-brun.png.png": "assets/thumbs/91469db628feb55b.webp",
+  "club-de-nuit-sillage.png": "assets/thumbs/7e4be51eeb47e3c8.webp",
+  "vulcan-feu-decant-10ml.png": "assets/thumbs/8ccc6e90430f8d97.webp",
+  "vulcan-feu-decant-30ml.png": "assets/thumbs/a149a0ed9fecd267.webp",
+  "liquid-brun-decant-10ml.png .png": "assets/thumbs/6070c46654ccb9a7.webp",
+  "liquid-brun-decant-30ml.png .png": "assets/thumbs/7b400c2b9e4415c3.webp",
+  "club-de-nuit-sillage-decant-10ml.png": "assets/thumbs/fcff47d4a740c5a2.webp",
+  "club-de-nuit-sillage-decant-30ml.png": "assets/thumbs/d054887cce5f57c4.webp",
+  "Al-Noble-Safeer-Frasco.png": "assets/thumbs/319cd754caab9547.webp",
+  "Al-Noble-Wazeer-Frasco.png": "assets/thumbs/043f55ca666e74eb.webp",
+  "musamam-black-intense.png": "assets/thumbs/35290aa1be2835b2.webp",
+  "Al-Noble-Safeer-Decant-30ml.png": "assets/thumbs/e38ac04e0911052d.webp",
+  "Al-Noble-Safeer-Decant-10ml.png": "assets/thumbs/ddb03d4dbdac73f8.webp",
+  "Al-Noble-Wazeer-Decant-10ml.png": "assets/thumbs/087f2d84a7006c4d.webp",
+  "Al-Noble-Wazeer-Decant-30ml.png": "assets/thumbs/c2c2c7d5b73c3058.webp",
+  "musamam-black-intense-decant-10ml.png": "assets/thumbs/2c76ae4a55732a85.webp",
+  "musamam-black-intense-decant-30ml.png": "assets/thumbs/c20de3447b758700.webp",
+  "assets/perfumes/club-de-nuit-woman.webp": "assets/thumbs/82ff1b5160d452e6.webp",
+  "assets/perfumes/assala-prime-gold.webp": "assets/thumbs/02abff0d0f5e29f0.webp",
+  "assets/perfumes/camille.webp": "assets/thumbs/fbdc5654cd46f633.webp",
+  "assets/perfumes/asad.webp": "assets/thumbs/f573b4e7829d72c9.webp",
+  "assets/perfumes/sabah-al-ward.webp": "assets/thumbs/4e401c7fcc6b4e80.webp",
+  "assets/perfumes/maahir.webp": "assets/thumbs/4d63cf5ecd4c8e95.webp",
+  "assets/perfumes/the-kingdom-man.webp": "assets/thumbs/a0162d98002f386a.webp",
+  "assets/perfumes/ameer-al-arab.webp": "assets/thumbs/421fbec3defdaef8.webp",
+  "assets/perfumes/spectre-ghost.webp": "assets/thumbs/ce651d6519094969.webp",
+  "assets/perfumes/maktub-la-vie.webp": "assets/thumbs/f27950581ad90fad.webp",
+  "assets/perfumes/sx-on-the-rocks.webp": "assets/thumbs/ca85e2c66cb78b71.webp",
+  "assets/perfumes/fakhar-platin.webp": "assets/thumbs/e8bd25b1fda2c5bd.webp",
+  "assets/perfumes/dynasty.webp": "assets/thumbs/df1391266b04184d.webp",
+  "assets/perfumes/ocean-rush.webp": "assets/thumbs/dd5eb425bb40d977.webp",
+  "assets/perfumes/al-noble-ameer.webp": "assets/thumbs/c65701cb850bad81.webp",
+  "assets/perfumes/no-2-men.webp": "assets/thumbs/1904f2baa8233711.webp",
+  "assets/catalog/club-de-nuit-intense-man.webp": "assets/thumbs/f343c7cfe37f8c12.webp",
+  "assets/catalog/bareeq-al-dhahab.webp": "assets/thumbs/e6fe7111fb98d08f.webp",
+  "assets/catalog/khamrah-dukhan.webp": "assets/thumbs/57e677a06785fa4c.webp",
+  "assets/catalog/ravine-ginger.webp": "assets/thumbs/b720bfe380a881f2.webp",
+  "assets/catalog/honor-glory.webp": "assets/thumbs/74c9397be55442ef.webp",
+  "assets/catalog/attar-al-wesal.webp": "assets/thumbs/34e1a6be0395fd43.webp",
+  "assets/catalog/hawas-black.webp": "assets/thumbs/161b95991e1aaead.webp",
+  "assets/catalog/liquid-brun.webp": "assets/thumbs/8cbe6907288faa03.webp",
+  "assets/catalog/hercules.webp": "assets/thumbs/8c649bfe89293fe7.webp",
+  "assets/catalog/vulcan-feu.webp": "assets/thumbs/8b951f8132b3e563.webp",
+  "assets/catalog/club-de-nuit-sillage.webp": "assets/thumbs/f3affc5d84602ad7.webp",
+  "assets/catalog/al-noble-safeer.webp": "assets/thumbs/f352a1888f7de427.webp",
+  "assets/catalog/al-noble-wazeer.webp": "assets/thumbs/c83811d72c0fec9c.webp",
+  "assets/catalog/musamam-black-intense.webp": "assets/thumbs/a0a76d8bf36800fb.webp"
+};
+function reisCardPhoto(src) { return reisCardPhotos[src] || src; }
 function reisCatalogImage(p){const key=reisNormalizeName(p.name);const id=reisNormalizeName(p.id);if(!/decant/.test(key+' '+id)){if(/safeer|safir/.test(key+' '+id))return reisCatalogCutouts['al noble safeer'];if(/musamam|musammam|musam am/.test(key+' '+id)&&/black|intense/.test(key+' '+id))return reisCatalogCutouts['musamam black intense'];}return reisCatalogCutouts[key]||reisCatalogCutouts[String(p.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()]||p.image;}
-function renderProducts(){let term=$('#searchInput').value.trim().toLowerCase(),cat=$('#categoryFilter').value,sort=$('#sortOrder').value;let list=productsData.filter(p=>p.catalog!==false&&(cat==='Todos'||p.category===cat)&&(activeCategory==='Todos'||p.category===activeCategory)&&[p.name,p.brand,p.category,p.description,p.notes].join(' ').toLowerCase().includes(term));if(sort==='priceAsc')list=list.slice().sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));else if(sort==='priceDesc')list=list.slice().sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));else if(sort==='nameAsc')list=list.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));$('#products').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-image reis-catalog-art" data-tone="${reisCatalogTone(p)}" onclick="openProductPage('${p.id}')" role="button" tabindex="0" aria-label="Ver detalhes de ${safe(p.name)}">${p.tag?`<span class="tag">${safe(p.tag)}</span>`:''}${p.image?`<img src="${safe(reisCatalogImage(p))}" data-original="${safe(p.image)}" class="${reisCatalogImage(p)!==p.image?'reis-catalog-cutout':''}" alt="${safe(p.name)}" loading="lazy" onerror="if(this.classList.contains('reis-catalog-cutout')){this.classList.remove('reis-catalog-cutout');this.src=this.dataset.original;return}this.outerHTML='<span class=placeholder>♛</span>'">`:`<span class="placeholder">♛</span>`}<span class="product-image-hint">VER FRAGRÂNCIA ↗</span></div><div class="product-info"><div class="product-brand">${safe(p.brand||p.category)}</div><div class="product-name">${safe(p.name)}</div><div class="product-bottom"><span class="price ${p.price==null?'consult':''}">${money(p.price)}</span><button class="add" aria-label="Adicionar ${safe(p.name)}" onclick="addToCart('${p.id}')">+</button></div><button class="product-details-btn" type="button" onclick="openProductPage('${p.id}')">Conhecer fragrância <span>↗</span></button></div></article>`).join(''):`<div class="empty">Nenhuma fragrância encontrada. Tente outra busca.</div>`;document.querySelectorAll('.category').forEach(el=>el.classList.toggle('active',el.dataset.category===activeCategory))}
+function renderProducts(){let term=$('#searchInput').value.trim().toLowerCase(),cat=$('#categoryFilter').value,sort=$('#sortOrder').value;let list=productsData.filter(p=>p.catalog!==false&&(cat==='Todos'||p.category===cat)&&(activeCategory==='Todos'||p.category===activeCategory)&&[p.name,p.brand,p.category,p.description,p.notes].join(' ').toLowerCase().includes(term));if(sort==='priceAsc')list=list.slice().sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));else if(sort==='priceDesc')list=list.slice().sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));else if(sort==='nameAsc')list=list.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));$('#products').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-image reis-catalog-art" data-tone="${reisCatalogTone(p)}" onclick="openProductPage('${p.id}')" role="button" tabindex="0" aria-label="Ver detalhes de ${safe(p.name)}">${p.tag?`<span class="tag">${safe(p.tag)}</span>`:''}${p.image?`<img decoding="async" src="${safe(reisCardPhoto(reisCatalogImage(p)))}" data-original="${safe(p.image)}" class="${reisCatalogImage(p)!==p.image?'reis-catalog-cutout':''}" alt="${safe(p.name)}" loading="lazy" onerror="if(!this.dataset.retried && this.getAttribute('src')!==this.dataset.original){this.dataset.retried='1';this.classList.remove('reis-catalog-cutout');this.src=this.dataset.original;return}if(this.classList.contains('reis-catalog-cutout')){this.classList.remove('reis-catalog-cutout');this.src=this.dataset.original;return}this.outerHTML='<span class=placeholder>♛</span>'">`:`<span class="placeholder">♛</span>`}<span class="product-image-hint">VER FRAGRÂNCIA ↗</span></div><div class="product-info"><div class="product-brand">${safe(p.brand||p.category)}</div><div class="product-name">${safe(p.name)}</div><div class="product-bottom"><span class="price ${p.price==null?'consult':''}">${money(p.price)}</span><button class="add" aria-label="Adicionar ${safe(p.name)}" onclick="addToCart('${p.id}')">+</button></div><button class="product-details-btn" type="button" onclick="openProductPage('${p.id}')">Conhecer fragrância <span>↗</span></button></div></article>`).join(''):`<div class="empty">Nenhuma fragrância encontrada. Tente outra busca.</div>`;document.querySelectorAll('.category').forEach(el=>el.classList.toggle('active',el.dataset.category===activeCategory))}
 function persist(){localStorage.setItem('reisCart30',JSON.stringify(cart));renderCartCount()}
 function renderCartCount(){const total=cart.reduce((n,i)=>n+i.qty,0);$('#cartCount').textContent=total;const floating=$('#floatingCartCount');if(floating)floating.textContent=total;const decantCount=$('#dvCartCount');if(decantCount)decantCount.textContent=total;const ppCount=$('#ppCartCount');if(ppCount)ppCount.textContent=total}
 function addToCart(id){let p=productsData.find(x=>x.id===id);if(!p)return;let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});persist();renderCart();showToast(`${p.name} adicionado`)}
@@ -698,7 +769,7 @@ let activeDecantProduct=null;
 function openDecantsView(){const v=$('#decantsView');v.classList.add('open');v.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#dvHeroImage').src=decantHeroImage;renderDecantsCatalog();}
 function closeDecantsView(){const v=$('#decantsView');v.classList.remove('open');v.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function openCartFromDecants(){closeDecantsView();$('#cartOverlay').classList.add('open');renderCart();}
-function renderDecantsCatalog(){const items=reisDecantsData.filter(d=>d.available!==false&&(Number(d.price10)>0||Number(d.price30)>0)).map(d=>({...d,brand:'REIS STORE'}));$('#decantsProducts').innerHTML=`<div class="dv-grid">${items.map(d=>`<article class="dv-card"><div class="dv-card-image"><img src="${d.image||d.originalImage}" alt="${d.name}" loading="lazy"></div><div class="dv-card-body"><div class="product-brand">${d.brand}</div><h3>${d.name}</h3><p>Decantes originais em 10 ml e 30 ml. Escolha o tamanho ideal para conhecer a fragrância.</p><div class="dv-price-row"><span class="dv-price">10 ml · ${money(d.price10)}</span><span class="dv-price">30 ml · ${money(d.price30)}</span></div><button class="btn dv-card-open" type="button" onclick="openDecantChoicesFor('${d.id}')">Ver opções ↗</button></div></article>`).join('')}</div>`;$('#dvCartCount').textContent=cart.reduce((n,i)=>n+i.qty,0);}
+function renderDecantsCatalog(){const items=reisDecantsData.filter(d=>d.available!==false&&(Number(d.price10)>0||Number(d.price30)>0)).map(d=>({...d,brand:'REIS STORE'}));$('#decantsProducts').innerHTML=`<div class="dv-grid">${items.map(d=>`<article class="dv-card"><div class="dv-card-image"><img decoding="async" src="${safe(reisCardPhoto(d.image||d.originalImage))}" data-original="${safe(d.image||d.originalImage)}" onerror="this.onerror=null;this.src=this.dataset.original" alt="${d.name}" loading="lazy"></div><div class="dv-card-body"><div class="product-brand">${d.brand}</div><h3>${d.name}</h3><p>Decantes originais em 10 ml e 30 ml. Escolha o tamanho ideal para conhecer a fragrância.</p><div class="dv-price-row"><span class="dv-price">10 ml · ${money(d.price10)}</span><span class="dv-price">30 ml · ${money(d.price30)}</span></div><button class="btn dv-card-open" type="button" onclick="openDecantChoicesFor('${d.id}')">Ver opções ↗</button></div></article>`).join('')}</div>`;$('#dvCartCount').textContent=cart.reduce((n,i)=>n+i.qty,0);}
 function openDecantChoicesFor(id){activeDecantProduct=id;const d=reisDecantsData.find(x=>x.id===id&&x.available!==false);if(!d){return}$('#dvChoiceTitle').textContent=d.name;const options=[{id:id+'-decant10',size:'10 ml',price:d.price10,image:d.image10},{id:id+'-decant30',size:'30 ml',price:d.price30,image:d.image30}].filter(o=>Number(o.price)>0);if(!options.length)return;$('#dvChoiceOptions').innerHTML=options.map(o=>`<article class="dv-choice-option"><img src="${o.image}" alt="${d.name} decant ${o.size}" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.endsWith('.png.png')?this.src.replace('.png.png','.png'):this.src.replace('.png','.png.png')}"><div class="dv-choice-option-body"><h4>Decant ${o.size}</h4><div class="price">${money(o.price)}</div><small>${d.name} · Fragrância original</small><button class="btn" type="button" onclick="addDecantFromChoice('${o.id}')">Adicionar · ${money(o.price)}</button></div></article>`).join('');$('#dvChoiceOverlay').classList.add('open');}
 function openDecantChoices(){const options=[{id:'cdn-intense-decant10',size:'10 ml',price:55,image:decant10Image},{id:'cdn-intense-decant30',size:'30 ml',price:145,image:decant30Image}];$('#dvChoiceOptions').innerHTML=options.map(o=>`<article class="dv-choice-option"><img src="${o.image}" alt="Club de Nuit decant ${o.size}"><div class="dv-choice-option-body"><h4>Decant ${o.size}</h4><div class="price">${money(o.price)}</div><small>Fragrância original · Club de Nuit Intense Man</small><button class="btn" type="button" onclick="addDecantFromChoice('${o.id}')">Adicionar · ${money(o.price)}</button></div></article>`).join('');$('#dvChoiceOverlay').classList.add('open');}
 function closeDecantChoices(){$('#dvChoiceOverlay').classList.remove('open');}
