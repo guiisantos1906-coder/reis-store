@@ -319,6 +319,15 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 #reisIntro p{letter-spacing:.26em;font-size:10px}
 #reisIntro .reis-intro-line{display:block;width:95px;height:1px;margin:22px auto;background:linear-gradient(90deg,transparent,#e9c87b,transparent)}
 #reisIntro button{right:clamp(24px,5vw,80px);bottom:clamp(28px,5vw,65px)}
+</style><style>
+.reis-natal{position:absolute;top:0;right:3%;width:130px;height:105px;pointer-events:none;overflow:hidden;z-index:1;color:#d6ae61}
+.reis-natal i{position:absolute;top:-1px;left:13%;width:1px;height:43px;background:linear-gradient(#8f743d,#ead49b)}
+.reis-natal i:nth-child(2){left:49%;height:65px}
+.reis-natal i:nth-child(3){left:83%;height:31px}
+.reis-natal i:before{content:"";position:absolute;bottom:-3px;left:-3px;width:7px;height:5px;border-radius:2px;background:#d5b57a}
+.reis-natal i:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0bf,#c7a25a 30%,#765021 74%,#dcb872);box-shadow:inset 0 0 0 1px #d4ae6444}
+.reis-natal i:nth-child(2):after{width:30px;height:30px;background:radial-gradient(circle at 30% 25%,#92ae89,#315d4d 36%,#112e25 76%,#7e9e7e)}
+@media(max-width:650px){.reis-natal{transform:scale(.55);transform-origin:top right;right:2%}}
 </style></head>
 <body><div id="reisIntro" hidden role="dialog" aria-modal="true" aria-label="Apresentação REIS STORE"><div class="reis-intro-brand"><div class="reis-crown" aria-hidden="true">♛</div><h2>REIS STORE</h2><span class="reis-intro-line" aria-hidden="true"></span><p>ALTA PERFUMARIA · DECANTS</p></div><button type="button" id="reisSkipIntro">Pular apresentação ↗</button></div><script id="reis-intro-start">
 (function(){
@@ -349,10 +358,10 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 <div class="header-actions"><button class="fx-toggle" id="fxToggle" type="button">❄ Neve</button><button class="icon-btn" id="searchJump" aria-label="Buscar">⌕</button><button class="icon-btn" id="cartOpen" aria-label="Carrinho">▱<span class="cart-count" id="cartCount">0</span></button></div>
 </div></header>
 <main id="top">
-<section class="hero"><div class="wrap"><div class="hero-frame">
+<section class="hero"><div class="wrap"><div class="hero-frame" style="position:relative"><div class="reis-natal" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="hero-art"><img src="reis-store-banner-identidade-principal.png.png" alt="REIS STORE" onerror="this.style.display='none'"></div>
-<div class="hero-content"><div class="eyebrow">Curadoria REIS · Fragrâncias selecionadas</div><h1>A ASSINATURA QUE <span>MARCA</span> SUA PRESENÇA.</h1><p>Perfumes originais e decants para encontrar o aroma que combina com a sua identidade. Descubra sua próxima fragrância com a experiência REIS STORE.</p>
-<div class="hero-ctas"><a class="btn" href="#catalogo">Explorar catálogo ↗</a><a class="btn btn-ghost" href="#decants" onclick="openDecantsView();return false">Conhecer decants</a></div>
+<div class="hero-content"><div class="eyebrow">Natal na REIS STORE</div><h1>UM PERFUME PARA <span>PRESENTEAR</span> NESTE NATAL.</h1><p>Perfumes originais e decants para encontrar o aroma que combina com a sua identidade. Descubra sua próxima fragrância com a experiência REIS STORE.</p>
+<div class="hero-ctas"><a class="btn" href="#catalogo">Escolher presente ↗</a><a class="btn btn-ghost" href="#decants" onclick="openDecantsView();return false">Conhecer decants</a></div>
 <div class="hero-metrics"><div><strong>REIS</strong><span>Atendimento próximo</span></div><div><strong>10 ml / 30 ml</strong><span>Decants disponíveis</span></div><div><strong>VIP</strong><span>Suporte no WhatsApp</span></div></div></div>
 <div class="hero-showcase"><div class="hero-orb"></div><div class="hero-bottle-card"><span class="badge">Vitrine REIS</span><img alt="" hidden><h3>Explore nossa seleção</h3><p>Fragrâncias selecionadas</p><button class="btn" type="button" onclick="document.getElementById('catalogo').scrollIntoView()">Explorar catálogo ↗</button><div class="reis-showcase-controls" hidden><button type="button" class="reis-showcase-prev" aria-label="Perfume anterior">‹</button><span class="reis-showcase-position"></span><button type="button" class="reis-showcase-next" aria-label="Próximo perfume">›</button><button type="button" class="reis-showcase-pause" aria-label="Pausar vitrine">Ⅱ</button></div></div></div>
 </div></div></section>
