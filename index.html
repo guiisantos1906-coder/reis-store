@@ -59,6 +59,14 @@
 .reis-sprig b{position:absolute;left:-14px;top:10px;width:140px;height:20px;transform-origin:left center;transform:rotate(4deg);background:linear-gradient(0deg,transparent 48%,#826c42 49% 53%,transparent 54%),repeating-linear-gradient(38deg,transparent 0 4px,#426b51 5px 7px,transparent 8px) top/100% 50% no-repeat,repeating-linear-gradient(-38deg,transparent 0 4px,#294e3c 5px 7px,transparent 8px) bottom/100% 50% no-repeat;clip-path:polygon(0 0,75% 8%,100% 50%,75% 92%,0 100%)}
 .reis-sprig b:nth-child(2){transform:rotate(24deg);width:115px}.reis-sprig b:nth-child(3){transform:rotate(48deg);width:88px}
 @media(max-width:650px){.reis-sprig{transform:scale(.53);transform-origin:top left}.reis-garland{height:23px}.reis-garland i{top:-11px}}
+</style><style>
+.reis-hat,.reis-holly{display:inline-block;position:relative;vertical-align:baseline;pointer-events:none;flex:none;margin-inline-end:.33em}
+.reis-hat{width:.99em;height:.86em;background:radial-gradient(circle at 87% 42%,#fff5da 0 9%,transparent 10%);transform:rotate(-10deg)}
+.reis-hat:before{content:"";position:absolute;inset:0 7% 10% 0;background:linear-gradient(135deg,#e65a50,#a22130 65%,#671324);clip-path:polygon(4% 99%,23% 41%,42% 8%,59% 0,76% 6%,94% 38%,78% 39%,62% 27%,71% 96%)}
+.reis-hat:after{content:"";position:absolute;bottom:0;left:0;width:74%;height:22%;border-radius:.12em;background:linear-gradient(#fff8e8,#dbcfb7);box-shadow:0 1px 2px #0005}
+.reis-holly{width:.9em;height:.65em;background:radial-gradient(circle at 48% 75%,#ce5252 0 12%,transparent 14%),radial-gradient(circle at 63% 72%,#9f2635 0 13%,transparent 15%)}
+.reis-holly:before,.reis-holly:after{content:"";position:absolute;top:10%;left:1%;width:52%;height:55%;background:linear-gradient(30deg,#214338,#629266);clip-path:polygon(0 0,36% 13%,49% 3%,64% 37%,84% 31%,100% 100%,60% 78%,41% 84%,30% 59%,15% 61%)}
+.reis-holly:after{left:46%;transform:scaleX(-1)}
 </style></head>
 <body>
 <header>
@@ -77,17 +85,17 @@
   <section aria-label="Catálogo">
     <div class="toolbar"><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Buscar perfume, marca ou estilo..." autocomplete="off" /></div></div>
     <nav class="category-nav" id="categories" aria-label="Categorias"></nav>
-    <div class="section-head"><h2 id="catalogTitle">Catálogo</h2><small id="resultsCount"></small></div>
+    <div class="section-head"><span class="reis-hat" aria-hidden="true" style="font-size:1.6rem"></span><h2 id="catalogTitle" style="margin-right:auto">Catálogo</h2><small id="resultsCount"></small></div>
     <div class="product-grid" id="products"></div>
   </section>
-  <section class="about"><div class="about-mark">REIS STORE / CURADORIA</div><h2>Não é só perfume.<br>É presença.</h2><p>Fragrâncias originais e decants para você descobrir, experimentar e encontrar o perfume que combina com seu estilo. Escolha o seu. O resto é presença.</p></section>
+  <section class="about"><div class="about-mark">REIS STORE / CURADORIA</div><h2><span class="reis-hat" aria-hidden="true"></span>Não é só perfume.<br>É presença.</h2><p>Fragrâncias originais e decants para você descobrir, experimentar e encontrar o perfume que combina com seu estilo. Escolha o seu. O resto é presença.</p></section>
 </main>
 <footer><div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div><div class="wrap"><div class="footer-brand">♛ REIS STORE</div><div>Perfumes originais · Decants · Atendimento direto</div><div class="footer-row"><span>© <span id="year"></span> REIS STORE</span><span>Feito para quem tem presença.</span></div></div></footer>
 <div class="cart-float" id="cartFloat" style="display:none"><div><strong>🛒 Meu carrinho</strong><br><span id="cartFloatText">0 itens</span></div><button class="cart-open" id="openCart">VER PEDIDO</button></div>
 <!-- CART DRAWER -->
-<div class="overlay" id="cartOverlay"><div class="drawer" role="dialog" aria-modal="true" aria-label="Carrinho"><div class="drawer-head"><h2>🛒 Seu pedido</h2><button class="close" data-close="cartOverlay">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-summary"><div class="total-row"><span>Total</span><span id="cartTotal">R$ 0,00</span></div><p class="cart-note">Confira seus itens. Ao continuar, o pedido será enviado para a Reis STORE no WhatsApp para confirmação.</p><button class="checkout" id="checkout" disabled>Finalizar pelo WhatsApp</button></div></div></div>
+<div class="overlay" id="cartOverlay"><div class="drawer" role="dialog" aria-modal="true" aria-label="Carrinho"><div class="drawer-head"><h2><span class="reis-hat" aria-hidden="true"></span>🛒 Seu pedido</h2><button class="close" data-close="cartOverlay">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-summary"><div class="total-row"><span>Total</span><span id="cartTotal">R$ 0,00</span></div><p class="cart-note">Confira seus itens. Ao continuar, o pedido será enviado para a Reis STORE no WhatsApp para confirmação.</p><button class="checkout" id="checkout" disabled>Finalizar pelo WhatsApp</button></div></div></div>
 <!-- PRODUCT DETAIL -->
-<div class="overlay detail-overlay" id="detailOverlay"><div class="drawer" role="dialog" aria-modal="true" aria-label="Detalhes do perfume"><div class="drawer-head"><h2>Detalhes da fragrância</h2><button class="close" data-close="detailOverlay">×</button></div><div id="detailContent"></div></div></div>
+<div class="overlay detail-overlay" id="detailOverlay"><div class="drawer" role="dialog" aria-modal="true" aria-label="Detalhes do perfume"><div class="drawer-head"><h2><span class="reis-holly" aria-hidden="true"></span>Detalhes da fragrância</h2><button class="close" data-close="detailOverlay">×</button></div><div id="detailContent"></div></div></div>
 <script>
 // ==============================
 // CATÁLOGO: edite os produtos aqui.
