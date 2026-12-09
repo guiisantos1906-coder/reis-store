@@ -50,6 +50,15 @@
 .reis-natal i:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff0bf,#c7a25a 30%,#765021 74%,#dcb872);box-shadow:inset 0 0 0 1px #d4ae6444}
 .reis-natal i:nth-child(2):after{width:30px;height:30px;background:radial-gradient(circle at 30% 25%,#92ae89,#315d4d 36%,#112e25 76%,#7e9e7e)}
 @media(max-width:650px){.reis-natal{transform:scale(.55);transform-origin:top right;right:2%}}
+</style><style>
+.reis-garland{position:relative;display:block;height:32px;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#10241d,transparent);isolation:isolate}
+.reis-garland i{position:absolute;top:-6px;width:26%;height:24px;border-bottom:1px solid #aa8a51;border-radius:0 0 50% 50%;transform:translateX(-50%)}
+.reis-garland i:before,.reis-garland i:after{content:"";position:absolute;bottom:-3px;width:5px;height:7px;background:#ffe8a4;border-radius:50%;box-shadow:0 0 6px 2px #efbc6999}
+.reis-garland i:before{left:24%}.reis-garland i:after{right:24%}
+.reis-sprig{position:absolute;top:0;left:0;width:155px;height:75px;pointer-events:none;overflow:hidden;z-index:1}
+.reis-sprig b{position:absolute;left:-14px;top:10px;width:140px;height:20px;transform-origin:left center;transform:rotate(4deg);background:linear-gradient(0deg,transparent 48%,#826c42 49% 53%,transparent 54%),repeating-linear-gradient(38deg,transparent 0 4px,#426b51 5px 7px,transparent 8px) top/100% 50% no-repeat,repeating-linear-gradient(-38deg,transparent 0 4px,#294e3c 5px 7px,transparent 8px) bottom/100% 50% no-repeat;clip-path:polygon(0 0,75% 8%,100% 50%,75% 92%,0 100%)}
+.reis-sprig b:nth-child(2){transform:rotate(24deg);width:115px}.reis-sprig b:nth-child(3){transform:rotate(48deg);width:88px}
+@media(max-width:650px){.reis-sprig{transform:scale(.53);transform-origin:top left}.reis-garland{height:23px}.reis-garland i{top:-11px}}
 </style></head>
 <body>
 <header>
@@ -59,12 +68,12 @@
   </div>
 </header>
 <main class="wrap" id="top">
-  <section class="hero" style="position:relative"><div class="reis-natal" aria-hidden="true"><i></i><i></i><i></i></div>
+  <section class="hero" style="position:relative"><span class="reis-sprig" aria-hidden="true"><b></b><b></b><b></b></span><div class="reis-natal" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="eyebrow">Natal na REIS STORE</div>
     <h1>Um perfume para<br><span>presentear neste Natal.</span></h1>
     <p>Perfumes que marcam presença. Descubra sua próxima fragrância — sem escolher no escuro.</p>
     <a href="#catalogTitle" style="display:inline-block;padding:12px 20px;background:#e8c57f;color:#18130c;border-radius:8px;font-weight:700">Escolher presente ↗</a><div class="hero-meta"><span class="pill">PERFUMES ORIGINAIS</span><span class="pill">DECANTS</span><span class="pill">SEU PRÓXIMO FAVORITO</span></div>
-  </section>
+  <div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></section>
   <section aria-label="Catálogo">
     <div class="toolbar"><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Buscar perfume, marca ou estilo..." autocomplete="off" /></div></div>
     <nav class="category-nav" id="categories" aria-label="Categorias"></nav>
@@ -73,7 +82,7 @@
   </section>
   <section class="about"><div class="about-mark">REIS STORE / CURADORIA</div><h2>Não é só perfume.<br>É presença.</h2><p>Fragrâncias originais e decants para você descobrir, experimentar e encontrar o perfume que combina com seu estilo. Escolha o seu. O resto é presença.</p></section>
 </main>
-<footer><div class="wrap"><div class="footer-brand">♛ REIS STORE</div><div>Perfumes originais · Decants · Atendimento direto</div><div class="footer-row"><span>© <span id="year"></span> REIS STORE</span><span>Feito para quem tem presença.</span></div></div></footer>
+<footer><div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div><div class="wrap"><div class="footer-brand">♛ REIS STORE</div><div>Perfumes originais · Decants · Atendimento direto</div><div class="footer-row"><span>© <span id="year"></span> REIS STORE</span><span>Feito para quem tem presença.</span></div></div></footer>
 <div class="cart-float" id="cartFloat" style="display:none"><div><strong>🛒 Meu carrinho</strong><br><span id="cartFloatText">0 itens</span></div><button class="cart-open" id="openCart">VER PEDIDO</button></div>
 <!-- CART DRAWER -->
 <div class="overlay" id="cartOverlay"><div class="drawer" role="dialog" aria-modal="true" aria-label="Carrinho"><div class="drawer-head"><h2>🛒 Seu pedido</h2><button class="close" data-close="cartOverlay">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-summary"><div class="total-row"><span>Total</span><span id="cartTotal">R$ 0,00</span></div><p class="cart-note">Confira seus itens. Ao continuar, o pedido será enviado para a Reis STORE no WhatsApp para confirmação.</p><button class="checkout" id="checkout" disabled>Finalizar pelo WhatsApp</button></div></div></div>
