@@ -345,6 +345,14 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 .reis-holly{width:.9em;height:.65em;background:radial-gradient(circle at 48% 75%,#ce5252 0 12%,transparent 14%),radial-gradient(circle at 63% 72%,#9f2635 0 13%,transparent 15%)}
 .reis-holly:before,.reis-holly:after{content:"";position:absolute;top:10%;left:1%;width:52%;height:55%;background:linear-gradient(30deg,#214338,#629266);clip-path:polygon(0 0,36% 13%,49% 3%,64% 37%,84% 31%,100% 100%,60% 78%,41% 84%,30% 59%,15% 61%)}
 .reis-holly:after{left:46%;transform:scaleX(-1)}
+</style><style>
+header .brand .brand-name{position:relative;isolation:isolate}
+header .brand-name .reis-hat{position:absolute;font-size:22px;left:-9px;top:-12px;transform:rotate(-21deg);z-index:2}
+.gift-season{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,58px);padding:20px 16px;border-block:1px solid #a98549;background:repeating-linear-gradient(127deg,transparent 0 17px,#ffe7ac08 18px 19px),linear-gradient(105deg,#102e26,#214336 38%,#402227 72%,#641f32);color:#ffedc8}
+.gift-season strong{font:italic clamp(19px,3vw,32px)/1.2 Georgia,serif}.gift-season a{color:#fff1cc;border-bottom:1px solid #dfbc74;padding:6px 0;font-size:14px;white-space:nowrap}
+.gift-box{position:relative;flex:0 0 42px;height:35px;transform:rotate(-9deg);background:linear-gradient(90deg,transparent 40%,#eac071 41% 57%,transparent 58%),linear-gradient(125deg,#b74650,#63172a);box-shadow:0 4px 9px #0005;border-top:6px solid #c96766}
+.gift-box:before,.gift-box:after{content:"";position:absolute;bottom:calc(100% + 4px);width:17px;height:10px;border:3px solid #e9c382;border-radius:85% 75% 0 75%;left:0;transform:rotate(12deg)}.gift-box:after{left:18px;transform:scaleX(-1) rotate(12deg)}
+@media(max-width:500px){.gift-season{gap:12px;padding:18px 12px}.gift-box{transform:scale(.78) rotate(-9deg);flex-basis:35px}.gift-season a{font-size:12px}header .brand-name .reis-hat{font-size:18px;top:-10px}}
 </style></head>
 <body><div id="reisIntro" hidden role="dialog" aria-modal="true" aria-label="Apresentação REIS STORE"><div class="reis-intro-brand"><div class="reis-crown" aria-hidden="true">♛</div><h2>REIS STORE</h2><span class="reis-intro-line" aria-hidden="true"></span><p>ALTA PERFUMARIA · DECANTS</p></div><button type="button" id="reisSkipIntro">Pular apresentação ↗</button></div><script id="reis-intro-start">
 (function(){
@@ -370,7 +378,7 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 <canvas id="atmosphereCanvas" aria-hidden="true"></canvas>
 <div class="top-bar">FRAGRÂNCIAS ORIGINAIS · DECANTS SELECIONADOS · ATENDIMENTO PELO WHATSAPP</div>
 <header><div class="wrap header">
-<a class="brand" href="#top" aria-label="Reis Store início"><span class="crown">♛</span><div><div class="brand-name">REIS STORE</div><div class="brand-sub">FRAGRÂNCIAS & DECANTS</div></div></a>
+<a class="brand" href="#top" aria-label="Reis Store início"><span class="crown">♛</span><div><div class="brand-name"><span class="reis-hat" aria-hidden="true"></span>REIS STORE</div><div class="brand-sub">FRAGRÂNCIAS & DECANTS</div></div></a>
 <nav class="nav"><a href="#catalogo">Catálogo</a><a href="#layering">Combinações</a><a href="#discovery-kit">Discovery Kit</a><a href="#consultor">Consultor</a><a href="#decants" onclick="openDecantsView();return false">Decants</a></nav>
 <div class="header-actions"><button class="fx-toggle" id="fxToggle" type="button">❄ Neve</button><button class="icon-btn" id="searchJump" aria-label="Buscar">⌕</button><button class="icon-btn" id="cartOpen" aria-label="Carrinho">▱<span class="cart-count" id="cartCount">0</span></button></div>
 </div></header>
@@ -381,7 +389,7 @@ src="https://www.facebook.com/tr?id=1659131375907011&ev=PageView&noscript=1"
 <div class="hero-ctas"><a class="btn" href="#catalogo">Escolher presente ↗</a><a class="btn btn-ghost" href="#decants" onclick="openDecantsView();return false">Conhecer decants</a></div>
 <div class="hero-metrics"><div><strong>REIS</strong><span>Atendimento próximo</span></div><div><strong>10 ml / 30 ml</strong><span>Decants disponíveis</span></div><div><strong>VIP</strong><span>Suporte no WhatsApp</span></div></div></div>
 <div class="hero-showcase"><div class="hero-orb"></div><div class="hero-bottle-card"><span class="badge">Vitrine REIS</span><img alt="" hidden><h3>Explore nossa seleção</h3><p>Fragrâncias selecionadas</p><button class="btn" type="button" onclick="document.getElementById('catalogo').scrollIntoView()">Explorar catálogo ↗</button><div class="reis-showcase-controls" hidden><button type="button" class="reis-showcase-prev" aria-label="Perfume anterior">‹</button><span class="reis-showcase-position"></span><button type="button" class="reis-showcase-next" aria-label="Próximo perfume">›</button><button type="button" class="reis-showcase-pause" aria-label="Pausar vitrine">Ⅱ</button></div></div></div>
-</div></div><div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></section>
+</div></div><div class="reis-garland" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div></section><div class="gift-season"><span class="gift-box" aria-hidden="true"></span><strong>Presentes de Natal</strong><a href="#catalogo">Ver perfumes ↗</a></div>
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
 <span>ARMAF</span><span>✦</span><span>LATTAFA</span><span>✦</span><span>FRENCH AVENUE</span><span>✦</span><span>RASASI</span><span>✦</span><span>AL WATANIAH</span><span>✦</span><span>FRAGRÂNCIAS ORIGINAIS</span><span>✦</span><span>DECANTS 10ML & 30ML</span><span>✦</span>
 <span>ARMAF</span><span>✦</span><span>LATTAFA</span><span>✦</span><span>FRENCH AVENUE</span><span>✦</span><span>RASASI</span><span>✦</span><span>AL WATANIAH</span><span>✦</span><span>FRAGRÂNCIAS ORIGINAIS</span><span>✦</span><span>DECANTS 10ML & 30ML</span><span>✦</span>
