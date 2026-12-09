@@ -71,7 +71,16 @@ tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans
   </div>
  </section>
 
- <section class="rounded-2xl border border-amber-500/25 bg-obsidian-900 p-5 sm:p-6 space-y-3"><div class="flex items-center justify-between gap-3"><div><span class="text-[10px] uppercase tracking-[.18em] text-gold-400">Monitoramento</span><h2 class="text-xl font-semibold mt-1">Alertas de estoque</h2><p class="text-xs text-zinc-500 mt-1">Avisos automáticos: até 2 frascos ou até 20 ml disponíveis em decants.</p></div><span class="text-xs text-amber-300">Atenção</span></div><div id="stock-alerts" class="grid gap-2"><p class="text-xs text-zinc-500">Calculando estoque...</p></div></section>
+ <details class="group rounded-2xl border border-amber-500/25 bg-obsidian-900">
+  <summary class="flex min-h-[48px] cursor-pointer list-none items-center gap-3 px-4 py-3">
+   <span class="flex-1 font-semibold">Alertas de estoque</span>
+   <span id="stock-alert-count" class="rounded-full bg-amber-950/50 px-2 py-1 text-xs text-amber-200">…</span>
+   <span aria-hidden="true" class="text-gold-400 group-open:rotate-180">▾</span>
+  </summary>
+  <div class="px-4 pb-4"><p class="mb-2 text-xs text-zinc-400">Até 2 frascos ou até 20 ml disponíveis para decants.</p>
+   <div id="stock-alerts" class="grid max-h-[45vh] gap-2 overflow-y-auto"><p class="text-xs text-zinc-500">Calculando estoque...</p></div>
+  </div>
+ </details>
  <section class="rounded-2xl border border-obsidian-700/80 bg-obsidian-900 p-5 sm:p-6 space-y-3"><div><span class="text-[10px] uppercase tracking-[.18em] text-gold-400">Comunidade</span><h2 class="text-xl font-semibold mt-1">Avaliações pendentes</h2><p class="text-xs text-zinc-500 mt-1">Aprove ou rejeite comentários antes da publicação na loja.</p></div><div id="review-moderation" class="space-y-2"><p class="text-xs text-zinc-500">Carregando avaliações...</p></div></section>
  <section class="rounded-2xl border border-gold-500/25 bg-obsidian-900 p-5 sm:p-6 space-y-4">
   <div><span class="text-[10px] uppercase tracking-[.18em] text-gold-400">Estoque por volume</span><h2 class="text-xl font-semibold mt-1">Controle de decants</h2><p class="text-xs text-zinc-500 mt-1">Registre a venda concluída para descontar o volume do frasco.</p></div>
@@ -247,6 +256,7 @@ function render(){
  }).join('');
 
  const low=products.filter(p=>p.active&&((hasFull(p)&&Number(p.stock_full||0)<=2)||(hasDecant(p)&&Math.max(0,Number(p.decant_remaining_ml||0)-Number(p.decant_loss_margin_ml??10))<=20)));
+ $('stock-alert-count').textContent=low.length===1?'1 perfume':low.length+' perfumes';
  $('stock-alerts').innerHTML=low.length?low.map(p=>{const parts=[];if(hasFull(p)&&Number(p.stock_full||0)<=2)parts.push(Number(p.stock_full||0)+' frasco(s)');if(hasDecant(p)&&Math.max(0,Number(p.decant_remaining_ml||0)-Number(p.decant_loss_margin_ml??10))<=20)parts.push(Math.max(0,Number(p.decant_remaining_ml||0)-Number(p.decant_loss_margin_ml??10))+' ml de decant disponível');return '<div class="flex items-center justify-between gap-3 rounded-xl border border-amber-500/20 bg-amber-950/20 px-3 py-3"><div><b class="block text-xs text-zinc-100">'+esc(p.name)+'</b><span class="text-[10px] text-amber-200">'+parts.join(' · ')+'</span></div><button data-edit="'+esc(p.id)+'" class="rounded-lg border border-gold-500/30 px-3 py-2 text-[10px] text-gold-300">Ajustar</button></div>'}).join(''):'<p class="text-xs text-emerald-300">Nenhum alerta de estoque no momento.</p>';
  $('empty-state').classList.toggle('hidden',filtered.length!==0);
  if(window.lucide)window.lucide.createIcons();
