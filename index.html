@@ -697,7 +697,7 @@ function registerReisStock(row, productId, decantId, hasFull, hasDecant) {
   const entry = {
    pool: productId + (shared ? '-decants' : suffix),
    capacity: shared ? volume : Math.max(0, Number(row['stock_d' + size]) || 0),
-   units: shared ? size : 1, offered
+   units: shared ? size : 1, price:Number(row['price_d' + size]), offered
   };
   reisInventory.set(productId + suffix, entry);
   if (decantId) reisInventory.set(decantId + suffix, entry);
@@ -748,16 +748,28 @@ function reisCartAllowed(items) {
  return true;
 }
 
-function reisCatalogAction(p) {
- if (reisInventoryReady && !reisInStock(p.id) && reisAvailableDecants(p.id).length) {
-  return `<button class="product-details-btn reis-choose-decant" type="button" aria-label="Escolher decant de ${safe(p.name)}" onclick="openProductPage('${p.id}')">Escolher decant</button>`;
+function reisCatalogOffer(p) {
+ if (!reisInventoryReady || reisInStock(p.id)) {
+  return {price:p.price, label:money(p.price), action:`<button class="add" ${reisInventoryReady?'':'disabled'} aria-label="Adicionar ${safe(p.name)}" onclick="addToCart('${p.id}')">+</button>`};
  }
- return `<button class="add" ${!reisInventoryReady || !reisInStock(p.id) ? "disabled" : ""} aria-label="Adicionar ${safe(p.name)}" onclick="addToCart('${p.id}')">+</button>`;
+ const sizes = reisAvailableDecants(p.id);
+ const buttonClass = 'product-details-btn reis-choose-decant';
+ if (!sizes.length) {
+  const message = 'Olá! Gostaria de saber quando o perfume ' + p.name + ' volta ao estoque.';
+  return {price:null, label:'', action:`<a class="${buttonClass}" href="https://wa.me/5583986721977?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">Consultar reposição</a>`};
+ }
+ const price = Math.min(...sizes.map(size => reisInventory.get(p.id + '-decant' + size).price));
+ if (sizes.length === 1) {
+  const size = sizes[0];
+  return {price, label:size + ' ml · ' + money(price), action:`<button class="${buttonClass}" type="button" aria-label="Adicionar ${size} ml de ${safe(p.name)}" onclick="addToCart('${p.id}-decant${size}')">Adicionar ${size} ml</button>`};
+ }
+ return {price, label:'Decants a partir de ' + money(price), action:`<button class="${buttonClass}" type="button" aria-label="Escolher decant de ${safe(p.name)}" onclick="openProductPage('${p.id}')">Escolher decant</button>`};
 }
 
-function renderProducts(){let term=$('#searchInput').value.trim().toLowerCase(),cat=$('#categoryFilter').value,sort=$('#sortOrder').value;let list=productsData.filter(p=>p.catalog!==false&&(cat==='Todos'||p.category===cat)&&(activeCategory==='Todos'||p.category===activeCategory)&&[p.name,p.brand,p.category,p.description,p.notes].join(' ').toLowerCase().includes(term));if(sort==='priceAsc')list=list.slice().sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));else if(sort==='priceDesc')list=list.slice().sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));else if(sort==='nameAsc')list=list.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+function renderProducts(){let term=$('#searchInput').value.trim().toLowerCase(),cat=$('#categoryFilter').value,sort=$('#sortOrder').value;let list=productsData.filter(p=>p.catalog!==false&&(cat==='Todos'||p.category===cat)&&(activeCategory==='Todos'||p.category===activeCategory)&&[p.name,p.brand,p.category,p.description,p.notes].join(' ').toLowerCase().includes(term));const offers=new Map(list.map(p=>[p.id,reisCatalogOffer(p)]));
+ if(sort==='priceAsc')list=list.slice().sort((a,b)=>(offers.get(a.id).price??Infinity)-(offers.get(b.id).price??Infinity));else if(sort==='priceDesc')list=list.slice().sort((a,b)=>(offers.get(b.id).price??-Infinity)-(offers.get(a.id).price??-Infinity));else if(sort==='nameAsc')list=list.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
  if (reisInventoryReady) list.sort((a,b)=>Number(reisCatalogAvailable(b.id))-Number(reisCatalogAvailable(a.id)));
- $('#products').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-image reis-catalog-art" data-tone="${reisCatalogTone(p)}" onclick="openProductPage('${p.id}')" role="button" tabindex="0" aria-label="Ver detalhes de ${safe(p.name)}">${p.tag?`<span class="tag">${safe(p.tag)}</span>`:''}${p.image?`<img decoding="async" src="${safe(reisCardPhoto(reisCatalogImage(p)))}" data-original="${safe(p.image)}" class="${reisCatalogImage(p)!==p.image?'reis-catalog-cutout':''}" alt="${safe(p.name)}" loading="lazy" onerror="if(!this.dataset.retried && this.getAttribute('src')!==this.dataset.original){this.dataset.retried='1';this.classList.remove('reis-catalog-cutout');this.src=this.dataset.original;return}if(this.classList.contains('reis-catalog-cutout')){this.classList.remove('reis-catalog-cutout');this.src=this.dataset.original;return}this.outerHTML='<span class=placeholder>♛</span>'">`:`<span class="placeholder">♛</span>`}<span class="product-image-hint">VER FRAGRÂNCIA ↗</span></div><div class="product-info"><div class="product-brand">${safe(p.brand||p.category)}</div><div class="product-name">${safe(p.name)}</div>${reisStockLabel(p.id) ? `<p class="reis-stock-note">${reisStockLabel(p.id)}</p>` : ''}<div class="product-bottom"><span class="price ${p.price==null?'consult':''}">${money(p.price)}</span>${reisCatalogAction(p)}</div><button class="product-details-btn" type="button" onclick="openProductPage('${p.id}')">Conhecer fragrância <span>↗</span></button></div></article>`).join(''):`<div class="empty">Nenhuma fragrância encontrada. Tente outra busca.</div>`;document.querySelectorAll('.category').forEach(el=>el.classList.toggle('active',el.dataset.category===activeCategory))}
+ $('#products').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-image reis-catalog-art" data-tone="${reisCatalogTone(p)}" onclick="openProductPage('${p.id}')" role="button" tabindex="0" aria-label="Ver detalhes de ${safe(p.name)}">${p.tag?`<span class="tag">${safe(p.tag)}</span>`:''}${p.image?`<img decoding="async" src="${safe(reisCardPhoto(reisCatalogImage(p)))}" data-original="${safe(p.image)}" class="${reisCatalogImage(p)!==p.image?'reis-catalog-cutout':''}" alt="${safe(p.name)}" loading="lazy" onerror="if(!this.dataset.retried && this.getAttribute('src')!==this.dataset.original){this.dataset.retried='1';this.classList.remove('reis-catalog-cutout');this.src=this.dataset.original;return}if(this.classList.contains('reis-catalog-cutout')){this.classList.remove('reis-catalog-cutout');this.src=this.dataset.original;return}this.outerHTML='<span class=placeholder>♛</span>'">`:`<span class="placeholder">♛</span>`}<span class="product-image-hint">VER FRAGRÂNCIA ↗</span></div><div class="product-info"><div class="product-brand">${safe(p.brand||p.category)}</div><div class="product-name">${safe(p.name)}</div>${reisStockLabel(p.id) ? `<p class="reis-stock-note">${reisStockLabel(p.id)}</p>` : ''}<div class="product-bottom">${offers.get(p.id).label ? `<span class="price ${offers.get(p.id).price==null?'consult':''}">${offers.get(p.id).label}</span>` : ''}${offers.get(p.id).action}</div><button class="product-details-btn" type="button" onclick="openProductPage('${p.id}')">Conhecer fragrância <span>↗</span></button></div></article>`).join(''):`<div class="empty">Nenhuma fragrância encontrada. Tente outra busca.</div>`;document.querySelectorAll('.category').forEach(el=>el.classList.toggle('active',el.dataset.category===activeCategory))}
 function persist(){localStorage.setItem('reisCart30',JSON.stringify(cart));renderCartCount()}
 function renderCartCount(){const total=cart.reduce((n,i)=>n+i.qty,0);$('#cartCount').textContent=total;const floating=$('#floatingCartCount');if(floating)floating.textContent=total;const decantCount=$('#dvCartCount');if(decantCount)decantCount.textContent=total;const ppCount=$('#ppCartCount');if(ppCount)ppCount.textContent=total}
 function addToCart(id){if(!reisCartAllowed([...cart,{id,qty:1}]))return;let p=productsData.find(x=>x.id===id);if(!p)return;let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});persist();renderCart();showToast(`${p.name} adicionado`)}
